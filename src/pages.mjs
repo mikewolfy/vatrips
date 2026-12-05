@@ -1,0 +1,405 @@
+// Every page's content. Place data lives in /data and is rendered into cards here.
+import { esc, pageHead, SITE } from './layout.mjs';
+import { CATEGORIES } from '../data/helpers.mjs';
+import { richmond } from '../data/places-richmond.mjs';
+import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway } from '../data/places-virginia.mjs';
+import { dc, maryland, paDe, northCarolina, westVirginiaTennessee } from '../data/places-beyond.mjs';
+import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
+import { ITINERARIES } from '../data/itineraries.mjs';
+
+// ---- Data ------------------------------------------------------------------
+const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway];
+const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee];
+const virginia = VIRGINIA_GROUPS.flat();
+const beyond = BEYOND_GROUPS.flat();
+export const ALL = [...richmond, ...virginia, ...beyond];
+
+const byId = new Map();
+for (const p of ALL) {
+  if (byId.has(p.id)) throw new Error(`Duplicate place id: ${p.id}`);
+  byId.set(p.id, p);
+}
+const catIcon = Object.fromEntries(CATEGORIES.map((c) => [c.name, c.icon]));
+for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category "${p.category}" on ${p.id}`);
+
+const SECTION = (p) => (p.state === 'VA' && p.region === 'Richmond Area' ? 'richmond' : p.state === 'VA' ? 'virginia' : 'beyond-virginia');
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee' };
+const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
+
+// ---- Helpers ---------------------------------------------------------------
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const mapUrl = (p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.city} ${p.state}`)}`;
+
+export function driveLabel(mins) {
+  if (mins <= 20) return 'In Richmond';
+  if (mins < 60) return `~${Math.round(mins / 5) * 5} min drive`;
+  const h = Math.floor(mins / 60);
+  const m = Math.round((mins % 60) / 15) * 15;
+  const hh = m === 60 ? h + 1 : h;
+  const mm = m === 60 ? 0 : m;
+  return `~${hh} hr${mm ? ` ${mm} min` : ''} drive`;
+}
+const ageLabel = (a) => (a === 0 ? 'All ages' : `Ages ${a}+`);
+const settingLabel = { indoor: 'Indoors', outdoor: 'Outdoors', both: 'Indoors & outdoors' };
+const seasonNames = { sp: 'Spring', su: 'Summer', fa: 'Fall', wi: 'Winter' };
+const seasonLabel = (s) => (s.length === 4 ? 'Year-round' : s.map((x) => seasonNames[x]).join(', '));
+
+function card(p) {
+  const links = [
+    p.url ? `<a class="btn btn-sm" href="${esc(p.url)}" rel="noopener" target="_blank">Website ↗</a>` : '',
+    `<a class="btn btn-sm btn-ghost" href="${esc(mapUrl(p))}" rel="noopener" target="_blank">Map ↗</a>`,
+  ].join('');
+  return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
+  <div class="place-top">
+    <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
+    <div>
+      <h3>${esc(p.name)}</h3>
+      <p class="loc">${esc(p.city)}${p.state !== 'VA' ? '' : ', VA'}</p>
+    </div>
+  </div>
+  <div class="chip-row">
+    <span class="chip">${esc(p.category)}</span>
+    <span class="chip chip-drive">🚗 ${driveLabel(p.mins)}</span>
+    <span class="chip chip-cost" title="${esc(PRICE_NOTE[p.cost])}">${p.cost === 'Free' ? 'Free' : p.cost}</span>
+  </div>
+  <p>${esc(p.blurb)}</p>
+  <dl class="meta">
+    <div><dt>Ages</dt><dd>${ageLabel(p.minAge)}</dd></div>
+    <div><dt>Best season</dt><dd>${seasonLabel(p.seasons)}</dd></div>
+    <div><dt>Setting</dt><dd>${settingLabel[p.setting]}</dd></div>
+  </dl>
+  <p class="tip"><strong>Good to know:</strong> ${esc(p.tip)}</p>
+  <div class="btn-row place-links">${links}</div>
+</article>`;
+}
+
+const cards = (list) => `<div class="grid cols-2 place-grid">${list.map(card).join('\n')}</div>`;
+
+/** A section of cards under a heading, hidden by the filter script when it is empty. */
+function region(title, list, blurb = '') {
+  if (!list.length) return '';
+  return `<section class="region" id="${slug(title)}">
+  <h2 class="region-title">${esc(title)}<span class="region-count">${list.length}</span></h2>
+  ${blurb ? `<p class="muted region-blurb">${blurb}</p>` : ''}
+  ${cards(list)}
+</section>`;
+}
+
+function catChips(list) {
+  const names = CATEGORIES.map((c) => c.name).filter((n) => list.some((p) => p.category === n));
+  return `<div class="chip-row filter-chips" role="group" aria-label="Filter by type">
+    <button class="chip" type="button" data-chip="" aria-pressed="true">All</button>
+    ${names.map((n) => `<button class="chip" type="button" data-chip="${esc(n)}" aria-pressed="false">${catIcon[n]} ${esc(n)}</button>`).join('')}
+  </div>
+  <p class="result-count"><span id="result-count"></span></p>`;
+}
+
+function listPage({ path, title, lede, eyebrow, list, regions, note = '' }) {
+  return {
+    path, title, description: lede.replace(/<[^>]+>/g, ''),
+    scripts: ['explore.js'],
+    body: `${pageHead({ title, lede, eyebrow })}
+<div class="wrap section tight" data-filter-root>
+  ${note}
+  ${catChips(list)}
+  <div id="regions">${regions}</div>
+  <div class="empty-state" id="empty" hidden>No places match that filter.</div>
+</div>`,
+  };
+}
+
+/** Split into drive-time bands. */
+function bands(list) {
+  const b = [
+    ['Close to home (under 45 minutes)', (p) => p.mins < 45],
+    ['A short drive (45 minutes to 2 hours)', (p) => p.mins >= 45 && p.mins <= 120],
+    ['A real day trip (2 to 3 hours)', (p) => p.mins > 120 && p.mins <= 180],
+    ['Make it a weekend (3 hours or more)', (p) => p.mins > 180],
+  ];
+  return b.map(([t, f]) => region(t, list.filter(f).sort((x, y) => x.mins - y.mins || x.name.localeCompare(y.name)))).join('');
+}
+
+/** [[place-id]] -> link to its card. */
+function linkify(text) {
+  return esc(text).replace(/\[\[([a-z0-9-]+)\]\]/g, (_, id) => {
+    const p = byId.get(id);
+    if (!p) throw new Error(`Itinerary references unknown place: ${id}`);
+    return `<a href="../${SECTION(p)}/#${id}">${esc(p.name)}</a>`;
+  });
+}
+
+// ---- Pages -----------------------------------------------------------------
+export function buildPages() {
+  const pages = [];
+  const states = new Set(ALL.map((p) => p.state));
+  const picks = ['maymont', 'colonial-williamsburg', 'belleisle', 'shenandoah-np', 'virginia-beach', 'smv', 'dc-mall', 'outer-banks', 'carter-mountain']
+    .map((id) => byId.get(id));
+
+  // Home ---------------------------------------------------------------------
+  const ladder = [
+    ['Under 30 min', 30, '🌳', 'Maymont, museums, parks and Kings Dominion'],
+    ['Under 1 hour', 60, '🚗', 'Williamsburg, Petersburg, Fredericksburg'],
+    ['Under 2 hours', 120, '🛣️', 'Charlottesville, Virginia Beach, DC'],
+    ['Under 3 hours', 180, '⛰️', 'Shenandoah, Baltimore, Raleigh'],
+    ['Under 5 hours', 300, '🏖️', 'Outer Banks, Gettysburg, Chincoteague'],
+    ['Any distance', 999, '🧳', 'Smokies, Asheville and beyond'],
+  ];
+  pages.push({
+    path: '',
+    title: SITE.name,
+    description: SITE.description,
+    scripts: ['home.js'],
+    inlineHead: `<script type="application/json" id="months-data">${JSON.stringify(MONTHS).replace(/</g, '\\u003c')}</script>`,
+    body: `<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Richmond, Virginia &amp; beyond</p>
+      <h1>Family adventures, from five minutes to five hours away.</h1>
+      <p class="lede">A hand-built guide to ${ALL.length} family-friendly places around Richmond, across Virginia and in the states next door. Filter by drive time, kids’ ages, budget and season.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="explore/">Explore everything</a>
+        <a class="btn btn-outline-light" href="richmond/">Around Richmond</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>${ALL.length}</strong><span>places</span></div>
+        <div><strong>${states.size}</strong><span>states &amp; DC</span></div>
+        <div><strong>${ALL.filter((p) => p.cost === 'Free').length}</strong><span>free to enter</span></div>
+        <div><strong>${ITINERARIES.length}</strong><span>sample itineraries</span></div>
+      </div>
+    </div>
+    <div class="hero-art hero-card" aria-hidden="true">
+      <div class="hero-card-inner">
+        <p class="hero-card-title">How far from Richmond?</p>
+        <ul class="hero-ladder">
+          <li><span>15 min</span>Maymont</li>
+          <li><span>1 hr</span>Williamsburg</li>
+          <li><span>1¾ hr</span>Virginia Beach</li>
+          <li><span>2 hr</span>Washington, DC</li>
+          <li><span>2½ hr</span>Shenandoah</li>
+          <li><span>4 hr</span>Outer Banks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Start with how far you want to drive</h2><p class="muted">Times are approximate, from downtown Richmond without heavy traffic.</p></div>
+  <div class="grid cols-3">
+    ${ladder.map(([t, m, i, d]) => `<a class="card card-link" href="explore/?max=${m}"><div class="card-icon" aria-hidden="true">${i}</div><h3>${t}</h3><p>${d}</p><span class="more">See places →</span></a>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="card month-card" id="this-month">
+    <p class="eyebrow">On the calendar</p>
+    <h2 class="card-title" id="this-month-title">Seasonal ideas</h2>
+    <ul class="checklist" id="this-month-list"><li>Browse the <a href="seasonal/">seasonal calendar</a> for what to do each month.</li></ul>
+    <p class="small muted" style="margin-top:1rem"><a href="seasonal/">See the full year →</a></p>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head"><h2>Browse by type</h2></div>
+  <div class="grid cols-4 cat-grid">
+    ${CATEGORIES.map((c) => `<a class="card card-link" href="explore/?cat=${encodeURIComponent(c.name)}"><div class="card-icon" aria-hidden="true">${c.icon}</div><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></a>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head"><h2>Good places to start</h2></div>
+  <div class="grid cols-3">
+    ${picks.map((p) => `<a class="card card-link" href="${SECTION(p)}/#${p.id}"><div class="card-icon" aria-hidden="true">${catIcon[p.category]}</div><h3>${esc(p.name)}</h3><p>${esc(p.blurb.split('. ')[0].replace(/\.$/, ''))}.</p><span class="more">${driveLabel(p.mins)} →</span></a>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="grid cols-3">
+    <a class="card card-link" href="itineraries/"><div class="card-icon" aria-hidden="true">🗺️</div><h3>Ready-made itineraries</h3><p>Williamsburg, the beach, Shenandoah, DC and more, planned hour by hour.</p><span class="more">See itineraries →</span></a>
+    <a class="card card-link" href="free-and-cheap/"><div class="card-icon" aria-hidden="true">🎟️</div><h3>Free &amp; cheap</h3><p>${ALL.filter((p) => p.cost === 'Free').length} places that cost nothing to enter.</p><span class="more">Save money →</span></a>
+    <a class="card card-link" href="rainy-day/"><div class="card-icon" aria-hidden="true">☔</div><h3>Rainy-day ideas</h3><p>${ALL.filter((p) => p.setting === 'indoor').length} indoor places for wet or freezing days.</p><span class="more">Stay dry →</span></a>
+  </div>
+</div></section>`,
+  });
+
+  // Richmond -----------------------------------------------------------------
+  const richmondCats = CATEGORIES.map((c) => region(`${c.icon} ${c.name}`, richmond.filter((p) => p.category === c.name))).join('');
+  pages.push(listPage({
+    path: 'richmond', title: 'Things to Do in Richmond', eyebrow: 'Close to home',
+    lede: `${richmond.length} family-friendly ideas in and around Richmond, from museums and gardens to river days, history and a theme park 30 minutes up the road.`,
+    list: richmond, regions: richmondCats,
+  }));
+
+  // Virginia -----------------------------------------------------------------
+  const vaRegions = VIRGINIA_GROUPS.map((g) => region(g[0].region, g.slice().sort((a, b) => a.mins - b.mins))).join('');
+  pages.push(listPage({
+    path: 'virginia', title: 'Day Trips & Getaways in Virginia', eyebrow: 'Get away',
+    lede: `${virginia.length} places across the Commonwealth, grouped by direction from Richmond: colonial Williamsburg, the beach, Fredericksburg, Charlottesville, Shenandoah and the far corners.`,
+    list: virginia, regions: vaRegions,
+  }));
+
+  // Beyond Virginia ----------------------------------------------------------
+  const beyondRegions = BEYOND_GROUPS.map((g) => region(g[0].region, g.slice().sort((a, b) => a.mins - b.mins))).join('');
+  pages.push(listPage({
+    path: 'beyond-virginia', title: 'Beyond Virginia', eyebrow: 'Get away',
+    lede: `${beyond.length} places in Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee, close enough for a long weekend.`,
+    list: beyond, regions: beyondRegions,
+  }));
+
+  // Explore (everything, with filters) ---------------------------------------
+  const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+  pages.push({
+    path: 'explore', title: 'Explore Everything',
+    description: 'Search and filter every place by drive time, type, cost, child’s age, season and indoor or outdoor.',
+    scripts: ['explore.js'],
+    body: `${pageHead({ title: 'Explore Everything', eyebrow: 'Search & filter', lede: 'Narrow all ' + ALL.length + ' places by how far you will drive, how old your kids are, your budget and the season.' })}
+<div class="wrap section tight" data-filter-root>
+  <form class="card filters" id="filters" onsubmit="return false" aria-label="Filter places">
+    <div class="toolbar">
+      <div class="field"><label for="f-q">Search</label><input type="search" id="f-q" data-f="q" placeholder="Name, town or keyword"></div>
+      <div class="field"><label for="f-max">Drive time</label><select id="f-max" data-f="max">
+        ${opt('999', 'Any distance')}${opt('30', 'Under 30 minutes')}${opt('60', 'Under 1 hour')}${opt('120', 'Under 2 hours')}${opt('180', 'Under 3 hours')}${opt('300', 'Under 5 hours')}</select></div>
+      <div class="field"><label for="f-cat">Type</label><select id="f-cat" data-f="cat">${opt('', 'Any type')}${CATEGORIES.map((c) => opt(c.name, `${c.icon} ${c.name}`)).join('')}</select></div>
+      <div class="field"><label for="f-state">Where</label><select id="f-state" data-f="state">${opt('', 'Anywhere')}${[...states].map((s) => opt(s, STATE_NAMES[s])).join('')}</select></div>
+      <div class="field"><label for="f-cost">Budget</label><select id="f-cost" data-f="cost">${opt('', 'Any price')}${opt('Free', 'Free only')}${opt('$', 'Free or $')}${opt('$$', '$$ or less')}</select></div>
+      <div class="field"><label for="f-age">Youngest child</label><select id="f-age" data-f="age">${opt('', 'Any age')}${opt('2', 'Toddler (0–2)')}${opt('5', 'Preschool (3–5)')}${opt('8', 'Elementary (6–8)')}${opt('12', 'Tween (9–12)')}</select></div>
+      <div class="field"><label for="f-season">Season</label><select id="f-season" data-f="season">${opt('', 'Any season')}${opt('sp', 'Spring')}${opt('su', 'Summer')}${opt('fa', 'Fall')}${opt('wi', 'Winter')}</select></div>
+      <div class="field"><label for="f-setting">Setting</label><select id="f-setting" data-f="setting">${opt('', 'Indoor or outdoor')}${opt('indoor', 'Indoors')}${opt('outdoor', 'Outdoors')}</select></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-ghost btn-sm" type="button" id="f-reset">Reset filters</button></div>
+  </form>
+  <p class="result-count"><span id="result-count"></span><span class="muted small">Sorted nearest first</span></p>
+  <div id="regions">${cards(ALL.slice().sort((a, b) => a.mins - b.mins || a.name.localeCompare(b.name)))}</div>
+  <div class="empty-state" id="empty" hidden>No places match those filters. Try widening your drive time or budget.</div>
+</div>`,
+  });
+
+  // Free & cheap -------------------------------------------------------------
+  const free = ALL.filter((p) => p.cost === 'Free');
+  const cheap = ALL.filter((p) => p.cost === '$');
+  pages.push(listPage({
+    path: 'free-and-cheap', title: 'Free & Cheap Family Fun', eyebrow: 'Plan',
+    lede: `${free.length} places that are free to enter and ${cheap.length} more that are under about $15 per person.`,
+    list: [...free, ...cheap],
+    note: `<div class="card note"><p><strong>Free</strong> means free entry or free general admission. Parking, special exhibits, tours and food can still cost money, and some state and national parks charge a per-vehicle fee. Always check the website before you go.</p></div>`,
+    regions: region('Free to enter', free.sort((a, b) => a.mins - b.mins)) + region('Under about $15 per person', cheap.sort((a, b) => a.mins - b.mins)),
+  }));
+
+  // Rainy day ----------------------------------------------------------------
+  const indoor = ALL.filter((p) => p.setting === 'indoor');
+  const mixed = ALL.filter((p) => p.setting === 'both' && p.mins < 120);
+  pages.push(listPage({
+    path: 'rainy-day', title: 'Rainy-Day & Cold-Weather Ideas', eyebrow: 'Plan',
+    lede: `${indoor.length} indoor places for wet, hot or freezing days, plus ${mixed.length} nearby spots with plenty of indoor time.`,
+    list: [...indoor, ...mixed],
+    regions: bands(indoor).replace(/<h2 class="region-title">/g, '<h2 class="region-title">☔ ') + region('Mixed indoor & outdoor (within 2 hours)', mixed.sort((a, b) => a.mins - b.mins)),
+  }));
+
+  // Itineraries --------------------------------------------------------------
+  pages.push({
+    path: 'itineraries', title: 'Sample Itineraries',
+    description: 'Ready-made family days and weekends: Richmond, Williamsburg, Virginia Beach, Shenandoah, Washington DC, the Outer Banks and the Smokies.',
+    body: `${pageHead({ title: 'Sample Itineraries', eyebrow: 'Plan', lede: 'Ready-made days and weekends. Swap anything out, and treat the times as a rhythm rather than a schedule.' })}
+<div class="wrap section tight">
+  <div class="chip-row" style="margin-bottom:1.5rem">${ITINERARIES.map((i) => `<a class="chip" href="#${i.id}">${i.icon} ${esc(i.title)}</a>`).join('')}</div>
+  <div class="stack">
+  ${ITINERARIES.map((i) => `<section class="card itinerary" id="${i.id}">
+    <div class="it-head"><span class="place-icon" aria-hidden="true">${i.icon}</span><div><h2>${esc(i.title)}</h2>
+    <div class="chip-row"><span class="chip">${esc(i.length)}</span><span class="chip chip-drive">🚗 ${esc(i.drive)}</span></div></div></div>
+    <p>${esc(i.blurb)}</p>
+    ${i.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, s]) => `<li><span class="when">${esc(t)}</span><span>${linkify(s)}</span></li>`).join('')}</ol>`).join('')}
+  </section>`).join('\n  ')}
+  </div>
+</div>`,
+  });
+
+  // Seasonal -----------------------------------------------------------------
+  pages.push({
+    path: 'seasonal', title: 'Seasonal Calendar',
+    description: 'What to do each month around Richmond and Virginia: festivals, pick-your-own, fall foliage, beach season and holiday lights.',
+    body: `${pageHead({ title: 'Seasonal Calendar', eyebrow: 'Plan', lede: 'What is worth doing each month. Event dates shift from year to year, so confirm before you go.' })}
+<div class="wrap section tight">
+  <div class="card" style="margin-bottom:1.5rem"><h2 class="card-title">Pick-your-own calendar</h2>
+    <div class="pyo">${PICK_YOUR_OWN.map(([f, w]) => `<div><strong>${esc(f)}</strong><span>${esc(w)}</span></div>`).join('')}</div>
+    <p class="small muted" style="margin:1rem 0 0">Ripening varies with the weather, so call or check the farm’s social page first.</p></div>
+  <div class="grid cols-3 months">
+  ${MONTHS.map((m) => `<section class="card month season-${m.season.toLowerCase()}" id="${m.m.toLowerCase()}"><p class="eyebrow">${esc(m.season)}</p><h3>${m.m}</h3>
+    <ul class="link-list">${m.items.map(([t, w, d]) => `<li><strong>${esc(t)}</strong><p><em>${esc(w)}</em> — ${esc(d)}</p></li>`).join('')}</ul></section>`).join('\n  ')}
+  </div>
+</div>`,
+  });
+
+  // Planning -----------------------------------------------------------------
+  const tiers = Object.entries(PRICE_NOTE).map(([k, v]) => `<li><strong>${k}</strong> — ${v}</li>`).join('');
+  pages.push({
+    path: 'planning', title: 'Tips for Trips with Kids',
+    description: 'Practical tips for family day trips and weekend getaways: how far to drive, what to pack, passes that save money and how to avoid crowds.',
+    body: `${pageHead({ title: 'Tips for Trips with Kids', eyebrow: 'Plan', lede: 'A few things that make family outings smoother. These are rules of thumb, not rules.' })}
+<div class="wrap section tight"><div class="grid cols-2">
+  <div class="card"><h2 class="card-title">How far to go</h2>
+    <ul class="checklist">
+      <li><strong>Under 5:</strong> keep it under about an hour each way, and plan around naps.</li>
+      <li><strong>Ages 5–9:</strong> two hours is comfortable, and a good snack stop helps.</li>
+      <li><strong>Tweens and teens:</strong> they can handle a long day if there is something they chose.</li>
+      <li><strong>Overnights:</strong> anything over three hours is usually nicer as a weekend than a marathon day.</li>
+    </ul></div>
+  <div class="card"><h2 class="card-title">Pack list</h2>
+    <ul class="checklist">
+      <li>Water bottles and more snacks than you think you need</li>
+      <li>Sunscreen, hats and bug spray (and a tick check after hikes)</li>
+      <li>A change of clothes and towels, especially near water</li>
+      <li>Layers: caves, mountains and air conditioning are all chilly</li>
+      <li>A wagon or stroller for big parks and zoos</li>
+      <li>Offline maps, a car-game list and an audiobook</li>
+    </ul></div>
+  <div class="card"><h2 class="card-title">Save money</h2>
+    <ul class="checklist">
+      <li>Buy tickets online, since many places discount them or require timed entry.</li>
+      <li>Ask about a membership at a museum or zoo you will visit twice. Many have reciprocal programs with other museums.</li>
+      <li>Look at the National Parks &ldquo;Every Kid Outdoors&rdquo; pass for 4th graders and the America the Beautiful pass for families.</li>
+      <li>Virginia State Parks sell annual parking passes that pay for themselves quickly.</li>
+      <li>Go on a weekday, and stay a few blocks from the main attraction.</li>
+      <li>Pack lunch. Many parks have picnic areas.</li>
+    </ul></div>
+  <div class="card"><h2 class="card-title">Beat the crowds</h2>
+    <ul class="checklist">
+      <li>Arrive when the gates open, or go for the last two hours of the day.</li>
+      <li>Fall color weekends in Shenandoah, summer weekends at the beach and Saturdays in Williamsburg are the busiest.</li>
+      <li>Book lodging for events such as the Chincoteague Pony Swim many months ahead.</li>
+      <li>Have a rainy-day backup for each outdoor plan.</li>
+    </ul></div>
+  <div class="card"><h2 class="card-title">Water &amp; trail safety</h2>
+    <ul class="checklist">
+      <li>Rivers such as the James can rise fast. Check levels and wear life jackets with kids.</li>
+      <li>Stay behind the rails at overlooks and waterfalls.</li>
+      <li>Never feed or approach wild ponies, horses or bears.</li>
+      <li>Tell someone your plan if you hike somewhere remote.</li>
+    </ul></div>
+  <div class="card"><h2 class="card-title">How prices are shown</h2>
+    <ul class="checklist">${tiers}</ul>
+    <p class="small muted" style="margin:1rem 0 0">These tiers are rough guides to help you compare, not quotes. Prices change, so check the attraction’s website.</p></div>
+</div></div>`,
+  });
+
+  // About --------------------------------------------------------------------
+  pages.push({
+    path: 'about', title: 'About this site',
+    description: 'About VA Family Trips: a hand-built family guide to Richmond, Virginia and nearby states.',
+    body: `${pageHead({ title: 'About this site', eyebrow: 'About' })}
+<div class="wrap section tight"><div class="card prose">
+  <p>${esc(SITE.name)} is a personal, hand-built guide to family outings around Richmond, Virginia, from five-minute detours to long weekends in the states next door. It is a plain static site with no ads, tracking or accounts, made by <a href="${SITE.ownerUrl}">${esc(SITE.owner)}</a> for friends and family.</p>
+  <h2>How to use it</h2>
+  <ul>
+    <li>Use <a href="../explore/">Explore</a> to filter by drive time, kids’ ages, budget, season and indoor or outdoor.</li>
+    <li>Use <a href="../itineraries/">Itineraries</a> when you want a plan handed to you.</li>
+    <li>Use the <a href="../seasonal/">Seasonal Calendar</a> to see what is on when.</li>
+  </ul>
+  <h2>Please double-check before you go</h2>
+  <p>Hours, prices, tour schedules, closures and event dates change often. Drive times are approximate, from downtown Richmond. Always check an attraction’s own website or call ahead, particularly for seasonal attractions, parks that need timed tickets and anything with age or height limits. Map and website links open in a new tab.</p>
+  <h2>Adding places</h2>
+  <p>Every place lives in a simple list in the <code>data/</code> folder. Add a line, run <code>node build.mjs</code>, and the cards, filters and counts update automatically.</p>
+</div></div>`,
+  });
+
+  return pages;
+}
