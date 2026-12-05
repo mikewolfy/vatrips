@@ -30,6 +30,10 @@ export const dc = group('DC', 'Washington, DC', [
     'A soaring Great Hall with a hands-on building play area for young kids, plus exhibits on architecture and engineering.',
     'Great for little builders. Check which exhibits are open for kids.',
     'https://www.nbm.org'),
+  P('nmaahc', 'National Museum of African American History and Culture', 'Washington, DC', 'Museums & Science', 120, 'Free', 8, 'all', 'indoor',
+    'A powerful Smithsonian museum that traces African American history and culture, from slavery and Jim Crow through civil rights and modern culture.',
+    'Free, but timed-entry passes are often required, so book ahead. Start at the bottom history galleries and work up.',
+    'https://nmaahc.si.edu'),
 ]);
 
 export const maryland = group('MD', 'Maryland & Delmarva', [
@@ -129,6 +133,10 @@ export const paDe = group('PA', 'Pennsylvania & Delaware', [
   inState('DE', P('rehoboth', 'Rehoboth Beach', 'Rehoboth Beach, DE', 'Beaches & Water', 255, '$$', 0, 'sp,su,fa', 'outdoor',
     'A classic Delaware beach with a mile-long boardwalk, Funland amusement park (free entry, pay per ride) and Cape Henlopen close by.',
     'Parking is metered and fills quickly in summer. Go midweek if you can.')),
+  P('pittsburgh', 'Pittsburgh', 'Pittsburgh, PA', 'Cities & Towns', 360, '$$', 0, 'all', 'both',
+    'A city of bridges and rivers with the Carnegie Science Center, a zoo and aquarium, the Duquesne and Monongahela inclines and the Strip District market.',
+    'Ride an incline for a skyline view. Hotels and parking are cheaper than in bigger East Coast cities.',
+    'https://www.visitpittsburgh.com'),
 ]);
 
 export const northCarolina = group('NC', 'North Carolina', [
@@ -196,6 +204,10 @@ export const northCarolina = group('NC', 'North Carolina', [
     'A WWII battleship that you can explore from top to bottom on the Cape Fear River, with self-guided decks and gun turrets.',
     'Lots of steep ladders and tight spaces, so strollers do not work.',
     'https://www.battleshipnc.com'),
+  P('ocracoke', 'Ocracoke Island', 'Ocracoke', 'Beaches & Water', 330, '$$', 0, 'sp,su,fa', 'outdoor',
+    'A ferry-only island with wide, empty beaches, a tiny harbor village, a white lighthouse and a pen of wild ponies.',
+    'The Hatteras ferry is free but can have long summer waits. Bring bikes and plan on a slow, sandy-footed visit.',
+    'https://www.nps.gov/caha'),
 ]);
 
 export const westVirginiaTennessee = group('WV', 'West Virginia & Tennessee', [
@@ -252,6 +264,10 @@ export const southeast = group('SC', 'South Carolina & Georgia', [
     'Historic squares, Forsyth Park’s fountain, riverfront ships and candy shops, plus Tybee Island’s beach a short drive away.',
     'Walk the squares and take a trolley tour. Bring comfortable shoes.',
     'https://www.visitsavannah.com')),
+  inState('GA', P('atlanta-aquarium', 'Georgia Aquarium', 'Atlanta, GA', 'Animals', 450, '$$$', 0, 'all', 'indoor',
+    'One of the biggest aquariums in the world, with whale sharks, beluga whales, a huge ocean tank and a touch-pool area.',
+    'Buy timed tickets online and go on a weekday if you can. Add the nearby World of Coca-Cola or Centennial Park for a full Atlanta day.',
+    'https://www.georgiaaquarium.org')),
 ]);
 
 export const bigTrips = group('NY', 'New York City', [
@@ -277,3 +293,10 @@ export const bigTrips = group('NY', 'New York City', [
     'A good stop on the way to or from Orlando.',
     'https://www.floridashistoriccoast.com'),
 ]));
+
+export const newEngland = group('MA', 'New England', [
+  P('boston', 'Boston', 'Boston, MA', 'History', 510, '$$$', 5, 'all', 'both',
+    'The Freedom Trail, Boston Common’s Swan Boats and playground, the Museum of Science, the New England Aquarium and a very walkable historic core.',
+    'Take Amtrak or fly, since driving and parking are hard. Walk the Freedom Trail in sections.',
+    'https://www.bostonusa.com'),
+]);

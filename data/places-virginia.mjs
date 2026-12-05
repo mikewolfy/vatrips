@@ -56,6 +56,9 @@ export const williamsburg = group('VA', 'Williamsburg & the Peninsula', [
     'The birthplace of President William Henry Harrison and a site where settlers held an early Thanksgiving in 1619, with terraced gardens on the James.',
     'Check seasonal hours. The gardens are lovely for a stroll with younger kids.',
     'https://www.berkeleyplantation.com'),
+  P('newport-news-park', 'Newport News Park', 'Newport News', 'Nature & Hiking', 70, '$', 0, 'all', 'outdoor',
+    'One of the largest city parks in the country, with lakes, trails, disc golf, camping and the preserved earthworks of the 1862 Siege of Yorktown.',
+    'Rent bikes or bring your own for the trails. Check the park’s seasonal fees.'),
 ]);
 
 export const hamptonRoads = group('VA', 'Hampton Roads & the Beach', [
@@ -91,6 +94,10 @@ export const hamptonRoads = group('VA', 'Hampton Roads & the Beach', [
     'Slides, a wave pool and kids’ areas at a summer water park in Virginia Beach, with a small amusement area next door.',
     'Check the season dates, and go on a weekday to avoid the beach-weekend crowds.',
     'https://www.oceanbreezewaterpark.com'),
+  P('back-bay', 'Back Bay National Wildlife Refuge', 'Virginia Beach', 'Nature & Hiking', 115, '$', 0, 'sp,su,fa', 'outdoor',
+    'A quiet barrier-island refuge south of the resort strip, with dunes, marsh trails, migrating birds and an unspoiled beach.',
+    'It is far quieter than the oceanfront. Bring water, bug spray and binoculars.',
+    'https://www.fws.gov/refuge/back-bay'),
 ]);
 
 export const northVa = group('VA', 'Fredericksburg & Northern Virginia', [
@@ -134,6 +141,18 @@ export const northVa = group('VA', 'Fredericksburg & Northern Virginia', [
     'Dramatic Potomac River rapids viewed from easy, kid-friendly overlooks, plus trails along the old canal.',
     'Stay on the marked paths and away from the water; the currents are dangerous.',
     'https://www.nps.gov/grfa'),
+  P('arlington-cemetery', 'Arlington National Cemetery', 'Arlington', 'History', 110, 'Free', 8, 'all', 'outdoor',
+    'The nation’s most famous military cemetery, with the Tomb of the Unknown Soldier’s changing of the guard, Arlington House and the Kennedy graves.',
+    'Entry is free, but parking is paid. It is a place of mourning, so remind kids to be quiet and respectful.',
+    'https://www.arlingtoncemetery.mil'),
+  P('marine-museum', 'National Museum of the Marine Corps', 'Triangle', 'Museums & Science', 100, 'Free', 5, 'all', 'indoor',
+    'A dramatic museum with immersive galleries, aircraft, a recreated boot-camp experience and a kids’ area, with free admission.',
+    'Plan about three hours and hit the lobby’s aircraft first. The simulators cost extra.',
+    'https://www.usmcmuseum.com'),
+  P('prince-william-forest', 'Prince William Forest Park', 'Triangle', 'Nature & Hiking', 95, '$', 0, 'sp,su,fa', 'outdoor',
+    'The largest protected natural area in the DC region, with creek-side hiking, a lake, a scenic drive and camping.',
+    'Try the easier Pine Grove or Lake Trail loops with younger kids.',
+    'https://www.nps.gov/prwi'),
 ]);
 
 export const piedmont = group('VA', 'Charlottesville & the Piedmont', [
@@ -247,6 +266,16 @@ export const shenandoah = group('VA', 'Shenandoah Valley & Blue Ridge', [
     'The nation’s official D-Day memorial, with sculptures and a plaza honoring the Allied invasion of Normandy. Bedford lost many citizens on D-Day.',
     'Pair with Peaks of Otter on the same trip.',
     'https://www.dday.org'),
+  P('wilson-library', 'Woodrow Wilson Presidential Library & Birthplace', 'Staunton', 'History', 120, '$$', 8, 'all', 'both',
+    'The birthplace of the 28th president, a historic manse beside a museum with exhibits on World War I and Wilson’s life, in Staunton’s hilly downtown.',
+    'Combine it with the Frontier Culture Museum and a Staunton downtown stroll.',
+    'https://www.woodrowwilson.org'),
+  P('mcafee-knob', 'McAfee Knob', 'Catawba', 'Nature & Hiking', 190, 'Free', 10, 'sp,su,fa', 'outdoor',
+    'One of the most photographed spots on the Appalachian Trail, a rock ledge with huge views over the Catawba Valley, reached by a roughly 8-mile round trip.',
+    'A full-day hike for tweens and teens. Start early, bring plenty of water and avoid the edge when it is wet or windy.'),
+  P('natural-chimneys', 'Natural Chimneys Regional Park', 'Mount Solon', 'Nature & Hiking', 150, '$', 0, 'sp,su,fa', 'outdoor',
+    'Towering limestone spires rise up to about 120 feet from a Shenandoah Valley meadow, with a campground, pool and picnic areas.',
+    'Check seasonal pool and campground hours. It is a quiet alternative to the big caverns.'),
 ]);
 
 export const skiing = group('VA', 'Skiing & Snow in Virginia', [

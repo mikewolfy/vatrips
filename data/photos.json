@@ -90,7 +90,7 @@
  "holocaust-museum": {
   "file": "holocaust-museum.jpg",
   "title": "Virginia Holocaust Museum",
-  "author": "J\u00f6rg Reitmaier",
+  "author": "Jörg Reitmaier",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Virginia_Holocaust_Museum.JPG"
@@ -98,7 +98,7 @@
  "hollywood": {
   "file": "hollywood.jpg",
   "title": "Hollywood Cemetery 01",
-  "author": "\u2c6e",
+  "author": "Ɱ",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hollywood_Cemetery_01.jpg"
@@ -337,7 +337,7 @@
  },
  "old-town-alexandria": {
   "file": "old-town-alexandria.jpg",
-  "title": "Alexandria City Hall - south fa\u00e7ade",
+  "title": "Alexandria City Hall - south façade",
   "author": "APK",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1014,5 +1014,109 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg"
+ },
+ "dutch-gap": {
+  "file": "dutch-gap.jpg",
+  "title": "Feeder ship Reykafoss on the Dutch Gap Canal",
+  "author": "John Meckley from Raleigh, NC, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feeder_ship_Reykafoss_on_the_Dutch_Gap_Canal.jpg"
+ },
+ "back-bay": {
+  "file": "back-bay.jpg",
+  "title": "Sunset over Currituck Sound",
+  "author": "Lago Mar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_over_Currituck_Sound.jpg"
+ },
+ "arlington-cemetery": {
+  "file": "arlington-cemetery.png",
+  "title": "Arlington National Cemetery Seal",
+  "author": "The Institute of Heraldry",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Arlington_National_Cemetery_Seal.png"
+ },
+ "marine-museum": {
+  "file": "marine-museum.png",
+  "title": "US National Museum of the Marine Corps seal",
+  "author": "w:U.S. Army",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:US_National_Museum_of_the_Marine_Corps_seal.png"
+ },
+ "prince-william-forest": {
+  "file": "prince-william-forest.jpg",
+  "title": "North valley trail pwfp",
+  "author": "NPS",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:North_valley_trail_pwfp.jpg"
+ },
+ "wilson-library": {
+  "file": "wilson-library.png",
+  "title": "Woodrow Wilson Presidential Library logo",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodrow_Wilson_Presidential_Library_logo.png"
+ },
+ "mcafee-knob": {
+  "file": "mcafee-knob.jpg",
+  "title": "VT Students on McAfee's Knob during winter - panoramio",
+  "author": "Idawriter",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:VT_Students_on_McAfee%27s_Knob_during_winter_-_panoramio.jpg"
+ },
+ "natural-chimneys": {
+  "file": "natural-chimneys.jpg",
+  "title": "Natural Chimneys Cyclopean Towers",
+  "author": "Kcstanfield",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natural_Chimneys_Cyclopean_Towers.jpg"
+ },
+ "nmaahc": {
+  "file": "nmaahc.png",
+  "title": "National Museum of African American History and Culture logo",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_African_American_History_and_Culture_logo.png"
+ },
+ "pittsburgh": {
+  "file": "pittsburgh.jpg",
+  "title": "Ascending the Duquesne Incline",
+  "author": "Dllu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg"
+ },
+ "ocracoke": {
+  "file": "ocracoke.jpg",
+  "title": "Cape Hatteras 086",
+  "author": "Sedna10387 (talk)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Hatteras_086.JPG"
+ },
+ "atlanta-aquarium": {
+  "file": "atlanta-aquarium.jpg",
+  "title": "Georgia Aquarium Jan 2006",
+  "author": "Diliff",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Georgia_Aquarium_Jan_2006.jpg"
+ },
+ "boston": {
+  "file": "boston.jpg",
+  "title": "Boston -Massachusetts State House (48718911666)",
+  "author": "Ajay Suresh from New York, NY, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boston_-Massachusetts_State_House_(48718911666).jpg"
  }
 }
