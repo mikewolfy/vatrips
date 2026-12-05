@@ -67,7 +67,7 @@ export const GUIDES = [
     id: 'luray-shenandoah', title: 'Luray & Shenandoah', icon: '🦇', from: 'About 2 hours 30 min', length: 'A weekend',
     blurb: 'Caverns, a mountain drive and small-town stops in the Shenandoah Valley.',
     base: 'Use Luray as your base. The caverns, zoo and Skyline Drive entrance are all within a few minutes.',
-    stay: 'Cabins and inns around Luray and Shenandoah National Park are popular; book early for October.',
+    stay: 'Cabins and inns around Luray and Shenandoah National Park are popular; book early for October. Families with young kids often like [[jellystone-luray]], a Yogi Bear camp-resort with cabins and campsites.',
     tips: ['Caverns stay cool year-round, so bring a light jacket even in July.', 'Skyline Drive charges a park entrance fee.', 'Fall foliage weekends are crowded; arrive early.', 'Cell service is spotty on the Drive.'],
     days: [
       { label: 'Day 1: Caverns & critters', steps: [
@@ -80,7 +80,7 @@ export const GUIDES = [
         T('1:00', 'Picnic at an overlook, then head down. If you want more caves, [[skyline-caverns]] is near Front Royal on the way north.'),
       ]},
     ],
-    stops: ['luray-caverns', 'luray-zoo', 'shenandoah-np', 'skyline-caverns'],
+    stops: ['luray-caverns', 'luray-zoo', 'shenandoah-np', 'skyline-caverns', 'jellystone-luray'],
   },
   {
     id: 'virginia-beach-norfolk', title: 'Virginia Beach & Norfolk', icon: '🏖️', from: 'About 1 hour 45 min', length: 'A weekend',
@@ -108,7 +108,7 @@ export const GUIDES = [
     id: 'williamsburg-triangle', title: 'Williamsburg, Jamestown & Yorktown', icon: '🏰', from: 'About 1 hour', length: 'A weekend',
     blurb: 'Three centuries of American history within a short drive, plus a big theme park for balance.',
     base: 'Williamsburg is the base; Jamestown and Yorktown are connected by the Colonial Parkway.',
-    stay: 'Hotels in Williamsburg range from budget to resorts; many have pools, which kids love.',
+    stay: 'Hotels in Williamsburg range from budget to resorts; many have pools, which kids love. [[jellystone-williamsburg]] is a Yogi Bear camp-resort alternative with cabins and campsites.',
     tips: ['A Williamsburg ticket often includes multiple days.', 'The Colonial Parkway is a pretty drive but bring snacks.', 'Hot summer afternoons are best spent indoors or at a water park.', 'Check closures for special events.'],
     days: [
       { label: 'Day 1: Colonial life', steps: [
@@ -120,7 +120,7 @@ export const GUIDES = [
         T('All day', 'Thrill-seeking? Go to [[busch-gardens]] or [[water-country]] in summer. Prefer history? Visit [[yorktown]] and the nearby [[vlm]] museum.'),
       ]},
     ],
-    stops: ['colonial-williamsburg', 'jamestown', 'busch-gardens', 'water-country', 'yorktown', 'vlm'],
+    stops: ['colonial-williamsburg', 'jamestown', 'busch-gardens', 'water-country', 'yorktown', 'vlm', 'jellystone-williamsburg'],
   },
   {
     id: 'northern-virginia', title: 'Alexandria & Mount Vernon', icon: '⛵', from: 'About 2 hours', length: 'One day or a weekend',
@@ -159,7 +159,7 @@ export const GUIDES = [
     id: 'staunton-lexington', title: 'Staunton, Lexington & Natural Bridge', icon: '🌉', from: 'About 2 hours 30 min', length: 'A weekend',
     blurb: 'Small historic towns, a drive-through safari and a natural arch in the Shenandoah Valley.',
     base: 'Base in Staunton or Lexington. Natural Bridge is about 20 minutes from Lexington.',
-    stay: 'Historic inns in Staunton and Lexington are charming; book ahead for fall.',
+    stay: 'Historic inns in Staunton and Lexington are charming; book ahead for fall. [[jellystone-natural-bridge]] is a Yogi Bear camp-resort near Natural Bridge.',
     tips: ['Wear walking shoes.', 'The safari park is best in good weather.', 'Many museums close on Mondays or Tuesdays; check.', 'The Blue Ridge Parkway is close by.'],
     days: [
       { label: 'Day 1: Staunton', steps: [
@@ -171,7 +171,7 @@ export const GUIDES = [
         T('Afternoon', 'Drive through the [[virginia-safari-park]] on the way home.'),
       ]},
     ],
-    stops: ['staunton', 'wilson-library', 'blue-ridge-parkway', 'lexington', 'natural-bridge', 'virginia-safari-park'],
+    stops: ['staunton', 'wilson-library', 'blue-ridge-parkway', 'lexington', 'natural-bridge', 'virginia-safari-park', 'jellystone-natural-bridge'],
   },
   {
     id: 'philadelphia', title: 'Philadelphia & Valley Forge', icon: '🔔', from: 'About 4 hours', length: 'A weekend',

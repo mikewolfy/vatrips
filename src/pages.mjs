@@ -449,7 +449,7 @@ export function buildPages() {
       ${g.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, x]) => `<li><span class="when">${esc(t)}</span><span>${tripLinkify(x)}</span></li>`).join('')}</ol>`).join('')}
       <h2>Where to base yourself</h2>
       <p>${esc(g.base)}</p>
-      <p>${esc(g.stay)}</p>
+      <p>${tripLinkify(g.stay)}</p>
       <h2>Tips</h2>
       <ul class="detail-list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <p class="small muted">Hours, ticketing and prices change, so check each attraction’s website before you go. Drive times are approximate.</p>

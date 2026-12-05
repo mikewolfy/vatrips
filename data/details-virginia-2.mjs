@@ -142,6 +142,20 @@ export const DETAILS = {
     'Pack a picnic.',
     ['Check road closures after winter weather.', 'Wear sturdy shoes.', 'Bring layers.']),
 
+  'jellystone-luray': d('A night or a weekend',
+    'Jellystone Park Luray is a Yogi Bear’s Jellystone Park camp-resort in the Shenandoah Valley. It offers cabins and campsites plus activities such as a jumping pillow, zip line, mini golf and wagon rides, wrapped in a Yogi Bear theme.\n\nIt is an easy base for Luray Caverns, the Luray Zoo and Skyline Drive in Shenandoah National Park, all within a short drive.',
+    ['Cabins and campsites', 'A jumping pillow, zip line and mini golf', 'Wagon rides', 'Yogi Bear character fun', 'Close to Luray Caverns and Skyline Drive'],
+    'Great for ages 2 to 12; the character activities and play areas suit younger kids best.',
+    'Cook at your site or cabin, or drive into Luray for restaurants.',
+    ['Book early for summer and October foliage weekends.', 'Check which activities are open in your season.', 'Combine with Luray Caverns and Shenandoah National Park.']),
+
+  'jellystone-natural-bridge': d('A night or a weekend',
+    'Jellystone Park Natural Bridge is a Yogi Bear’s Jellystone Park camp-resort on the James River in the Shenandoah Valley, with cabins and campsites and the usual Jellystone character fun.\n\nIt puts you close to Natural Bridge, the Virginia Safari Park and the college town of Lexington, so it works as a base for a Rockbridge County weekend.',
+    ['Cabins and campsites', 'Yogi Bear character fun', 'James River setting', 'Close to Natural Bridge and the Virginia Safari Park', 'A short drive to Lexington'],
+    'Good for ages 2 to 12.',
+    'Cook at your site or cabin, or drive to Lexington for restaurants.',
+    ['Book early for summer weekends.', 'Check which activities are open in your season.', 'Combine with the Safari Park and Natural Bridge.']),
+
   'luray-zoo': d('1–2 hours',
     'Luray Zoo is a small rescue zoo where many animals have been rescued from unwanted pet situations or private owners. It has monkeys, kangaroos, lemurs and a petting area.\n\nIt is an easy add-on to Luray Caverns.',
     ['Rescued exotic animals', 'A petting area', 'Monkeys and kangaroos', 'A small, friendly zoo', 'Close to Luray Caverns'],
