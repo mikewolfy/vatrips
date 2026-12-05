@@ -264,21 +264,6 @@ export const skiing = group('VA', 'Skiing & Snow in Virginia', [
     'https://www.omnihotels.com/hotels/bath-county-homestead'),
 ]);
 
-export const skiing = group('VA', 'Skiing & Snow in Virginia', [
-  P('massanutten-ski', 'Massanutten Ski & Snow Tubing', 'McGaheysville', 'Skiing & Snow', 150, '$$$', 4, 'wi', 'outdoor',
-    'Virginia’s Shenandoah Valley ski resort, with beginner-friendly slopes, a ski and snowboard school and a big snow-tubing park.',
-    'Tubing sessions sell out on weekends, so book online. Pair it with the indoor water park for a rainy or cold evening.',
-    'https://www.massresort.com'),
-  P('bryce-resort', 'Bryce Resort', 'Basye', 'Skiing & Snow', 180, '$$$', 4, 'wi,su', 'outdoor',
-    'A smaller, gentler mountain by Lake Laura with beginner slopes, tubing and a ski school, which is ideal for a first ski day. It is a lake and golf resort in the summer.',
-    'A good choice for nervous first-timers because the slopes are short and uncrowded on weekdays.',
-    'https://www.bryceresort.com'),
-  P('homestead-ski', 'The Omni Homestead Resort Skiing', 'Hot Springs', 'Skiing & Snow', 225, '$$$', 5, 'wi', 'outdoor',
-    'A historic mountain resort with a small ski area, an outdoor ice rink and tubing, making it a cozy winter weekend.',
-    'Check snow conditions before driving, and consider staying overnight since it is a long drive.',
-    'https://www.omnihotels.com/hotels/bath-county-homestead'),
-]);
-
 export const farAway = group('VA', 'Far Corners of Virginia', [
   P('chincoteague-va', 'Chincoteague & Assateague Island', 'Chincoteague', 'Animals', 270, '$', 0, 'sp,su,fa', 'outdoor',
     'Wild ponies, a lighthouse, a wide beach and a laid-back island town, with the famous Pony Swim the last week of July.',

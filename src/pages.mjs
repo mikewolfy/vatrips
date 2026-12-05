@@ -16,6 +16,9 @@ const cleanAuthor = (a) => {
   if (s.length > 55) s = s.slice(0, 52).replace(/\s+\S*$/, '') + '…';
   return s || 'Unknown author';
 };
+// Coordinates: data/coords.json (from Wikipedia) overlaid with hand-set values in data/coords-manual.json.
+const readJsonIf = (rel) => (existsSync(new URL(rel, import.meta.url)) ? JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')) : {});
+const COORDS = { ...readJsonIf('../data/coords.json'), ...readJsonIf('../data/coords-manual.json') };
 const photoFigure = (p, root = '../') => {
   const ph = PHOTOS[p.id];
   if (!ph) return '';
@@ -178,7 +181,7 @@ export function buildPages() {
       <p class="lede">A hand-built guide to ${ALL.length} family-friendly places around Richmond, across Virginia and beyond, from New York City to Disney World. Filter by drive time, kids’ ages, budget and season.</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="explore/">Explore everything</a>
-        <a class="btn btn-outline-light" href="richmond/">Around Richmond</a>
+        <a class="btn btn-outline-light" href="map/">Open the map</a>
       </div>
       <div class="hero-stats">
         <div><strong>${ALL.length}</strong><span>places</span></div>
@@ -243,7 +246,8 @@ export function buildPages() {
 </div></section>
 
 <section class="section tight"><div class="wrap">
-  <div class="grid cols-3">
+  <div class="grid cols-4">
+    <a class="card card-link" href="map/"><div class="card-icon" aria-hidden="true">📍</div><h3>Interactive map</h3><p>See every place on a map of Richmond, Virginia and the wider region.</p><span class="more">Open the map →</span></a>
     <a class="card card-link" href="itineraries/"><div class="card-icon" aria-hidden="true">🗺️</div><h3>Ready-made itineraries</h3><p>Williamsburg, the beach, Shenandoah, DC and more, planned hour by hour.</p><span class="more">See itineraries →</span></a>
     <a class="card card-link" href="free-and-cheap/"><div class="card-icon" aria-hidden="true">🎟️</div><h3>Free &amp; cheap</h3><p>${ALL.filter((p) => p.cost === 'Free').length} places that cost nothing to enter.</p><span class="more">Save money →</span></a>
     <a class="card card-link" href="rainy-day/"><div class="card-icon" aria-hidden="true">☔</div><h3>Rainy-day ideas</h3><p>${ALL.filter((p) => p.setting === 'indoor').length} indoor places for wet or freezing days.</p><span class="more">Stay dry →</span></a>
@@ -301,6 +305,46 @@ export function buildPages() {
   <p class="result-count"><span id="result-count"></span><span class="muted small">Sorted nearest first</span></p>
   <div id="regions">${cards(ALL.slice().sort((a, b) => a.mins - b.mins || a.name.localeCompare(b.name)))}</div>
   <div class="empty-state" id="empty" hidden>No places match those filters. Try widening your drive time or budget.</div>
+</div>`,
+  });
+
+  // Map ----------------------------------------------------------------------
+  const mapped = ALL.filter((p) => Array.isArray(COORDS[p.id]));
+  const unmapped = ALL.filter((p) => !Array.isArray(COORDS[p.id]));
+  if (unmapped.length) console.warn(`No coordinates for: ${unmapped.map((p) => p.id).join(', ')}`);
+  const mapData = mapped.map((p) => ({
+    id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : ''), lat: COORDS[p.id][0], lng: COORDS[p.id][1], cat: p.category, i: catIcon[p.category],
+    a: AREA(p), s: SECTION(p), m: p.mins, d: driveLabel(p.mins), $: p.cost, b: p.blurb.split('. ')[0].replace(/\.$/, '') + '.', ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '',
+  }));
+  pages.push({
+    path: 'map', title: 'Interactive Map',
+    description: 'An interactive map of family-friendly places around Richmond, across Virginia and in the wider mid-Atlantic and Southeast region.',
+    scripts: ['../vendor/leaflet/leaflet.js', '../vendor/leaflet/leaflet.markercluster.js', 'map.js'],
+    inlineHead: `<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">\n<link rel="stylesheet" href="../assets/vendor/leaflet/MarkerCluster.css">\n<link rel="stylesheet" href="../assets/vendor/leaflet/MarkerCluster.Default.css">\n<script type="application/json" id="map-data">${JSON.stringify(mapData).replace(/</g, '\\u003c')}</script>`,
+    body: `${pageHead({ title: 'Interactive Map', eyebrow: 'Explore', lede: `One map of every place, from downtown Richmond to Orlando. Zoom and drag to explore, tap a pin for details, and filter by type.` })}
+<div class="wrap section tight">
+  <div class="map-controls">
+    <div class="map-jump" role="group" aria-label="Zoom the map to">
+      <span class="small muted">Zoom to:</span>
+      <button class="chip" type="button" data-view="richmond">Richmond</button>
+      <button class="chip" type="button" data-view="virginia">Virginia</button>
+      <button class="chip" type="button" data-view="region">Mid-Atlantic &amp; Southeast</button>
+      <button class="chip" type="button" data-view="all">Everything</button>
+    </div>
+    <ul class="map-legend" aria-label="Legend">
+      <li><span class="dot dot-richmond"></span>Around Richmond</li>
+      <li><span class="dot dot-virginia"></span>Virginia beyond Richmond</li>
+      <li><span class="dot dot-beyond"></span>Beyond Virginia</li>
+    </ul>
+  </div>
+  <div class="chip-row filter-chips" id="map-chips" role="group" aria-label="Filter by type">
+    <button class="chip" type="button" data-chip="" aria-pressed="true">All</button>
+    ${CATEGORIES.map((c) => `<button class="chip" type="button" data-chip="${esc(c.name)}" aria-pressed="false">${c.icon} ${esc(c.name)}</button>`).join('')}
+  </div>
+  <p class="result-count"><span id="map-count"></span><span class="muted small">Pins are approximate. Use the Directions link for exact routing.</span></p>
+  <div id="map" class="map" role="region" aria-label="Map of family-friendly places" data-root="../"></div>
+  <noscript><p class="note card">The interactive map needs JavaScript. You can still browse every place on the <a href="../explore/">Explore page</a>.</p></noscript>
+  <p class="small muted" style="margin-top:0.8rem">Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, rendered with <a href="https://leafletjs.com" rel="noopener">Leaflet</a> and Leaflet.markercluster.</p>
 </div>`,
   });
 

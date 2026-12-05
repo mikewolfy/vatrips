@@ -18,6 +18,7 @@ mkdirSync(out, { recursive: true });
 // 1. Static assets
 cpSync(join(root, 'src', 'assets', 'css'), join(out, 'assets', 'css'), { recursive: true });
 cpSync(join(root, 'src', 'assets', 'js'), join(out, 'assets', 'js'), { recursive: true });
+if (existsSync(join(root, 'src', 'assets', 'vendor'))) cpSync(join(root, 'src', 'assets', 'vendor'), join(out, 'assets', 'vendor'), { recursive: true });
 if (existsSync(join(root, 'src', 'assets', 'images'))) cpSync(join(root, 'src', 'assets', 'images'), join(out, 'images'), { recursive: true });
 cpSync(join(root, 'src', 'static'), out, { recursive: true }); // favicon.svg, games/…
 writeFileSync(join(out, '.nojekyll'), '');
