@@ -584,3 +584,5 @@ table.results th, table.ref-table th { text-align: left; background: var(--surfa
 .fav-count[hidden] { display: none; }
 .fav-banner { padding: 0.8rem 1rem; margin-bottom: 1rem; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface-2); }
 .fav-actions { margin-bottom: 1.2rem; align-items: center; }
+
+.place-filters .toolbar { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }

@@ -21,6 +21,8 @@
     var cat = chipCat || val('cat');
     if (cat && d.cat !== cat) return false;
     var ar = val('area'); if (ar && d.area !== ar) return false;
+    var rg = val('region'); if (rg && d.region !== rg) return false;
+    var tw = val('town'); if (tw && d.town !== tw) return false;
     var st = val('state'); if (st && d.state !== st) return false;
     var max = val('max'); if (max && Number(d.mins) > Number(max)) return false;
     var cost = val('cost'); if (cost && costRank[d.cost] > costRank[cost]) return false;
@@ -41,7 +43,7 @@
   }
 
   function syncUrl() {
-    if (!controls.q || !window.history || !history.replaceState) return;
+    if (!Object.keys(controls).length || !window.history || !history.replaceState) return;
     var p = new URLSearchParams();
     Object.keys(controls).forEach(function (k) {
       var v = controls[k].value;
@@ -51,19 +53,39 @@
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
 
+  // Town list follows the chosen region / state.
+  var townSel = controls.town;
+  var townOpts = townSel ? Array.prototype.slice.call(townSel.options).slice(1) : [];
+  function fillTowns() {
+    if (!townSel) return;
+    var rg = val('region'), st = val('state'), keep = townSel.value;
+    while (townSel.options.length > 1) townSel.remove(1);
+    townOpts.forEach(function (o) {
+      if (rg && o.dataset.regions.split('|').indexOf(rg) === -1) return;
+      if (st && o.dataset.states.split('|').indexOf(st) === -1) return;
+      townSel.appendChild(o);
+    });
+    townSel.value = keep;
+    if (townSel.value !== keep) townSel.value = '';
+  }
+
   // Read initial state from the URL (e.g. explore/?max=60&cat=History)
   var params = new URLSearchParams(location.search);
   Object.keys(controls).forEach(function (k) {
     if (params.has(k)) controls[k].value = params.get(k);
   });
+  fillTowns();
+  if (townSel && params.has('town')) townSel.value = params.get('town');
 
   Object.keys(controls).forEach(function (k) {
-    controls[k].addEventListener(controls[k].tagName === 'INPUT' ? 'input' : 'change', apply);
+    controls[k].addEventListener(controls[k].tagName === 'INPUT' ? 'input' : 'change', function () { if (k === 'region' || k === 'state') fillTowns(); apply(); });
   });
   chips.forEach(function (b) { b.addEventListener('click', function () { chipCat = b.dataset.chip || ''; apply(); }); });
   var reset = document.getElementById('f-reset');
   if (reset) reset.addEventListener('click', function () {
     Object.keys(controls).forEach(function (k) { controls[k].value = k === 'max' ? '999' : ''; });
+    chipCat = '';
+    fillTowns();
     apply();
   });
   apply();
