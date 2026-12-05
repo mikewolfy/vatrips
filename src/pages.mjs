@@ -6,7 +6,9 @@ import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farA
 import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips, newEngland } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
-import { GUIDES } from '../data/guides.mjs';
+import { GUIDES as BASE_GUIDES } from '../data/guides.mjs';
+import { OPTIONS, MORE_GUIDES } from '../data/guides-more.mjs';
+const GUIDES = [...BASE_GUIDES, ...MORE_GUIDES].map((g) => ({ ...g, options: g.options || OPTIONS[g.id] || [] }));
 import { DETAILS } from '../data/details.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -184,6 +186,23 @@ function linkify(text) {
     if (!p) throw new Error(`Itinerary references unknown place: ${id}`);
     return `<a href="../places/${id}/">${esc(p.name)}</a>`;
   });
+}
+
+const rad = (x) => (x * Math.PI) / 180;
+const miles = (a, b) => {
+  const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+};
+/** Place ids mentioned as [[id]] anywhere in some text or data. */
+const idsIn = (x) => [...new Set([...JSON.stringify(x).matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map((m) => m[1]))];
+/** Places near a set of stops (but not among them), nearest first. */
+function nearbyTo(stopIds, limit = 8, radius = 30) {
+  const have = new Set(stopIds);
+  const pts = stopIds.map((id) => COORDS[id]).filter(Array.isArray);
+  if (!pts.length) return [];
+  return ALL.filter((q) => !have.has(q.id) && Array.isArray(COORDS[q.id]))
+    .map((q) => ({ q, mi: Math.min(...pts.map((pt) => miles(pt, COORDS[q.id]))) }))
+    .sort((a, b) => a.mi - b.mi).filter((x, i, arr) => x.mi <= radius || (arr.filter((y) => y.mi <= radius).length < 4 && x.mi <= radius * 2.5 && i < limit)).slice(0, limit);
 }
 
 // ---- Pages -----------------------------------------------------------------
@@ -423,6 +442,7 @@ export function buildPages() {
     <div class="chip-row"><span class="chip">${esc(i.length)}</span><span class="chip chip-drive">🚗 ${esc(i.drive)}</span></div></div></div>
     <p>${esc(i.blurb)}</p>
     ${i.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, s]) => `<li><span class="when">${esc(t)}</span><span>${linkify(s)}</span></li>`).join('')}</ol>`).join('')}
+    ${(() => { const near = nearbyTo(idsIn(i.days), 6, 25); return near.length ? `<h3 class="day-label">Nearby attractions</h3><div class="chip-row">${near.map((x) => `<a class="chip" href="../places/${esc(x.q.id)}/">${catIcon[x.q.category]} ${esc(x.q.name)}</a>`).join('')}</div>` : ''; })()}
   </section>`).join('\n  ')}
   </div>
 </div>`,
@@ -430,10 +450,13 @@ export function buildPages() {
 
   // Destination guides -------------------------------------------------------
   for (const g of GUIDES) {
-    const stopPlaces = g.stops.map((id) => { const p = byId.get(id); if (!p) throw new Error(`Guide ${g.id} references unknown place: ${id}`); return p; });
+    const mentioned = idsIn([g.days, g.options, g.base, g.stay]);
+    const stopIds = [...g.stops, ...mentioned.filter((id) => !g.stops.includes(id))];
+    const stopPlaces = stopIds.map((id) => { const p = byId.get(id); if (!p) throw new Error(`Guide ${g.id} references unknown place: ${id}`); return p; });
+    const nearGuide = nearbyTo(stopIds);
     const tripLinkify = (text) => linkify(text).replace(/href="\.\.\/places\//g, 'href="../../places/');
     const mapPts = stopPlaces.filter((p) => Array.isArray(COORDS[p.id])).map((p) => ({ id: p.id, n: p.name, lat: COORDS[p.id][0], lng: COORDS[p.id][1] }));
-    const others = GUIDES.filter((x) => x.id !== g.id).slice(0, 3);
+    const others = GUIDES.filter((x) => x.id !== g.id).sort((a, b) => Math.abs(a.stops.length - g.stops.length) - Math.abs(b.stops.length - g.stops.length)).slice(0, 3);
     pages.push({
       path: `itineraries/${g.id}`,
       title: `${g.title} Itinerary`,
@@ -447,6 +470,7 @@ export function buildPages() {
       <div class="chip-row"><span class="chip">${esc(g.length)}</span><span class="chip chip-drive">🚗 ${esc(g.from)} from Richmond</span></div>
       <h2>The plan</h2>
       ${g.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, x]) => `<li><span class="when">${esc(t)}</span><span>${tripLinkify(x)}</span></li>`).join('')}</ol>`).join('')}
+      ${g.options.length ? `<h2>Other ways to do it</h2><div class="stack">${g.options.map((o) => `<section class="card option"><h3>${esc(o.label)}</h3>${o.blurb ? `<p class="muted">${esc(o.blurb)}</p>` : ''}<ol class="timeline">${o.steps.map(([t, x]) => `<li><span class="when">${esc(t)}</span><span>${tripLinkify(x)}</span></li>`).join('')}</ol></section>`).join('')}</div>` : ''}
       <h2>Where to base yourself</h2>
       <p>${esc(g.base)}</p>
       <p>${tripLinkify(g.stay)}</p>
@@ -459,6 +483,7 @@ export function buildPages() {
       <div class="card"><h2 class="side-title">Places on this trip</h2><ul class="link-list stop-list">${stopPlaces.map((p) => `<li><a href="../../places/${esc(p.id)}/">${catIcon[p.category]} ${esc(p.name)}</a> <span class="small muted">${driveLabel(p.mins)}</span></li>`).join('')}</ul></div>
     </aside>
   </div>
+  ${nearGuide.length ? `<h2>Nearby attractions</h2><p class="muted">Other places on this site within about 30 miles of these stops.</p><div class="mini-grid">${nearGuide.map((x) => `<a class="mini-place" href="../../places/${esc(x.q.id)}/">${PHOTOS[x.q.id] ? `<img src="../../images/places/${esc(PHOTOS[x.q.id].file)}" alt="" loading="lazy">` : `<span class="mini-icon" aria-hidden="true">${catIcon[x.q.category]}</span>`}<span><strong>${esc(x.q.name)}</strong><small>${esc(x.q.city.replace(/, [A-Z]{2}$/, ''))} · ${Math.max(1, Math.round(x.mi))} mi from a stop</small></span></a>`).join('')}</div>` : ''}
   <h2>More itineraries</h2>
   <div class="mini-grid">${others.map((o) => `<a class="mini-place" href="../${o.id}/"><span class="mini-icon" aria-hidden="true">${o.icon}</span><span><strong>${esc(o.title)}</strong><small>${esc(o.length)}</small></span></a>`).join('')}</div>
 </div>`,
@@ -606,11 +631,6 @@ export function buildPages() {
   // Place detail pages -------------------------------------------------------
   const missing = ALL.filter((p) => !DETAILS[p.id]);
   if (missing.length) console.warn(`No detail entry for: ${missing.map((p) => p.id).join(', ')}`);
-  const rad = (x) => (x * Math.PI) / 180;
-  const miles = (a, b) => {
-    const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
-    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
-  };
   const RVA = [37.5407, -77.436];
   const miniCard = (q, extra = '') => `<a class="mini-place" href="../${esc(q.id)}/">${PHOTOS[q.id] ? `<img src="../../images/places/${esc(PHOTOS[q.id].file)}" alt="" loading="lazy">` : `<span class="mini-icon" aria-hidden="true">${catIcon[q.category]}</span>`}<span><strong>${esc(q.name)}</strong><small>${esc(q.city)} · ${driveLabel(q.mins)}${extra}</small></span></a>`;
   const AREA_LABEL = { richmond: 'Around Richmond', virginia: 'Virginia beyond Richmond', beyond: 'Beyond Virginia' };
