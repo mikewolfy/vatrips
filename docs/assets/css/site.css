@@ -600,3 +600,6 @@ table.results th, table.ref-table th { text-align: left; background: var(--surfa
 .search-hit h3 { margin: 0; }
 .search-hit p { margin: 0.2rem 0 0; }
 
+
+.option h3 { margin: 0 0 0.2rem; }
+.option .muted { margin: 0 0 0.6rem; }

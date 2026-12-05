@@ -33,7 +33,7 @@ export const ITINERARIES = [
       { label: 'Day 1: History', steps: [
         ['Morning', 'Walk the streets of [[colonial-williamsburg]], and catch a trades demonstration.'],
         ['Afternoon', 'Drive the Colonial Parkway to [[jamestown]], where kids can board the ship replicas.'],
-        ['Evening', 'Dinner in a Merchants Square eatery, or go back for the lantern tours.'],
+        ['Evening', 'Dinner in a Merchants Square eatery, or go back for the lantern tours. Staying at [[jellystone-williamsburg]] gives kids a cabin-and-campfire base instead of a hotel.'],
       ]},
       { label: 'Day 2: Thrills', steps: [
         ['All day', 'Spend it at [[busch-gardens]], or [[water-country]] in summer. On the way home, stop at [[yorktown]] if there is still energy.'],
@@ -60,7 +60,7 @@ export const ITINERARIES = [
     days: [
       { label: 'Day 1', steps: [
         ['Morning', 'Drive up to [[shenandoah-np]] and take Skyline Drive with easy overlook stops.'],
-        ['Afternoon', 'Short hikes with young kids, such as Stony Man or Limberlost.'],
+        ['Afternoon', 'Short hikes with young kids, such as Stony Man or Limberlost. For a base with cabins, try [[jellystone-luray]] near Luray.'],
       ]},
       { label: 'Day 2', steps: [
         ['Morning', 'Underground at [[luray-caverns]], which is warm-ish and dry in any weather.'],
