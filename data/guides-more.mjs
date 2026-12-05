@@ -85,6 +85,10 @@ export const OPTIONS = {
       T('Morning', 'The [[national-zoo]] is free and stroller friendly. Go early and see the pandas and big cats first.'),
       T('Afternoon', 'Let little ones run on the grass of the [[dc-mall]] and pick one museum.'),
     ]},
+    { label: 'Option: Smithsonian favorites', blurb: 'Two big museums and some outdoor time.', steps: [
+      T('Morning', 'The [[nmnh]] for dinosaurs and the Hope Diamond, then the [[nasm]] for planes and rockets.'),
+      T('Afternoon', 'Walk Georgetown’s waterfront and the canal path in [[georgetown]].'),
+    ]},
     { label: 'Option: Cherry blossoms', blurb: 'Late March to early April, depending on the bloom.', steps: [
       T('Early', 'See the [[cherry-blossoms]] along the Tidal Basin before the crowds.'),
       T('Later', 'Add the [[monuments-night]] after dinner for a quieter second look.'),
@@ -367,9 +371,13 @@ export const MORE_GUIDES = [
         T('Day 1', 'Raft or zip at the [[whitewater-center]].'),
         T('Day 2', 'Drive to [[grandfather-mountain]] for the swinging bridge.'),
       ]},
+      { label: 'Racing option', blurb: 'For car-obsessed kids.', steps: [
+        T('Day 1', 'The [[nascar-hall]] in uptown Charlotte.'),
+        T('Day 2', '[[carowinds]] or the [[whitewater-center]].'),
+      ]},
       { label: 'Mountain option', blurb: 'Gentle scenery.', steps: [
         T('Day 1', '[[biltmore]].'),
-        T('Day 2', '[[grandfather-mountain]] and the Parkway.'),
+        T('Day 2', '[[grandfather-mountain]] and the Parkway, or [[chimney-rock]] on the way home.'),
       ]},
     ],
     stops: ['carowinds', 'whitewater-center', 'biltmore', 'grandfather-mountain'],

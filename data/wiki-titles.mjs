@@ -1,5 +1,8 @@
 // Wikipedia article title for each place id, used by the photo and coordinate helper scripts.
+import { readFileSync } from 'node:fs';
+const MORE = JSON.parse(readFileSync(new URL('./wiki-titles-more.json', import.meta.url), 'utf8'));
 export const TITLES = {
+  ...MORE,
   maymont: 'Maymont', smv: 'Science Museum of Virginia', cmor: "Children's Museum of Richmond", vmfa: 'Virginia Museum of Fine Arts',
   lewisginter: 'Lewis Ginter Botanical Garden', belleisle: 'Belle Isle (Richmond, Virginia)', 'capital-trail': 'Virginia Capital Trail',
   capitol: 'Virginia State Capitol', acwm: 'American Civil War Museum', rnbp: 'Richmond National Battlefield Park',

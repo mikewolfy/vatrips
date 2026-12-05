@@ -49,7 +49,7 @@ for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category
 const AREA = (p) => (p.state !== 'VA' ? 'beyond' : p.region === 'Richmond Area' ? 'richmond' : 'virginia');
 const AREA_PAGE = { richmond: 'richmond', virginia: 'virginia', beyond: 'beyond-virginia' };
 const SECTION = (p) => AREA_PAGE[AREA(p)];
-const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia', MA: 'Massachusetts' };
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia', MA: 'Massachusetts', CT: 'Connecticut' };
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------
@@ -72,6 +72,9 @@ const settingLabel = { indoor: 'Indoors', outdoor: 'Outdoors', both: 'Indoors & 
 const seasonNames = { sp: 'Spring', su: 'Summer', fa: 'Fall', wi: 'Winter' };
 const seasonLabel = (s) => (s.length === 4 ? 'Year-round' : s.map((x) => seasonNames[x]).join(', '));
 
+/** Save-to-favorites button. variant: 'pill' (on cards) or 'lg' (page header). */
+const favBtn = (id, name, variant = 'pill') => `<button class="fav-btn fav-${variant}" type="button" data-fav="${esc(id)}" data-on="Saved" data-off="Save" aria-pressed="false" aria-label="Save ${esc(name)} to favorites" title="Save to favorites"><span class="fav-heart" aria-hidden="true">♡</span> <span class="fav-label">Save</span></button>`;
+
 function cardExtras(p) {
   const dt = DETAILS[p.id];
   if (!dt) return '';
@@ -85,7 +88,7 @@ function card(p) {
   ].join('');
   return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-region="${esc(p.region || '')}" data-town="${esc(townOf(p))}" data-area="${AREA(p)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
   ${photoFigure(p)}
-  <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="Save ${esc(p.name)} to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
+  ${favBtn(p.id, p.name)}
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
     <div>
@@ -432,13 +435,13 @@ export function buildPages() {
   <h2>Destination guides</h2>
   <p class="muted">Several attractions in one area, planned as a day or a weekend.</p>
   <div class="grid cols-3 guide-grid" style="margin-bottom:2rem">
-    ${GUIDES.map((g) => `<a class="card card-link" href="${g.id}/"><div class="card-icon" aria-hidden="true">${g.icon}</div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><span class="chip-row"><span class="chip">${esc(g.length)}</span><span class="chip chip-drive">🚗 ${esc(g.from)}</span></span><span class="more">See the plan →</span></a>`).join('\n    ')}
+    ${GUIDES.map((g) => `<div class="card-wrap">${favBtn(`it:${g.id}`, `${g.title} itinerary`)}<a class="card card-link" href="${g.id}/"><div class="card-icon" aria-hidden="true">${g.icon}</div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><span class="chip-row"><span class="chip">${esc(g.length)}</span><span class="chip chip-drive">🚗 ${esc(g.from)}</span></span><span class="more">See the plan →</span></a></div>`).join('\n    ')}
   </div>
   <h2>Quick sample plans</h2>
   <div class="chip-row" style="margin-bottom:1.5rem">${ITINERARIES.map((i) => `<a class="chip" href="#${i.id}">${i.icon} ${esc(i.title)}</a>`).join('')}</div>
   <div class="stack">
   ${ITINERARIES.map((i) => `<section class="card itinerary" id="${i.id}">
-    <div class="it-head"><span class="place-icon" aria-hidden="true">${i.icon}</span><div><h2>${esc(i.title)}</h2>
+    ${favBtn(`it:${i.id}`, i.title)}<div class="it-head"><span class="place-icon" aria-hidden="true">${i.icon}</span><div><h2>${esc(i.title)}</h2>
     <div class="chip-row"><span class="chip">${esc(i.length)}</span><span class="chip chip-drive">🚗 ${esc(i.drive)}</span></div></div></div>
     <p>${esc(i.blurb)}</p>
     ${i.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, s]) => `<li><span class="when">${esc(t)}</span><span>${linkify(s)}</span></li>`).join('')}</ol>`).join('')}
@@ -463,7 +466,7 @@ export function buildPages() {
       description: `${g.title} with kids: ${g.blurb}`.slice(0, 200),
       scripts: mapPts.length ? ['../vendor/leaflet/leaflet.js', 'detail.js'] : [],
       inlineHead: mapPts.length ? `<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">\n<script type="application/json" id="trip-map-data">${JSON.stringify(mapPts).replace(/</g, '\\u003c')}</script>` : '',
-      body: `${pageHead({ title: g.title, eyebrow: 'Itinerary', lede: esc(g.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: 'Itineraries', href: '../' }, { label: g.title }] })}
+      body: `${pageHead({ title: g.title, eyebrow: 'Itinerary', lede: esc(g.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: 'Itineraries', href: '../' }, { label: g.title }], actions: favBtn(`it:${g.id}`, `${g.title} itinerary`, 'lg') })}
 <div class="wrap section tight detail">
   <div class="detail-grid">
     <div class="detail-main">
@@ -609,12 +612,15 @@ export function buildPages() {
   });
 
   // Favorites ----------------------------------------------------------------
-  const favData = ALL.map((p) => ({ id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : `, ${p.state}`), i: catIcon[p.category], cat: p.category, d: driveLabel(p.mins), m: p.mins, $: p.cost, b: p.blurb, ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '' }));
+  const favData = ALL.map((p) => ({ id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : `, ${p.state}`), i: catIcon[p.category], cat: p.category, d: driveLabel(p.mins), m: p.mins, $: p.cost, b: p.blurb, ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '' })).concat(
+    GUIDES.map((g) => ({ id: `it:${g.id}`, n: g.title, c: g.length, i: g.icon, cat: 'Itinerary', d: g.from, m: 9e5, $: '', b: g.blurb, ph: '', u: `itineraries/${g.id}/` })),
+    ITINERARIES.map((x) => ({ id: `it:${x.id}`, n: x.title, c: x.length, i: x.icon, cat: 'Itinerary', d: x.drive, m: 9e5, $: '', b: x.blurb, ph: '', u: `itineraries/#${x.id}` })),
+  );
   pages.push({
     path: 'favorites', title: 'My Favorites',
     description: 'Your saved places, stored in this browser, with a link you can share.',
     inlineHead: `<script type="application/json" id="fav-data">${JSON.stringify(favData).replace(/</g, '\\u003c')}</script>`,
-    body: `${pageHead({ title: 'My Favorites', eyebrow: 'Plan', lede: 'Tap the ♡ on any place to save it. Favorites live in this browser, and you can share your list with a link.' })}
+    body: `${pageHead({ title: 'My Favorites', eyebrow: 'Plan', lede: 'Tap the ♡ Save button on any place or itinerary to keep it here. Favorites live in this browser, and you can share your list with a link.' })}
 <div class="wrap section tight" id="fav-root" data-root="../">
   <div class="fav-banner" id="fav-banner" hidden></div>
   <div class="btn-row fav-actions" id="fav-actions" hidden>
@@ -622,6 +628,9 @@ export function buildPages() {
     <button class="btn btn-ghost" type="button" id="fav-clear">Clear all</button>
     <span class="small muted" id="fav-status" role="status"></span>
   </div>
+  <h2 id="fav-it-h" hidden>Itineraries</h2>
+  <div class="grid cols-2 place-grid" id="fav-it-list"></div>
+  <h2 id="fav-pl-h" hidden>Places</h2>
   <div class="grid cols-2 place-grid" id="fav-list"></div>
   <div class="empty-state" id="fav-empty" hidden>No favorites yet. Browse <a href="../richmond/">Richmond</a>, <a href="../virginia/">Virginia</a> or <a href="../explore/">everything</a> and tap the ♡ to save places here.</div>
   <noscript><p>Favorites need JavaScript enabled.</p></noscript>
@@ -663,7 +672,7 @@ export function buildPages() {
       description: `${p.name} in ${p.city}: ${dt.overview[0]}`.slice(0, 200),
       scripts: c ? ['../vendor/leaflet/leaflet.js', 'detail.js'] : [],
       inlineHead: c ? `<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">\n<script type="application/json" id="place-map-data">${detailMap}</script>` : '',
-      body: `${pageHead({ title: p.name, eyebrow: `${p.city}${p.state === 'VA' ? ', VA' : `, ${p.state}`}`, lede: esc(p.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: AREA_LABEL[AREA(p)], href: `../../${SECTION(p)}/` }, { label: p.name }] })}
+      body: `${pageHead({ title: p.name, eyebrow: `${p.city}${p.state === 'VA' ? ', VA' : `, ${p.state}`}`, lede: esc(p.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: AREA_LABEL[AREA(p)], href: `../../${SECTION(p)}/` }, { label: p.name }], actions: favBtn(p.id, p.name, 'lg') })}
 <div class="wrap section tight detail">
   <div class="detail-grid">
     <div class="detail-main">
@@ -678,7 +687,7 @@ export function buildPages() {
       <ul class="detail-list">${[...dt.plan, p.tip].map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       <h2>Food</h2>
       <p>${esc(dt.eat)}</p>
-      <div class="btn-row detail-links"><button class="btn fav-btn-lg fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="fav-label">Save to favorites</span></button>${links}</div>
+      <div class="btn-row detail-links">${favBtn(p.id, p.name, 'lg')}${links}</div>
     </div>
     <aside class="detail-side">
       <div class="card"><h2 class="side-title">Quick facts</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>

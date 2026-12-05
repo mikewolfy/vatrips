@@ -57,7 +57,7 @@ function header(root, current) {
     const isCurrent = entry.items.some((i) => i.path === current);
     return `<div class="nav-group">
         <button class="nav-btn${isCurrent ? ' is-current' : ''}" type="button" aria-haspopup="true" aria-expanded="false">${esc(entry.group)}</button>
-        <div class="menu"><div class="menu-title">${esc(entry.group)}</div>${entry.items.map(link).join('')}</div>
+        <div class="menu${entry.items.length > 8 ? ' menu-wide' : ''}"><div class="menu-title">${esc(entry.group)}</div>${entry.items.map(link).join('')}</div>
       </div>`;
   }).join('\n      ');
 
@@ -110,7 +110,7 @@ function footer(root) {
 
 // ---- Page chrome -----------------------------------------------------------
 /** Header band used at the top of inner pages. */
-export function pageHead({ title, lede, eyebrow, crumbs = [] }) {
+export function pageHead({ title, lede, eyebrow, crumbs = [], actions = '' }) {
   const trail = crumbs.length
     ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs
         .map((c) => (c.href ? `<a href="${c.href}">${esc(c.label)}</a><span aria-hidden="true">/</span>` : `<span>${esc(c.label)}</span>`))
@@ -121,6 +121,7 @@ export function pageHead({ title, lede, eyebrow, crumbs = [] }) {
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     <h1>${esc(title)}</h1>
     ${lede ? `<p class="lede">${lede}</p>` : ''}
+    ${actions ? `<div class="head-actions">${actions}</div>` : ''}
   </div></section>`;
 }
 
