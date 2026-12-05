@@ -38,6 +38,24 @@ export const williamsburg = group('VA', 'Williamsburg & the Peninsula', [
     'A moat-surrounded stone fort at the tip of the Virginia Peninsula, tied to “Freedom’s Fortress” history, with a beach and Chesapeake Bay views.',
     'Walk the casemates and wall, then picnic on the beach.',
     'https://www.nps.gov/fomr'),
+  P('jamestown-ferry', 'Jamestown–Scotland Ferry', 'Jamestown', 'Arts & Fun', 60, 'Free', 0, 'all', 'outdoor',
+    'A free, roughly 15-minute state-run ferry ride across the James River that kids love, and a fun shortcut between Williamsburg and Surry.',
+    'It runs year-round but waits can be long at peak times. Check the schedule and stay clear of the cars when on deck.'),
+  P('chippokes', 'Chippokes Plantation State Park', 'Surry', 'Farms & Food', 60, '$', 0, 'sp,su,fa', 'outdoor',
+    'A historic working farm with a farm and forestry museum, mansion tours, a pool and trails beside the James River.',
+    'Check which attractions are open, since some are seasonal. It is a quiet alternative to Williamsburg crowds.',
+    'https://www.dcr.virginia.gov/state-parks/chippokes-plantation'),
+  P('bacons-castle', 'Bacon’s Castle', 'Surry', 'History', 60, '$$', 6, 'sp,su,fa', 'both',
+    'A rare 1665 Jacobean brick house, one of the oldest in English North America, with costumed tours and grounds to explore.',
+    'Open seasonally. Pair it with Chippokes and the ferry.'),
+  P('shirley-plantation', 'Shirley Plantation', 'Charles City', 'History', 40, '$$', 6, 'sp,su,fa', 'both',
+    'Virginia’s oldest plantation (1613), a Georgian mansion on the James River that has stayed in the same family for generations.',
+    'Check tour times, and combine with Berkeley Plantation down the road.',
+    'https://www.shirleyplantation.com'),
+  P('berkeley', 'Berkeley Plantation', 'Charles City', 'History', 40, '$$', 6, 'sp,su,fa', 'both',
+    'The birthplace of President William Henry Harrison and a site where settlers held an early Thanksgiving in 1619, with terraced gardens on the James.',
+    'Check seasonal hours. The gardens are lovely for a stroll with younger kids.',
+    'https://www.berkeleyplantation.com'),
 ]);
 
 export const hamptonRoads = group('VA', 'Hampton Roads & the Beach', [
@@ -69,6 +87,10 @@ export const hamptonRoads = group('VA', 'Hampton Roads & the Beach', [
     'Cypress swamps, Chesapeake Bay beach, 19 miles of trails and camping, all next to the busy resort strip.',
     'The Bald Cypress Trail is the family favorite. Book camping far ahead.',
     'https://www.dcr.virginia.gov/state-parks/first-landing'),
+  P('ocean-breeze', 'Ocean Breeze Waterpark', 'Virginia Beach', 'Theme & Water Parks', 105, '$$$', 0, 'su', 'outdoor',
+    'Slides, a wave pool and kids’ areas at a summer water park in Virginia Beach, with a small amusement area next door.',
+    'Check the season dates, and go on a weekday to avoid the beach-weekend crowds.',
+    'https://www.oceanbreezewaterpark.com'),
 ]);
 
 export const northVa = group('VA', 'Fredericksburg & Northern Virginia', [
@@ -155,6 +177,10 @@ export const piedmont = group('VA', 'Charlottesville & the Piedmont', [
     'The closest big ski area to Richmond, with a family-friendly slope mix, ski school, tubing and, in summer, hiking, pools and an adventure center.',
     'Book lessons and rentals ahead on weekends and holidays. Weekdays are quieter and often cheaper.',
     'https://www.wintergreenresort.com'),
+  P('chiles-peach', 'Chiles Peach Orchard', 'Crozet', 'Farms & Food', 85, '$$', 0, 'su,fa', 'outdoor',
+    'Pick-your-own peaches and apples with a farm market and mountain views near Charlottesville.',
+    'Check the farm’s page for what is ripe before you drive.',
+    'https://www.chilesfamilyorchards.com'),
 ]);
 
 export const shenandoah = group('VA', 'Shenandoah Valley & Blue Ridge', [
@@ -194,6 +220,33 @@ export const shenandoah = group('VA', 'Shenandoah Valley & Blue Ridge', [
     'America’s favorite scenic drive, with easy overlooks and short hikes at Humpback Rocks and a pioneer farm museum.',
     'Short hike at Humpback Rocks for tweens. Check road closures after winter weather.',
     'https://www.nps.gov/blri'),
+  P('luray-zoo', 'Luray Zoo', 'Luray', 'Animals', 150, '$$', 0, 'sp,su,fa', 'outdoor',
+    'A small rescue zoo with monkeys, kangaroos and a petting area, an easy add-on to Luray Caverns.',
+    'Plan about an hour. Check seasonal hours.',
+    'https://www.lurayzoo.com'),
+  P('shenandoah-caverns', 'Shenandoah Caverns', 'Quicksburg', 'Nature & Hiking', 165, '$$', 0, 'all', 'indoor',
+    'An easy, stroller-friendly cave known for its colorful formations, with an on-site parade float museum.',
+    'It is cool inside all year, so bring a light jacket.',
+    'https://www.shenandoahcaverns.com'),
+  P('dinosaur-land', 'Dinosaur Land', 'White Post', 'Arts & Fun', 170, '$', 0, 'sp,su,fa', 'outdoor',
+    'A classic roadside attraction with dozens of giant dinosaur statues, a retro stop that little kids adore.',
+    'Short stop of about an hour, so combine with Skyline Drive or Front Royal.'),
+  P('shenandoah-river-sp', 'Shenandoah River State Park', 'Bentonville', 'Nature & Hiking', 165, '$', 0, 'sp,su,fa', 'outdoor',
+    'Hiking, picnicking, and tubing or canoeing on the South Fork of the Shenandoah River, with cabins and a visitor center.',
+    'Rent boats or tubes locally and check river levels first.',
+    'https://www.dcr.virginia.gov/state-parks/shenandoah-river'),
+  P('lexington', 'Historic Lexington', 'Lexington', 'Cities & Towns', 150, '$', 0, 'all', 'both',
+    'A pretty college town with Washington and Lee, VMI and its museum, the Stonewall Jackson House and a walkable downtown.',
+    'Pair it with Natural Bridge for a full day.',
+    'https://www.lexingtonvirginia.com'),
+  P('peaks-of-otter', 'Peaks of Otter', 'Bedford', 'Nature & Hiking', 165, 'Free', 5, 'sp,su,fa', 'outdoor',
+    'A Blue Ridge Parkway recreation area with an easy loop around Abbott Lake and the steeper Sharp Top climb for older kids.',
+    'Little ones can enjoy the lake loop. Sharp Top is a real climb, and a seasonal shuttle covers part of the way.',
+    'https://www.nps.gov/blri'),
+  P('dday-memorial', 'National D-Day Memorial', 'Bedford', 'History', 165, '$', 8, 'all', 'outdoor',
+    'The nation’s official D-Day memorial, with sculptures and a plaza honoring the Allied invasion of Normandy. Bedford lost many citizens on D-Day.',
+    'Pair with Peaks of Otter on the same trip.',
+    'https://www.dday.org'),
 ]);
 
 export const skiing = group('VA', 'Skiing & Snow in Virginia', [
@@ -228,4 +281,12 @@ export const farAway = group('VA', 'Far Corners of Virginia', [
     'A mountain lake with a swim beach, paddle boats, cabins and hiking trails, in Virginia’s southwest.',
     'A quiet, affordable getaway. Reserve cabins early for summer.',
     'https://www.dcr.virginia.gov/state-parks/hungry-mother'),
+  P('booker-t-washington', 'Booker T. Washington National Monument', 'Hardy', 'History', 160, 'Free', 6, 'all', 'outdoor',
+    'The tobacco farm where Booker T. Washington was born into slavery, with a working farm, trails and a Junior Ranger program.',
+    'Pair it with Smith Mountain Lake just up the road.',
+    'https://www.nps.gov/bowa'),
+  P('smith-mountain-lake', 'Smith Mountain Lake State Park', 'Huddleston', 'Beaches & Water', 170, '$', 0, 'sp,su,fa', 'outdoor',
+    'A huge Blue Ridge lake with a swimming beach, boat rentals, trails and camping.',
+    'Weekends in summer are busy. Midweek is calmer.',
+    'https://www.dcr.virginia.gov/state-parks/smith-mountain-lake'),
 ]);

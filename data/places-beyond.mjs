@@ -1,4 +1,4 @@
-import { place as P, group } from './helpers.mjs';
+import { place as P, group, inState } from './helpers.mjs';
 
 // Washington DC, Maryland, Delaware, Pennsylvania, North Carolina, West Virginia and Tennessee.
 export const dc = group('DC', 'Washington, DC', [
@@ -18,6 +18,18 @@ export const dc = group('DC', 'Washington, DC', [
     'Gadgets, gizmos and interactive missions that let kids go undercover, a hit with tweens.',
     'Book timed tickets online, and plan about three hours.',
     'https://www.spymuseum.org'),
+  P('monuments-night', 'Monuments by Night', 'Washington, DC', 'History', 120, 'Free', 5, 'all', 'outdoor',
+    'See the Lincoln Memorial, Jefferson Memorial and Washington Monument lit up after dark, a magical end to a DC day.',
+    'Park near the Tidal Basin or take the Metro, and stay for sunset. Bring jackets in cooler months.',
+    'https://www.nps.gov/nama'),
+  P('us-botanic', 'U.S. Botanic Garden', 'Washington, DC', 'Nature & Hiking', 120, 'Free', 0, 'all', 'both',
+    'A free glass conservatory at the foot of the Capitol with jungle, desert and orchid rooms, plus an outdoor children’s garden.',
+    'A warm, quiet stop on a cold day. Combine with the Capitol or National Mall.',
+    'https://www.usbg.gov'),
+  P('building-museum', 'National Building Museum', 'Washington, DC', 'Museums & Science', 120, '$$', 0, 'all', 'indoor',
+    'A soaring Great Hall with a hands-on building play area for young kids, plus exhibits on architecture and engineering.',
+    'Great for little builders. Check which exhibits are open for kids.',
+    'https://www.nbm.org'),
 ]);
 
 export const maryland = group('MD', 'Maryland & Delmarva', [
@@ -61,6 +73,20 @@ export const maryland = group('MD', 'Maryland & Delmarva', [
     'A pretty, creekside downtown with shops, murals and plenty of family-friendly restaurants.',
     'Combine with Antietam or Harpers Ferry for a weekend.',
     'https://www.visitfrederick.org'),
+  P('sandy-point', 'Sandy Point State Park', 'Annapolis', 'Beaches & Water', 155, '$', 0, 'sp,su,fa', 'outdoor',
+    'A Chesapeake Bay beach at the foot of the Bay Bridge, with shallow swimming, fishing and picnic areas.',
+    'Day-use fees apply, and summer weekends are busy.'),
+  P('deep-creek', 'Deep Creek Lake', 'McHenry', 'Beaches & Water', 300, '$$', 0, 'sp,su,fa,wi', 'outdoor',
+    'Maryland’s largest freshwater lake, with boating, swimming, hiking, a state park and nearby Wisp mountain resort for skiing and summer tubing.',
+    'Rent a lake house for a week. Winter gets snow and skiing too.'),
+  P('port-discovery', 'Port Discovery Children’s Museum', 'Baltimore', 'Museums & Science', 165, '$$', 0, 'all', 'indoor',
+    'A three-story hands-on children’s museum in downtown Baltimore with climbing, art and pretend-play areas.',
+    'Best for ages 1–10. Combine with the Inner Harbor.',
+    'https://www.portdiscovery.org'),
+  P('maryland-zoo', 'The Maryland Zoo', 'Baltimore', 'Animals', 170, '$$', 0, 'all', 'outdoor',
+    'A zoo in Druid Hill Park known for its African penguin colony, with giraffes, a children’s zoo and a train.',
+    'Hilly in places, so bring a stroller or wagon.',
+    'https://www.marylandzoo.org'),
 ]);
 
 export const paDe = group('PA', 'Pennsylvania & Delaware', [
@@ -84,10 +110,25 @@ export const paDe = group('PA', 'Pennsylvania & Delaware', [
     'The Liberty Bell and Independence Hall, plus the Franklin Institute’s giant walk-through heart and more kid-friendly museums.',
     'Reserve timed tickets for Independence Hall. Take the train from a suburban station.',
     'https://www.visitphilly.com'),
-  P('cape-henlopen', 'Cape Henlopen State Park & Lewes', 'Lewes, DE', 'Beaches & Water', 265, '$', 0, 'sp,su,fa', 'outdoor',
+  inState('DE', P('cape-henlopen', 'Cape Henlopen State Park & Lewes', 'Lewes, DE', 'Beaches & Water', 265, '$', 0, 'sp,su,fa', 'outdoor',
     'A quiet beach, a WWII lookout tower, biking and a charming small town, less crowded than other Delaware beaches.',
     'Climb the tower for a view. Day-use fees apply.',
-    'https://www.destateparks.com'),
+    'https://www.destateparks.com')),
+  P('strasburg', 'Strasburg Rail Road', 'Strasburg, PA', 'Arts & Fun', 270, '$$', 0, 'all', 'outdoor',
+    'A real steam train ride through Amish farm country, with the Railroad Museum of Pennsylvania across the road.',
+    'Combine with Dutch Wonderland or a Lancaster County weekend.',
+    'https://www.strasburgrailroad.com'),
+  P('please-touch', 'Please Touch Museum', 'Philadelphia, PA', 'Museums & Science', 290, '$$', 0, 'all', 'indoor',
+    'A hands-on children’s museum in Memorial Hall with a historic carousel and play areas for kids up to about 7.',
+    'Pair with the Franklin Institute or Independence Park on a Philadelphia trip.',
+    'https://www.pleasetouchmuseum.org'),
+  P('valley-forge', 'Valley Forge National Historical Park', 'King of Prussia, PA', 'History', 280, 'Free', 5, 'all', 'outdoor',
+    'Rolling parkland where the Continental Army camped in the winter of 1777–78, with log cabins, trails, a visitor center and a famous kite-flying hill.',
+    'Bring bikes or kites. It is a great pause on the way to or from Philadelphia.',
+    'https://www.nps.gov/vafo'),
+  inState('DE', P('rehoboth', 'Rehoboth Beach', 'Rehoboth Beach, DE', 'Beaches & Water', 255, '$$', 0, 'sp,su,fa', 'outdoor',
+    'A classic Delaware beach with a mile-long boardwalk, Funland amusement park (free entry, pay per ride) and Cape Henlopen close by.',
+    'Parking is metered and fills quickly in summer. Go midweek if you can.')),
 ]);
 
 export const northCarolina = group('NC', 'North Carolina', [
@@ -135,6 +176,26 @@ export const northCarolina = group('NC', 'North Carolina', [
     'The Mile High Swinging Bridge, easy overlooks and wildlife habitats for bears and otters.',
     'It is windy and chilly at the top. Bring a jacket, even in summer.',
     'https://grandfather.com'),
+  P('nc-aquarium-ri', 'North Carolina Aquarium on Roanoke Island', 'Manteo', 'Animals', 270, '$$', 0, 'all', 'indoor',
+    'Sharks, sea turtles and touch tanks on Roanoke Island, a good rainy-day stop on an Outer Banks vacation.',
+    'Check for special programs such as feedings.',
+    'https://www.ncaquariums.com/roanoke-island'),
+  P('cape-hatteras', 'Cape Hatteras Lighthouse', 'Buxton', 'History', 300, '$', 8, 'sp,su,fa', 'outdoor',
+    'America’s tallest brick lighthouse, with a seasonal climb to the top, plus Hatteras Island beaches and the Graveyard of the Atlantic museum.',
+    'Climbs are seasonal and have age and height rules, so check the National Park Service site.',
+    'https://www.nps.gov/caha'),
+  P('corolla', 'Corolla Wild Horses & Currituck Lighthouse', 'Corolla', 'Animals', 270, '$$', 0, 'sp,su,fa', 'outdoor',
+    'Wild Spanish mustangs roam the northern Outer Banks beaches, with guided 4x4 tours, a red-brick lighthouse and a historic house.',
+    'Stay well back from the horses (at least 50 feet is the rule) and take a guided tour for the best chance of seeing them.',
+    'https://www.corollawildhorses.com'),
+  P('whitewater-center', 'U.S. National Whitewater Center', 'Charlotte', 'Nature & Hiking', 245, '$$$', 5, 'sp,su,fa', 'outdoor',
+    'Whitewater rafting, ziplines, climbing walls and miles of trails at a riverside outdoor center, where general entry is free and activities are paid.',
+    'Check age and weight limits for each activity and buy activity passes online.',
+    'https://whitewater.org'),
+  P('battleship-nc', 'Battleship North Carolina', 'Wilmington', 'History', 285, '$$', 6, 'all', 'outdoor',
+    'A WWII battleship that you can explore from top to bottom on the Cape Fear River, with self-guided decks and gun turrets.',
+    'Lots of steep ladders and tight spaces, so strollers do not work.',
+    'https://www.battleshipnc.com'),
 ]);
 
 export const westVirginiaTennessee = group('WV', 'West Virginia & Tennessee', [
@@ -150,14 +211,47 @@ export const westVirginiaTennessee = group('WV', 'West Virginia & Tennessee', [
     'A steam-engine train that climbs up Bald Knob mountain, in a restored logging village.',
     'Book ahead for fall foliage rides.',
     'https://www.mountainrailwv.com'),
-  P('smokies', 'Great Smoky Mountains & Gatlinburg', 'Gatlinburg, TN', 'Nature & Hiking', 420, '$$', 0, 'all', 'outdoor',
+  inState('TN', P('smokies', 'Great Smoky Mountains & Gatlinburg', 'Gatlinburg, TN', 'Nature & Hiking', 420, '$$', 0, 'all', 'outdoor',
     'The country’s most-visited national park, with easy waterfalls, wildlife and Cades Cove loop drives, plus a lively mountain town full of family attractions.',
     'Allow a full day for the drive, and visit the park on weekdays to beat the crowds.',
-    'https://www.nps.gov/grsm'),
-  P('dollywood', 'Dollywood', 'Pigeon Forge, TN', 'Theme & Water Parks', 420, '$$$', 0, 'sp,su,fa,wi', 'outdoor',
+    'https://www.nps.gov/grsm')),
+  inState('TN', P('dollywood', 'Dollywood', 'Pigeon Forge, TN', 'Theme & Water Parks', 420, '$$$', 0, 'sp,su,fa,wi', 'outdoor',
     'A mountain-themed park with coasters, a kids’ area, crafts and Smoky Mountain Christmas lights.',
     'Staying overnight in Pigeon Forge makes it easier to have two park days.',
-    'https://www.dollywood.com'),
+    'https://www.dollywood.com')),
+  P('blackwater-falls', 'Blackwater Falls State Park', 'Davis, WV', 'Nature & Hiking', 300, '$', 0, 'sp,su,fa,wi', 'outdoor',
+    'A 57-foot amber waterfall with a boardwalk and overlooks, plus lakeside trails and winter sledding and snowshoeing.',
+    'The long staircase to the lower platform is steep. The upper overlook is easy for little kids.',
+    'https://wvstateparks.com/park/blackwater-falls-state-park'),
+  P('berkeley-springs', 'Berkeley Springs', 'Berkeley Springs, WV', 'Cities & Towns', 210, '$', 0, 'all', 'both',
+    'America’s first spa town, with a historic bathhouse, a walkable main street and Cacapon Resort State Park nearby.',
+    'A relaxed weekend stop, and it pairs well with Harpers Ferry or Antietam.'),
+  inState('TN', P('chattanooga', 'Chattanooga', 'Chattanooga, TN', 'Cities & Towns', 480, '$$$', 0, 'all', 'both',
+    'The Tennessee Aquarium, Rock City and Ruby Falls on Lookout Mountain, the Incline Railway and a walkable riverfront in a great long-weekend city.',
+    'Buy combo tickets to save money, and plan for hills.',
+    'https://www.chattanoogafun.com')),
+]);
+
+export const upstateNy = group('NY', 'Upstate New York', [
+  P('niagara', 'Niagara Falls', 'Niagara Falls, NY', 'Nature & Hiking', 510, '$$', 0, 'sp,su,fa', 'outdoor',
+    'The thundering falls, the Maid of the Mist boat ride, Cave of the Winds and Niagara Falls State Park, the oldest state park in the US.',
+    'Bring a passport if you want to cross into Canada. It is a long drive, so many families break the trip with a stop in Pennsylvania or Syracuse.',
+    'https://www.niagarafallsstatepark.com'),
+]);
+
+export const southeast = group('SC', 'South Carolina & Georgia', [
+  P('myrtle-beach', 'Myrtle Beach', 'Myrtle Beach, SC', 'Beaches & Water', 345, '$$', 0, 'sp,su,fa', 'outdoor',
+    'A long beach with a boardwalk, SkyWheel, mini golf and loads of family attractions, a longtime favorite for Virginia families.',
+    'Weekly beach rentals are common. Book early for summer.',
+    'https://www.visitmyrtlebeach.com'),
+  P('charleston', 'Charleston', 'Charleston, SC', 'Cities & Towns', 360, '$$', 0, 'all', 'both',
+    'Cobblestone streets, a pineapple fountain in the waterfront park, the Fort Sumter boat trip and beaches nearby.',
+    'Spring and fall are the best months. Summers are hot and humid.',
+    'https://www.explorecharleston.com'),
+  inState('GA', P('savannah', 'Savannah', 'Savannah, GA', 'Cities & Towns', 420, '$$', 0, 'all', 'both',
+    'Historic squares, Forsyth Park’s fountain, riverfront ships and candy shops, plus Tybee Island’s beach a short drive away.',
+    'Walk the squares and take a trolley tour. Bring comfortable shoes.',
+    'https://www.visitsavannah.com')),
 ]);
 
 export const bigTrips = group('NY', 'New York City', [
@@ -170,4 +264,16 @@ export const bigTrips = group('NY', 'New York City', [
     'Four theme parks, two water parks, resorts and Disney Springs near Orlando. It is the ultimate big family vacation, for every age.',
     'Plan 4 to 6 days. It is a long drive, so many families fly into Orlando or split the trip over two days with an overnight in South Carolina or Georgia. Book park reservations and Lightning Lane early.',
     'https://disneyworld.disney.go.com'),
+  P('universal-orlando', 'Universal Orlando Resort', 'Orlando, FL', 'Theme & Water Parks', 755, '$$$', 0, 'all', 'outdoor',
+    'Multiple theme parks, including the Wizarding World of Harry Potter, plus a water park and CityWalk.',
+    'A multi-day ticket is usually cheaper per day. Pair with Disney for a big Orlando week.',
+    'https://www.universalorlando.com'),
+  P('kennedy-space-center', 'Kennedy Space Center Visitor Complex', 'Merritt Island, FL', 'Museums & Science', 780, '$$$', 0, 'all', 'both',
+    'Rocket gardens, the Space Shuttle Atlantis, bus tours of launch areas and, if you are lucky, a live launch.',
+    'Check launch schedules before booking. It is about an hour from Orlando.',
+    'https://www.kennedyspacecenter.com'),
+  P('st-augustine', 'St. Augustine', 'St. Augustine, FL', 'History', 620, '$$', 0, 'all', 'both',
+    'The nation’s oldest continuously occupied European-founded city, with Castillo de San Marcos, a pirate museum, the Alligator Farm and beaches.',
+    'A good stop on the way to or from Orlando.',
+    'https://www.floridashistoriccoast.com'),
 ]));
