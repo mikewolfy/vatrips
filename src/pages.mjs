@@ -6,6 +6,22 @@ import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway } fr
 import { dc, maryland, paDe, northCarolina, westVirginiaTennessee } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+
+// Photos (data/photos.json) are fetched by tools/fetch-photos.mjs from Wikimedia Commons; every one is freely licensed.
+const photosFile = new URL('../data/photos.json', import.meta.url);
+const PHOTOS = existsSync(photosFile) ? JSON.parse(readFileSync(photosFile, 'utf8')) : {};
+const cleanAuthor = (a) => {
+  let s = String(a || '').replace(/No machine-readable author provided\.?\s*/i, '').replace(/\s*assumed \(based on copyright claims\)\.?/i, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  if (s.length > 55) s = s.slice(0, 52).replace(/\s+\S*$/, '') + '…';
+  return s || 'Unknown author';
+};
+const photoFigure = (p, root = '../') => {
+  const ph = PHOTOS[p.id];
+  if (!ph) return '';
+  const lic = ph.licenseUrl ? `<a href="${esc(ph.licenseUrl)}" rel="noopener" target="_blank">${esc(ph.license)}</a>` : esc(ph.license);
+  return `<figure class="place-photo"><img src="${root}images/places/${esc(ph.file)}" alt="${esc(p.name)}" loading="lazy" decoding="async"><figcaption>Photo: ${esc(cleanAuthor(ph.author))} · ${lic} · <a href="${esc(ph.page)}" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>`;
+};
 
 // ---- Data ------------------------------------------------------------------
 const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway];
@@ -50,6 +66,7 @@ function card(p) {
     `<a class="btn btn-sm btn-ghost" href="${esc(mapUrl(p))}" rel="noopener" target="_blank">Map ↗</a>`,
   ].join('');
   return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
+  ${photoFigure(p)}
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
     <div>
@@ -396,6 +413,9 @@ export function buildPages() {
   </ul>
   <h2>Please double-check before you go</h2>
   <p>Hours, prices, tour schedules, closures and event dates change often. Drive times are approximate, from downtown Richmond. Always check an attraction’s own website or call ahead, particularly for seasonal attractions, parks that need timed tickets and anything with age or height limits. Map and website links open in a new tab.</p>
+  ${Object.keys(PHOTOS).length ? `<h2>Photo credits</h2>
+  <p>Photos come from Wikimedia Commons and are used under their free licenses. Each card links to the original file page.</p>
+  <ul class="credits small">${ALL.filter((p) => PHOTOS[p.id]).map((p) => { const ph = PHOTOS[p.id]; return `<li><strong>${esc(p.name)}</strong>: ${esc(cleanAuthor(ph.author))}, ${esc(ph.license)} (<a href="${esc(ph.page)}" rel="noopener" target="_blank">source</a>)</li>`; }).join('')}</ul>` : ''}
   <h2>Adding places</h2>
   <p>Every place lives in a simple list in the <code>data/</code> folder. Add a line, run <code>node build.mjs</code>, and the cards, filters and counts update automatically.</p>
 </div></div>`,

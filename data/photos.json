@@ -1,0 +1,698 @@
+{
+ "maymont": {
+  "file": "maymont.jpg",
+  "title": "Dooley Mansion Front (3579565929)",
+  "author": "Chuck Redden from Petersburg, VA, United States of America",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dooley_Mansion_Front_(3579565929).jpg"
+ },
+ "smv": {
+  "file": "smv.jpg",
+  "title": "Richmond Science Museum",
+  "author": "David Bjorgen",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Richmond_Science_Museum.jpg"
+ },
+ "vmfa": {
+  "file": "vmfa.jpg",
+  "title": "E201001 0049 03",
+  "author": "Virginia Museum of Fine Arts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:E201001_0049_03.jpg"
+ },
+ "lewisginter": {
+  "file": "lewisginter.jpg",
+  "title": "Botanicalgarden",
+  "author": "Mark Gormus",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Botanicalgarden.jpg"
+ },
+ "belleisle": {
+  "file": "belleisle.jpg",
+  "title": "People on rocks of Belle Isle, James River, Richmond, Virginia",
+  "author": "Morgan Riley",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:People_on_rocks_of_Belle_Isle,_James_River,_Richmond,_Virginia.JPG"
+ },
+ "capitol": {
+  "file": "capitol.jpg",
+  "title": "MJK50147 Virginia State Capitol",
+  "author": "Martin Kraft",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MJK50147_Virginia_State_Capitol.jpg"
+ },
+ "acwm": {
+  "file": "acwm.jpg",
+  "title": "American Civil War Museum at Tredegar Ironworks",
+  "author": "American Civil War Museum",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:American_Civil_War_Museum_at_Tredegar_Ironworks.jpg"
+ },
+ "rnbp": {
+  "file": "rnbp.jpg",
+  "title": "Malvern Hill, Civil War Battlefield, RIchmond National Battlefield - Stierch",
+  "author": "Sarah Stierch",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malvern_Hill,_Civil_War_Battlefield,_RIchmond_National_Battlefield_-_Stierch.jpg"
+ },
+ "maggie-walker": {
+  "file": "maggie-walker.jpg",
+  "title": "Maggie L. Walker House NPS",
+  "author": "National Park Service",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Maggie_L._Walker_House_NPS.jpg"
+ },
+ "bhmcv": {
+  "file": "bhmcv.jpg",
+  "title": "Leigh Street Armory, Richmond, Virginia",
+  "author": "Morgan Riley",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Leigh_Street_Armory,_Richmond,_Virginia.JPG"
+ },
+ "vmhc": {
+  "file": "vmhc.jpg",
+  "title": "Virginia Museum of History & Culture (VMHC) Building - 2021",
+  "author": "VMHC",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Virginia_Museum_of_History_%26_Culture_(VMHC)_Building_-_2021.jpg"
+ },
+ "holocaust-museum": {
+  "file": "holocaust-museum.jpg",
+  "title": "Virginia Holocaust Museum",
+  "author": "J\u00f6rg Reitmaier",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Virginia_Holocaust_Museum.JPG"
+ },
+ "hollywood": {
+  "file": "hollywood.jpg",
+  "title": "Hollywood Cemetery 01",
+  "author": "\u2c6e",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollywood_Cemetery_01.jpg"
+ },
+ "church-hill": {
+  "file": "church-hill.jpg",
+  "title": "StJohnsRichmond",
+  "author": "Skyring",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:StJohnsRichmond.JPG"
+ },
+ "agecroft": {
+  "file": "agecroft.jpg",
+  "title": "Agecroft Hall",
+  "author": "phoebe reid",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Agecroft_Hall.jpg"
+ },
+ "byrd": {
+  "file": "byrd.jpg",
+  "title": "Byrd Theatre",
+  "author": "Morgan Riley",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Byrd_Theatre.JPG"
+ },
+ "kings-dominion": {
+  "file": "kings-dominion.jpg",
+  "title": "Kings Dominion - Eiffel Tower replica",
+  "author": "APK",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kings_Dominion_-_Eiffel_Tower_replica.jpg"
+ },
+ "pocahontas-sp": {
+  "file": "pocahontas-sp.jpg",
+  "title": "PocahontasStatePark2",
+  "author": "Wikipelli",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PocahontasStatePark2.jpg"
+ },
+ "henricus": {
+  "file": "henricus.jpg",
+  "title": "Henricus - Reconstruction of Mt Malady",
+  "author": "Morgan Riley",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Henricus_-_Reconstruction_of_Mt_Malady.JPG"
+ },
+ "metro-zoo": {
+  "file": "metro-zoo.jpg",
+  "title": "Metro Richmond Zoo",
+  "author": "Packer1028",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Metro_Richmond_Zoo.jpg"
+ },
+ "petersburg-battlefield": {
+  "file": "petersburg-battlefield.jpg",
+  "title": "Restored entrance to mine, Petersburg VA",
+  "author": "Ernest Mettendorf",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Restored_entrance_to_mine,_Petersburg_VA.jpg"
+ },
+ "pamplin": {
+  "file": "pamplin.jpg",
+  "title": "PETERSBURG BREAKTHROUGH BATTLEFIELD HISTORIC DISTRICT AT PAMPLIN HISTORICAL PARK",
+  "author": "JERRYE & ROY KLOTZ MD",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PETERSBURG_BREAKTHROUGH_BATTLEFIELD_HISTORIC_DISTRICT_AT_PAMPLIN_HISTORICAL_PARK.jpg"
+ },
+ "powhatan-sp": {
+  "file": "powhatan-sp.jpg",
+  "title": "JamesRiveratPowhatanStatePark",
+  "author": "Wikipelli",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JamesRiveratPowhatanStatePark.JPG"
+ },
+ "dogwood-dell": {
+  "file": "dogwood-dell.jpg",
+  "title": "FountainLakeByrdPark",
+  "author": "Morgan Riley",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FountainLakeByrdPark.JPG"
+ },
+ "colonial-williamsburg": {
+  "file": "colonial-williamsburg.jpg",
+  "title": "Colonial Williamsburg (3205781804)",
+  "author": "Humberto Moreno",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_(3205781804).jpg"
+ },
+ "busch-gardens": {
+  "file": "busch-gardens.jpg",
+  "title": "Busch Gardens Williamsburg Main Gate",
+  "author": "Cjh1452000",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Busch_Gardens_Williamsburg_Main_Gate.jpg"
+ },
+ "jamestown": {
+  "file": "jamestown.jpg",
+  "title": "Jamestown Settlement fort interior",
+  "author": "Pi3.124",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jamestown_Settlement_fort_interior.jpg"
+ },
+ "yorktown": {
+  "file": "yorktown.jpg",
+  "title": "Yorktown monument1",
+  "author": "No machine-readable author provided. Aude assumed (based on copyright claims).",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Yorktown_monument1.jpg"
+ },
+ "vlm": {
+  "file": "vlm.jpg",
+  "title": "Outdoor Exhibits at the Virginia Living Museum (3673782856)",
+  "author": "Ryan Somma from Occoquan, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Outdoor_Exhibits_at_the_Virginia_Living_Museum_(3673782856).jpg"
+ },
+ "fort-monroe": {
+  "file": "fort-monroe.jpg",
+  "title": "Fort Monroe Aerial",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Monroe_Aerial.jpg"
+ },
+ "norfolk-botanical": {
+  "file": "norfolk-botanical.jpg",
+  "title": "Rose Garden - NATO Vista Bridge 3 NBG LR",
+  "author": "PumpkinSky",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rose_Garden_-_NATO_Vista_Bridge_3_NBG_LR.jpg"
+ },
+ "virginia-zoo": {
+  "file": "virginia-zoo.jpg",
+  "title": "Norfolk Zoo Entrance",
+  "author": "Mytwocents at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Norfolk_Zoo_Entrance.jpg"
+ },
+ "chrysler": {
+  "file": "chrysler.jpg",
+  "title": "Chryslermuseum",
+  "author": "Gosscj at English Wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Chryslermuseum.jpg"
+ },
+ "virginia-aquarium": {
+  "file": "virginia-aquarium.jpg",
+  "title": "VirginiaAquariumEntrance",
+  "author": "Rlevse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:VirginiaAquariumEntrance.jpg"
+ },
+ "first-landing": {
+  "file": "first-landing.jpg",
+  "title": "First-landing-swamp-medabpan.com (7352136860)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:First-landing-swamp-medabpan.com_(7352136860).jpg"
+ },
+ "fredericksburg": {
+  "file": "fredericksburg.jpg",
+  "title": "HistoricDowntownFredericksburgVA",
+  "author": "Ken Lund from Las Vegas, Nevada, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HistoricDowntownFredericksburgVA.jpg"
+ },
+ "fredericksburg-battlefield": {
+  "file": "fredericksburg-battlefield.jpg",
+  "title": "Sunken Road Restored 2004 Section in Fredericksburg and Spotsylvania National Military Park",
+  "author": "Something Original (talk)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunken_Road_Restored_2004_Section_in_Fredericksburg_and_Spotsylvania_National_Military_Park.jpg"
+ },
+ "ferry-farm": {
+  "file": "ferry-farm.jpg",
+  "title": "Ferry Farm Replica House",
+  "author": "Aamarcian",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferry_Farm_Replica_House.jpg"
+ },
+ "westmoreland": {
+  "file": "westmoreland.jpg",
+  "title": "WestmorelandStateParkBeach",
+  "author": "Wikipelli",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WestmorelandStateParkBeach.jpg"
+ },
+ "mount-vernon": {
+  "file": "mount-vernon.jpg",
+  "title": "West Face of Mansion, Mount Vernon, Near Alexandria, Virginia (2731038734)",
+  "author": "Ken Lund from Reno, Nevada, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg"
+ },
+ "manassas": {
+  "file": "manassas.jpg",
+  "title": "Fence at Manassas Battlefield, VA IMG 4330",
+  "author": "Billy Hathorn",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fence_at_Manassas_Battlefield,_VA_IMG_4330.JPG"
+ },
+ "udvar-hazy": {
+  "file": "udvar-hazy.png",
+  "title": "StevenFUdvarHazy",
+  "author": "Unknown author",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:StevenFUdvarHazy.png"
+ },
+ "old-town-alexandria": {
+  "file": "old-town-alexandria.jpg",
+  "title": "Alexandria City Hall - south fa\u00e7ade",
+  "author": "APK",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexandria_City_Hall_-_south_fa%C3%A7ade.jpg"
+ },
+ "great-falls": {
+  "file": "great-falls.jpg",
+  "title": "Falls timelapse",
+  "author": "Cfschris",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Falls_timelapse.jpg"
+ },
+ "monticello": {
+  "file": "monticello.jpg",
+  "title": "Monticello reflected",
+  "author": "No machine-readable author provided. Moofpocket assumed (based on copyright claims).",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Monticello_reflected.JPG"
+ },
+ "michie-tavern": {
+  "file": "michie-tavern.jpg",
+  "title": "Vacation05 053",
+  "author": "User:Forestufighting",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Vacation05_053.jpg"
+ },
+ "lake-anna": {
+  "file": "lake-anna.png",
+  "title": "Swimming Beach at Lake Anna State Park",
+  "author": "Wikipelli",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swimming_Beach_at_Lake_Anna_State_Park.png"
+ },
+ "bear-creek": {
+  "file": "bear-creek.jpg",
+  "title": "Bear Creek Lake (9669510311)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bear_Creek_Lake_(9669510311).jpg"
+ },
+ "high-bridge": {
+  "file": "high-bridge.jpg",
+  "title": "High Bridge at High Bridge Trail State Park",
+  "author": "Mark Turner",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:High_Bridge_at_High_Bridge_Trail_State_Park.jpg"
+ },
+ "appomattox": {
+  "file": "appomattox.jpg",
+  "title": "Appomattox Court House Historical Park",
+  "author": "Doug Coldwell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Appomattox_Court_House_Historical_Park.jpg"
+ },
+ "shenandoah-np": {
+  "file": "shenandoah-np.jpg",
+  "title": "Skyline Drive in the Fall (21852619608)",
+  "author": "Shenandoah National Park from Virginia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Skyline_Drive_in_the_Fall_(21852619608).jpg"
+ },
+ "luray-caverns": {
+  "file": "luray-caverns.jpg",
+  "title": "Luray",
+  "author": "User:Alejocrux",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Luray.jpg"
+ },
+ "staunton": {
+  "file": "staunton.jpg",
+  "title": "Shenandoah Homestead (6613546223)",
+  "author": "Woody Hibbard from Texas, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shenandoah_Homestead_(6613546223).jpg"
+ },
+ "natural-bridge": {
+  "file": "natural-bridge.jpg",
+  "title": "Natural Bridge (Virginia)",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natural_Bridge_(Virginia).jpg"
+ },
+ "roanoke": {
+  "file": "roanoke.jpg",
+  "title": "Roanoke star",
+  "author": "Ben Schumin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Roanoke_star.jpg"
+ },
+ "chincoteague-va": {
+  "file": "chincoteague-va.jpg",
+  "title": "Assateague Island aerial view",
+  "author": "Susanne Bledsoe, U.S. Army Corps of Engineers",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Assateague_Island_aerial_view.jpg"
+ },
+ "grayson-highlands": {
+  "file": "grayson-highlands.jpg",
+  "title": "Along Our Highland Trail (7489658886) (2)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Along_Our_Highland_Trail_(7489658886)_(2).jpg"
+ },
+ "virginia-creeper": {
+  "file": "virginia-creeper.jpg",
+  "title": "Creepertrail2",
+  "author": "Metayel",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Creepertrail2.jpg"
+ },
+ "hungry-mother": {
+  "file": "hungry-mother.jpg",
+  "title": "\"One Fine Day\" at Hungry Mother State Park (7177719353)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%22One_Fine_Day%22_at_Hungry_Mother_State_Park_(7177719353).jpg"
+ },
+ "dc-mall": {
+  "file": "dc-mall.jpg",
+  "title": "National Mall, Washington, D.C. (20100325-DSC01310)",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Mall,_Washington,_D.C._(20100325-DSC01310).jpg"
+ },
+ "national-zoo": {
+  "file": "national-zoo.jpg",
+  "title": "Washington Zoo entrance",
+  "author": "Quadell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Washington_Zoo_entrance.jpg"
+ },
+ "cherry-blossoms": {
+  "file": "cherry-blossoms.jpg",
+  "title": "Jefferson Memorial Cherry Blossoms Tidal Basin Washington DC",
+  "author": "Jay Wald",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jefferson_Memorial_Cherry_Blossoms_Tidal_Basin_Washington_DC.jpg"
+ },
+ "fort-mchenry": {
+  "file": "fort-mchenry.jpg",
+  "title": "FortMcHenryAerialView",
+  "author": "Fort McHenry Social Media Team",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:FortMcHenryAerialView.jpg"
+ },
+ "annapolis": {
+  "file": "annapolis.jpg",
+  "title": "Some Annapolis commercial strip",
+  "author": "Flickr user: high limitzz https://www.flickr.com/people/highlimitstudio/",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Some_Annapolis_commercial_strip.jpg"
+ },
+ "calvert-cliffs": {
+  "file": "calvert-cliffs.jpg",
+  "title": "Calvert Cliffs, Calvert Cliffs State Park",
+  "author": "Alex Zorach",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Calvert_Cliffs,_Calvert_Cliffs_State_Park.jpg"
+ },
+ "assateague-md": {
+  "file": "assateague-md.jpg",
+  "title": "Assateague Island, MD-04 (7001453353)",
+  "author": "Erik Anestad from USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Assateague_Island,_MD-04_(7001453353).jpg"
+ },
+ "antietam": {
+  "file": "antietam.jpg",
+  "title": "Antietam Bloody Lane",
+  "author": "Sswonk",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Antietam_Bloody_Lane.JPG"
+ },
+ "frederick": {
+  "file": "frederick.jpg",
+  "title": "Frederick City Hall Aerial",
+  "author": "Matthew Binebrink",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frederick_City_Hall_Aerial.jpg"
+ },
+ "gettysburg": {
+  "file": "gettysburg.jpg",
+  "title": "15-23-0291, artillery on seminary ridge - panoramio",
+  "author": "David Dugan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg"
+ },
+ "hersheypark": {
+  "file": "hersheypark.jpg",
+  "title": "Hersheypark Entrance 10-2-2022",
+  "author": "Hmich176",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hersheypark_Entrance_10-2-2022.jpg"
+ },
+ "longwood": {
+  "file": "longwood.jpg",
+  "title": "Longwood fountains",
+  "author": "Apollo900",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Longwood_fountains.jpg"
+ },
+ "philadelphia": {
+  "file": "philadelphia.jpg",
+  "title": "Liberty Bell, 2016",
+  "author": "Phil Roeder",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Liberty_Bell,_2016.jpg"
+ },
+ "cape-henlopen": {
+  "file": "cape-henlopen.jpg",
+  "title": "Cape Henlopen State Park beach looking north July 2022",
+  "author": "Dough4872",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg"
+ },
+ "raleigh-natural-sciences": {
+  "file": "raleigh-natural-sciences.jpg",
+  "title": "North Carolina Museum of Natural Since - panoramio - Chanilim714",
+  "author": "Chanilim714",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:North_Carolina_Museum_of_Natural_Since_-_panoramio_-_Chanilim714.jpg"
+ },
+ "marbles": {
+  "file": "marbles.jpg",
+  "title": "Marbles Kids Museum",
+  "author": "Mx. Granger",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Marbles_Kids_Museum.jpg"
+ },
+ "nc-zoo": {
+  "file": "nc-zoo.jpg",
+  "title": "NC Zoo Entrance Sign 2019",
+  "author": "Diane Villa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NC_Zoo_Entrance_Sign_2019.jpg"
+ },
+ "outer-banks": {
+  "file": "outer-banks.jpg",
+  "title": "NCOuterBanks-EO",
+  "author": "Pierre cb",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:NCOuterBanks-EO.jpg"
+ },
+ "jockeys-ridge": {
+  "file": "jockeys-ridge.jpg",
+  "title": "JockeysRidge.wmg",
+  "author": "Pytheas at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:JockeysRidge.wmg.jpg"
+ },
+ "wright-brothers": {
+  "file": "wright-brothers.jpg",
+  "title": "On this hill",
+  "author": "Kevin A Pierce",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:On_this_hill.jpg"
+ },
+ "carolina-beach": {
+  "file": "carolina-beach.jpg",
+  "title": "Carolina Beach Pier",
+  "author": "Annebethmi",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carolina_Beach_Pier.jpg"
+ },
+ "carowinds": {
+  "file": "carowinds.jpg",
+  "title": "Carowinds In The Evening (87182131)",
+  "author": "Mahesh Gudladona",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carowinds_In_The_Evening_(87182131).jpeg"
+ },
+ "biltmore": {
+  "file": "biltmore.jpg",
+  "title": "Biltmore Estate, 2012",
+  "author": "Blake Lewis",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biltmore_Estate,_2012.jpg"
+ },
+ "grandfather-mountain": {
+  "file": "grandfather-mountain.jpg",
+  "title": "Grandfather Mountain-27527-1",
+  "author": "Ken Thomas",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg"
+ },
+ "harpers-ferry": {
+  "file": "harpers-ferry.jpg",
+  "title": "2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop",
+  "author": "Mark Fickett",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg"
+ },
+ "new-river-gorge": {
+  "file": "new-river-gorge.jpg",
+  "title": "Grandview Overlook, New River",
+  "author": "Aparkswv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grandview_Overlook,_New_River.jpg"
+ },
+ "cass-railroad": {
+  "file": "cass-railroad.jpg",
+  "title": "Cass Scenic Railroad State Park - Heisler 6 and Shay 11",
+  "author": "Shayfan at English Wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Cass_Scenic_Railroad_State_Park_-_Heisler_6_and_Shay_11.jpg"
+ },
+ "smokies": {
+  "file": "smokies.jpg",
+  "title": "View atop Cliff Tops on Mount LeConte, GSMNP, TN",
+  "author": "AppalachianCentrist",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg"
+ }
+}

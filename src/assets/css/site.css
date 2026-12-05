@@ -517,3 +517,10 @@ table.results th, table.ref-table th { text-align: left; background: var(--surfa
 .month .link-list p { font-size: 0.9rem; }
 .prose h2 { margin-top: 1.6rem; font-size: 1.3rem; }
 .prose > p:first-child { margin-top: 0; }
+
+/* Photos */
+.place-photo { margin: -1.6rem -1.6rem 0.2rem; position: relative; background: var(--surface-2); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.place-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.place-photo figcaption { font-size: 0.68rem; line-height: 1.3; color: var(--muted); padding: 0.3rem 0.8rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.place-photo figcaption a { color: inherit; }
+.credits li { margin-bottom: 0.2rem; }
