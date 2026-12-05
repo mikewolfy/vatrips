@@ -23,6 +23,13 @@ export const DETAILS = {
     'Park food is typical for water parks. Check the park’s food and cooler policies.',
     ['Go on a weekday and arrive at opening.', 'Bring a wagon for gear.', 'Check the season dates and weather.']),
 
+  'jellystone-williamsburg': d('A night or a weekend',
+    'Jellystone Park Williamsburg is a Yogi Bear’s Jellystone Park camp-resort near Colonial Williamsburg. Like other Jellystone parks, it pairs cabins and campsites with a cartoon-bear theme, with Yogi and Boo-Boo characters and family activities for kids.\n\nIt works well as a cost-saving base for the Williamsburg area: Colonial Williamsburg, Jamestown, Yorktown and Busch Gardens are all a short drive away.',
+    ['Cabins and campsites', 'Yogi Bear and Boo-Boo character fun', 'Family activities and themed weekends', 'A base for Colonial Williamsburg and Jamestown', 'Easy day trips to Busch Gardens and Yorktown'],
+    'Aimed at families with kids of all ages; the character fun suits young children best.',
+    'Bring groceries and cook at your cabin or campsite, or drive into Williamsburg for dinner.',
+    ['Book early for summer and holiday weekends.', 'Check which amenities and activities are open in your season.', 'Ask about cabin sizes and what is included.']),
+
   jamestown: d('Half to full day',
     'Jamestown is where the first permanent English settlement in North America was founded in 1607. Two separate sites tell the story. Jamestown Settlement, run by the state, has full-size replicas of the three ships, a re-created fort and a Powhatan village. Historic Jamestowne, run by the National Park Service and Preservation Virginia, sits on the actual site and has ongoing archaeology.\n\nSeeing both gives kids the fun, hands-on version and the real-ground version.',
     ['Full-size replicas of the Susan Constant, Godspeed and Discovery', 'A re-created Powhatan village and 1610 fort', 'Archaeologists at work at the real James Fort site', 'The museum of artifacts at Historic Jamestowne', 'Close to the Colonial Parkway and Yorktown'],
