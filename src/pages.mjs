@@ -6,6 +6,7 @@ import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farA
 import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips, newEngland } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
+import { GUIDES } from '../data/guides.mjs';
 import { DETAILS } from '../data/details.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -409,6 +410,12 @@ export function buildPages() {
     description: 'Ready-made family days and weekends: Richmond, Williamsburg, Virginia Beach, Shenandoah, Washington DC, the Outer Banks and the Smokies.',
     body: `${pageHead({ title: 'Sample Itineraries', eyebrow: 'Plan', lede: 'Ready-made days and weekends. Swap anything out, and treat the times as a rhythm rather than a schedule.' })}
 <div class="wrap section tight">
+  <h2>Destination guides</h2>
+  <p class="muted">Several attractions in one area, planned as a day or a weekend.</p>
+  <div class="grid cols-3 guide-grid" style="margin-bottom:2rem">
+    ${GUIDES.map((g) => `<a class="card card-link" href="${g.id}/"><div class="card-icon" aria-hidden="true">${g.icon}</div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><span class="chip-row"><span class="chip">${esc(g.length)}</span><span class="chip chip-drive">🚗 ${esc(g.from)}</span></span><span class="more">See the plan →</span></a>`).join('\n    ')}
+  </div>
+  <h2>Quick sample plans</h2>
   <div class="chip-row" style="margin-bottom:1.5rem">${ITINERARIES.map((i) => `<a class="chip" href="#${i.id}">${i.icon} ${esc(i.title)}</a>`).join('')}</div>
   <div class="stack">
   ${ITINERARIES.map((i) => `<section class="card itinerary" id="${i.id}">
@@ -420,6 +427,43 @@ export function buildPages() {
   </div>
 </div>`,
   });
+
+  // Destination guides -------------------------------------------------------
+  for (const g of GUIDES) {
+    const stopPlaces = g.stops.map((id) => { const p = byId.get(id); if (!p) throw new Error(`Guide ${g.id} references unknown place: ${id}`); return p; });
+    const tripLinkify = (text) => linkify(text).replace(/href="\.\.\/places\//g, 'href="../../places/');
+    const mapPts = stopPlaces.filter((p) => Array.isArray(COORDS[p.id])).map((p) => ({ id: p.id, n: p.name, lat: COORDS[p.id][0], lng: COORDS[p.id][1] }));
+    const others = GUIDES.filter((x) => x.id !== g.id).slice(0, 3);
+    pages.push({
+      path: `itineraries/${g.id}`,
+      title: `${g.title} Itinerary`,
+      description: `${g.title} with kids: ${g.blurb}`.slice(0, 200),
+      scripts: mapPts.length ? ['../vendor/leaflet/leaflet.js', 'detail.js'] : [],
+      inlineHead: mapPts.length ? `<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">\n<script type="application/json" id="trip-map-data">${JSON.stringify(mapPts).replace(/</g, '\\u003c')}</script>` : '',
+      body: `${pageHead({ title: g.title, eyebrow: 'Itinerary', lede: esc(g.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: 'Itineraries', href: '../' }, { label: g.title }] })}
+<div class="wrap section tight detail">
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="chip-row"><span class="chip">${esc(g.length)}</span><span class="chip chip-drive">🚗 ${esc(g.from)} from Richmond</span></div>
+      <h2>The plan</h2>
+      ${g.days.map((d) => `${d.label ? `<h3 class="day-label">${esc(d.label)}</h3>` : ''}<ol class="timeline">${d.steps.map(([t, x]) => `<li><span class="when">${esc(t)}</span><span>${tripLinkify(x)}</span></li>`).join('')}</ol>`).join('')}
+      <h2>Where to base yourself</h2>
+      <p>${esc(g.base)}</p>
+      <p>${esc(g.stay)}</p>
+      <h2>Tips</h2>
+      <ul class="detail-list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="small muted">Hours, ticketing and prices change, so check each attraction’s website before you go. Drive times are approximate.</p>
+    </div>
+    <aside class="detail-side">
+      ${mapPts.length ? '<div id="trip-map" class="map place-map trip-map" role="region" aria-label="Map of the stops"></div>' : ''}
+      <div class="card"><h2 class="side-title">Places on this trip</h2><ul class="link-list stop-list">${stopPlaces.map((p) => `<li><a href="../../places/${esc(p.id)}/">${catIcon[p.category]} ${esc(p.name)}</a> <span class="small muted">${driveLabel(p.mins)}</span></li>`).join('')}</ul></div>
+    </aside>
+  </div>
+  <h2>More itineraries</h2>
+  <div class="mini-grid">${others.map((o) => `<a class="mini-place" href="../${o.id}/"><span class="mini-icon" aria-hidden="true">${o.icon}</span><span><strong>${esc(o.title)}</strong><small>${esc(o.length)}</small></span></a>`).join('')}</div>
+</div>`,
+    });
+  }
 
   // Seasonal -----------------------------------------------------------------
   pages.push({
