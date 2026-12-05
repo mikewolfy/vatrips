@@ -50,6 +50,8 @@ const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------
+/** A clean town name for filtering: drops the state suffix and rolls Richmond neighborhoods into Richmond. */
+const townOf = (p) => (/Richmond/.test(p.city) ? 'Richmond' : p.city.replace(/, [A-Z]{2}$/, ''));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const mapUrl = (p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.city} ${p.state}`)}`;
 
@@ -78,8 +80,9 @@ function card(p) {
     p.url ? `<a class="btn btn-sm" href="${esc(p.url)}" rel="noopener" target="_blank">Website ↗</a>` : '',
     `<a class="btn btn-sm btn-ghost" href="${esc(mapUrl(p))}" rel="noopener" target="_blank">Map ↗</a>`,
   ].join('');
-  return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-area="${AREA(p)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
+  return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-region="${esc(p.region || '')}" data-town="${esc(townOf(p))}" data-area="${AREA(p)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
   ${photoFigure(p)}
+  <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="Save ${esc(p.name)} to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
     <div>
@@ -125,13 +128,36 @@ function catChips(list) {
   <p class="result-count"><span id="result-count"></span></p>`;
 }
 
-function listPage({ path, title, lede, eyebrow, list, regions, note = '' }) {
+/** Region / state / town selects for a list of places (region and state only when there is more than one). */
+function placeFilters(list) {
+  const count = (key) => { const m = new Map(); for (const p of list) { const k = key(p); m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const regions = count((p) => p.region);
+  const states = count((p) => p.state);
+  const towns = new Map();
+  for (const p of list) {
+    const t = townOf(p);
+    if (!towns.has(t)) towns.set(t, { n: 0, regions: new Set(), states: new Set() });
+    const e = towns.get(t); e.n++; e.regions.add(p.region); e.states.add(p.state);
+  }
+  const opt = (v, t, extra = '') => `<option value="${esc(v)}"${extra}>${esc(t)}</option>`;
+  const fields = [];
+  if (regions.size > 1) fields.push(`<div class="field"><label for="f-region">Region</label><select id="f-region" data-f="region">${opt('', `All regions (${list.length})`)}${[...regions].map(([r, n]) => opt(r, `${r} (${n})`)).join('')}</select></div>`);
+  if (states.size > 1) fields.push(`<div class="field"><label for="f-state">State</label><select id="f-state" data-f="state">${opt('', `All states (${list.length})`)}${[...states].map(([st, n]) => opt(st, `${STATE_NAMES[st]} (${n})`)).join('')}</select></div>`);
+  const townOpts = [...towns].sort((a, b) => a[0].localeCompare(b[0])).map(([t, e]) => opt(t, `${t} (${e.n})`, ` data-regions="${esc([...e.regions].join('|'))}" data-states="${[...e.states].join('|')}"`)).join('');
+  fields.push(`<div class="field"><label for="f-town">Town or city</label><select id="f-town" data-f="town">${opt('', `All towns (${towns.size})`)}${townOpts}</select></div>`);
+  return `<form class="filters card place-filters" onsubmit="return false" aria-label="Filter by place">
+    <div class="toolbar">${fields.join('')}<div class="field"><button class="btn btn-ghost btn-sm" type="button" id="f-reset">Reset filters</button></div></div>
+  </form>`;
+}
+
+function listPage({ path, title, lede, eyebrow, list, regions, note = '', placeFilter = false }) {
   return {
     path, title, description: lede.replace(/<[^>]+>/g, ''),
     scripts: ['explore.js'],
     body: `${pageHead({ title, lede, eyebrow })}
 <div class="wrap section tight" data-filter-root>
   ${note}
+  ${placeFilter ? placeFilters(list) : ''}
   ${catChips(list)}
   <div id="regions">${regions}</div>
   <div class="empty-state" id="empty" hidden>No places match that filter.</div>
@@ -268,7 +294,7 @@ export function buildPages() {
   pages.push(listPage({
     path: 'richmond', title: 'Things to Do in Richmond', eyebrow: 'Close to home',
     lede: `${richmond.length} family-friendly ideas in and around Richmond, from museums and gardens to river days, history and a theme park 30 minutes up the road.`,
-    list: richmond, regions: richmondCats,
+    list: richmond, regions: richmondCats, placeFilter: true,
   }));
 
   // Virginia -----------------------------------------------------------------
@@ -276,7 +302,7 @@ export function buildPages() {
   pages.push(listPage({
     path: 'virginia', title: 'Day Trips & Getaways in Virginia', eyebrow: 'Get away',
     lede: `${virginia.length} places across the Commonwealth, grouped by direction from Richmond: colonial Williamsburg, the beach, Fredericksburg, Charlottesville, Shenandoah, ski slopes and the far corners.`,
-    list: virginia, regions: vaRegions,
+    list: virginia, regions: vaRegions, placeFilter: true,
   }));
 
   // Beyond Virginia ----------------------------------------------------------
@@ -284,7 +310,7 @@ export function buildPages() {
   pages.push(listPage({
     path: 'beyond-virginia', title: 'Beyond Virginia', eyebrow: 'Get away',
     lede: `${beyond.length} places outside Virginia: Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee for long weekends, plus the Carolinas, Georgia, New York and Florida for bigger trips.`,
-    list: beyond, regions: beyondRegions,
+    list: beyond, regions: beyondRegions, placeFilter: true,
   }));
 
   // Explore (everything, with filters) ---------------------------------------
@@ -486,6 +512,26 @@ export function buildPages() {
 </div></div>`,
   });
 
+  // Favorites ----------------------------------------------------------------
+  const favData = ALL.map((p) => ({ id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : `, ${p.state}`), i: catIcon[p.category], cat: p.category, d: driveLabel(p.mins), m: p.mins, $: p.cost, b: p.blurb, ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '' }));
+  pages.push({
+    path: 'favorites', title: 'My Favorites',
+    description: 'Your saved places, stored in this browser, with a link you can share.',
+    inlineHead: `<script type="application/json" id="fav-data">${JSON.stringify(favData).replace(/</g, '\\u003c')}</script>`,
+    body: `${pageHead({ title: 'My Favorites', eyebrow: 'Plan', lede: 'Tap the ♡ on any place to save it. Favorites live in this browser, and you can share your list with a link.' })}
+<div class="wrap section tight" id="fav-root" data-root="../">
+  <div class="fav-banner" id="fav-banner" hidden></div>
+  <div class="btn-row fav-actions" id="fav-actions" hidden>
+    <button class="btn" type="button" id="fav-share">🔗 Copy share link</button>
+    <button class="btn btn-ghost" type="button" id="fav-clear">Clear all</button>
+    <span class="small muted" id="fav-status" role="status"></span>
+  </div>
+  <div class="grid cols-2 place-grid" id="fav-list"></div>
+  <div class="empty-state" id="fav-empty" hidden>No favorites yet. Browse <a href="../richmond/">Richmond</a>, <a href="../virginia/">Virginia</a> or <a href="../explore/">everything</a> and tap the ♡ to save places here.</div>
+  <noscript><p>Favorites need JavaScript enabled.</p></noscript>
+</div>`,
+  });
+
   // Place detail pages -------------------------------------------------------
   const missing = ALL.filter((p) => !DETAILS[p.id]);
   if (missing.length) console.warn(`No detail entry for: ${missing.map((p) => p.id).join(', ')}`);
@@ -541,7 +587,7 @@ export function buildPages() {
       <ul class="detail-list">${[...dt.plan, p.tip].map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       <h2>Food</h2>
       <p>${esc(dt.eat)}</p>
-      <div class="btn-row detail-links">${links}</div>
+      <div class="btn-row detail-links"><button class="btn fav-btn-lg fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="fav-label">Save to favorites</span></button>${links}</div>
     </div>
     <aside class="detail-side">
       <div class="card"><h2 class="side-title">Quick facts</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>

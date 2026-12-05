@@ -31,6 +31,7 @@
         <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Plan</button>
         <div class="menu"><div class="menu-title">Plan</div><a href="../itineraries/">Sample Itineraries<small>Ready-made days &amp; weekends</small></a><a href="../seasonal/">Seasonal Calendar<small>What to do each month</small></a><a href="../free-and-cheap/">Free &amp; Cheap<small>Fun on a small budget</small></a><a href="../rainy-day/">Rainy-Day Ideas<small>Indoor options</small></a><a href="../planning/">Tips for Trips with Kids<small>Packing, passes, planning</small></a></div>
       </div>
+      <a href="../favorites/">♥ Favorites</a>
       <a href="../about/">About</a>
       <button class="theme-toggle" type="button" aria-label="Toggle light / dark theme" title="Toggle theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -50,6 +51,9 @@
   </div></section>
 <div class="wrap section tight" data-filter-root>
   
+  <form class="filters card place-filters" onsubmit="return false" aria-label="Filter by place">
+    <div class="toolbar"><div class="field"><label for="f-region">Region</label><select id="f-region" data-f="region"><option value="">All regions (69)</option><option value="Washington, DC">Washington, DC (8)</option><option value="Maryland &amp; Delmarva">Maryland &amp; Delmarva (14)</option><option value="Pennsylvania &amp; Delaware">Pennsylvania &amp; Delaware (11)</option><option value="North Carolina">North Carolina (17)</option><option value="West Virginia &amp; Tennessee">West Virginia &amp; Tennessee (8)</option><option value="Upstate New York">Upstate New York (1)</option><option value="South Carolina &amp; Georgia">South Carolina &amp; Georgia (4)</option><option value="New York City">New York City (1)</option><option value="Florida">Florida (4)</option><option value="New England">New England (1)</option></select></div><div class="field"><label for="f-state">State</label><select id="f-state" data-f="state"><option value="">All states (69)</option><option value="DC">Washington, DC (8)</option><option value="MD">Maryland (14)</option><option value="PA">Pennsylvania (9)</option><option value="DE">Delaware (2)</option><option value="NC">North Carolina (17)</option><option value="WV">West Virginia (5)</option><option value="TN">Tennessee (3)</option><option value="NY">New York (2)</option><option value="SC">South Carolina (2)</option><option value="GA">Georgia (2)</option><option value="FL">Florida (4)</option><option value="MA">Massachusetts (1)</option></select></div><div class="field"><label for="f-town">Town or city</label><select id="f-town" data-f="town"><option value="">All towns (53)</option><option value="Annapolis" data-regions="Maryland &amp; Delmarva" data-states="MD">Annapolis (2)</option><option value="Asheboro" data-regions="North Carolina" data-states="NC">Asheboro (1)</option><option value="Asheville" data-regions="North Carolina" data-states="NC">Asheville (1)</option><option value="Atlanta" data-regions="South Carolina &amp; Georgia" data-states="GA">Atlanta (1)</option><option value="Baltimore" data-regions="Maryland &amp; Delmarva" data-states="MD">Baltimore (5)</option><option value="Berkeley Springs" data-regions="West Virginia &amp; Tennessee" data-states="WV">Berkeley Springs (1)</option><option value="Berlin" data-regions="Maryland &amp; Delmarva" data-states="MD">Berlin (1)</option><option value="Boston" data-regions="New England" data-states="MA">Boston (1)</option><option value="Buxton" data-regions="North Carolina" data-states="NC">Buxton (1)</option><option value="Calvert County" data-regions="Maryland &amp; Delmarva" data-states="MD">Calvert County (1)</option><option value="Carolina Beach" data-regions="North Carolina" data-states="NC">Carolina Beach (1)</option><option value="Cass" data-regions="West Virginia &amp; Tennessee" data-states="WV">Cass (1)</option><option value="Charleston" data-regions="South Carolina &amp; Georgia" data-states="SC">Charleston (1)</option><option value="Charlotte" data-regions="North Carolina" data-states="NC">Charlotte (2)</option><option value="Chattanooga" data-regions="West Virginia &amp; Tennessee" data-states="TN">Chattanooga (1)</option><option value="Corolla" data-regions="North Carolina" data-states="NC">Corolla (1)</option><option value="Davis" data-regions="West Virginia &amp; Tennessee" data-states="WV">Davis (1)</option><option value="Durham" data-regions="North Carolina" data-states="NC">Durham (1)</option><option value="Fayetteville" data-regions="West Virginia &amp; Tennessee" data-states="WV">Fayetteville (1)</option><option value="Frederick" data-regions="Maryland &amp; Delmarva" data-states="MD">Frederick (1)</option><option value="Gatlinburg" data-regions="West Virginia &amp; Tennessee" data-states="TN">Gatlinburg (1)</option><option value="Gettysburg" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Gettysburg (1)</option><option value="Harpers Ferry" data-regions="West Virginia &amp; Tennessee" data-states="WV">Harpers Ferry (1)</option><option value="Hershey" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Hershey (1)</option><option value="Kennett Square" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Kennett Square (1)</option><option value="Kill Devil Hills" data-regions="North Carolina" data-states="NC">Kill Devil Hills (1)</option><option value="King of Prussia" data-regions="Pennsylvania &amp; Delaware" data-states="PA">King of Prussia (1)</option><option value="Kitty Hawk to Hatteras" data-regions="North Carolina" data-states="NC">Kitty Hawk to Hatteras (1)</option><option value="Lancaster" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Lancaster (1)</option><option value="Lewes" data-regions="Pennsylvania &amp; Delaware" data-states="DE">Lewes (1)</option><option value="Linville" data-regions="North Carolina" data-states="NC">Linville (1)</option><option value="Manteo" data-regions="North Carolina" data-states="NC">Manteo (1)</option><option value="McHenry" data-regions="Maryland &amp; Delmarva" data-states="MD">McHenry (1)</option><option value="Merritt Island" data-regions="Florida" data-states="FL">Merritt Island (1)</option><option value="Myrtle Beach" data-regions="South Carolina &amp; Georgia" data-states="SC">Myrtle Beach (1)</option><option value="Nags Head" data-regions="North Carolina" data-states="NC">Nags Head (1)</option><option value="New York" data-regions="New York City" data-states="NY">New York (1)</option><option value="Niagara Falls" data-regions="Upstate New York" data-states="NY">Niagara Falls (1)</option><option value="Ocean City" data-regions="Maryland &amp; Delmarva" data-states="MD">Ocean City (1)</option><option value="Ocracoke" data-regions="North Carolina" data-states="NC">Ocracoke (1)</option><option value="Orlando" data-regions="Florida" data-states="FL">Orlando (2)</option><option value="Philadelphia" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Philadelphia (2)</option><option value="Pigeon Forge" data-regions="West Virginia &amp; Tennessee" data-states="TN">Pigeon Forge (1)</option><option value="Pittsburgh" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Pittsburgh (1)</option><option value="Raleigh" data-regions="North Carolina" data-states="NC">Raleigh (2)</option><option value="Rehoboth Beach" data-regions="Pennsylvania &amp; Delaware" data-states="DE">Rehoboth Beach (1)</option><option value="Savannah" data-regions="South Carolina &amp; Georgia" data-states="GA">Savannah (1)</option><option value="Sharpsburg" data-regions="Maryland &amp; Delmarva" data-states="MD">Sharpsburg (1)</option><option value="St. Augustine" data-regions="Florida" data-states="FL">St. Augustine (1)</option><option value="St. Michaels" data-regions="Maryland &amp; Delmarva" data-states="MD">St. Michaels (1)</option><option value="Strasburg" data-regions="Pennsylvania &amp; Delaware" data-states="PA">Strasburg (1)</option><option value="Washington" data-regions="Washington, DC" data-states="DC">Washington (8)</option><option value="Wilmington" data-regions="North Carolina" data-states="NC">Wilmington (1)</option></select></div><div class="field"><button class="btn btn-ghost btn-sm" type="button" id="f-reset">Reset filters</button></div></div>
+  </form>
   <div class="chip-row filter-chips" role="group" aria-label="Filter by type">
     <button class="chip" type="button" data-chip="" aria-pressed="true">All</button>
     <button class="chip" type="button" data-chip="Museums &amp; Science" aria-pressed="false">🔬 Museums &amp; Science</button><button class="chip" type="button" data-chip="Nature &amp; Hiking" aria-pressed="false">🥾 Nature &amp; Hiking</button><button class="chip" type="button" data-chip="History" aria-pressed="false">🏛️ History</button><button class="chip" type="button" data-chip="Theme &amp; Water Parks" aria-pressed="false">🎢 Theme &amp; Water Parks</button><button class="chip" type="button" data-chip="Beaches &amp; Water" aria-pressed="false">🏖️ Beaches &amp; Water</button><button class="chip" type="button" data-chip="Animals" aria-pressed="false">🦒 Animals</button><button class="chip" type="button" data-chip="Arts &amp; Fun" aria-pressed="false">🎭 Arts &amp; Fun</button><button class="chip" type="button" data-chip="Cities &amp; Towns" aria-pressed="false">🏙️ Cities &amp; Towns</button>
@@ -58,8 +62,9 @@
   <div id="regions"><section class="region" id="washington-dc">
   <h2 class="region-title">Washington, DC<span class="region-count">8</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="dc-mall" data-name="national mall &amp; smithsonian museums" data-text="national mall &amp; smithsonian museums washington, dc the natural history and air and space museums, the monuments and miles of free museums, all along one walkable green mall. washington, dc" data-cat="Museums &amp; Science" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+  <div class="grid cols-2 place-grid"><article class="card place" id="dc-mall" data-name="national mall &amp; smithsonian museums" data-text="national mall &amp; smithsonian museums washington, dc the natural history and air and space museums, the monuments and miles of free museums, all along one walkable green mall. washington, dc" data-cat="Museums &amp; Science" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/dc-mall.jpg" alt="National Mall &amp; Smithsonian Museums" loading="lazy" decoding="async"><figcaption>Photo: Matti Blume · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:National_Mall,_Washington,_D.C._(20100325-DSC01310).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="dc-mall" aria-pressed="false" aria-label="Save National Mall &amp; Smithsonian Museums to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -82,8 +87,9 @@
   <p class="tip"><strong>Good to know:</strong> Pick just two museums per day with kids, and ride the Metro because parking is hard. Book free timed-entry passes where required.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/dc-mall/">Full guide →</a><a class="btn btn-sm" href="https://www.si.edu/visit" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Mall%20%26%20Smithsonian%20Museums%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="national-zoo" data-name="smithsonian’s national zoo" data-text="smithsonian’s national zoo washington, dc free admission to a hilly, shaded zoo with pandas, elephants and big cats. washington, dc" data-cat="Animals" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="national-zoo" data-name="smithsonian’s national zoo" data-text="smithsonian’s national zoo washington, dc free admission to a hilly, shaded zoo with pandas, elephants and big cats. washington, dc" data-cat="Animals" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/national-zoo.jpg" alt="Smithsonian’s National Zoo" loading="lazy" decoding="async"><figcaption>Photo: Quadell · <a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Washington_Zoo_entrance.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="national-zoo" aria-pressed="false" aria-label="Save Smithsonian’s National Zoo to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -106,8 +112,9 @@
   <p class="tip"><strong>Good to know:</strong> Arrive early and walk downhill from the Connecticut Avenue entrance. Reserve a free pass if one is required.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/national-zoo/">Full guide →</a><a class="btn btn-sm" href="https://nationalzoo.si.edu" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Smithsonian%E2%80%99s%20National%20Zoo%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="cherry-blossoms" data-name="cherry blossoms at the tidal basin" data-text="cherry blossoms at the tidal basin washington, dc pink-white blooms ring the tidal basin in late march or early april, with a cherry blossom festival and kite festival. washington, dc" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp" data-setting="outdoor">
+<article class="card place" id="cherry-blossoms" data-name="cherry blossoms at the tidal basin" data-text="cherry blossoms at the tidal basin washington, dc pink-white blooms ring the tidal basin in late march or early april, with a cherry blossom festival and kite festival. washington, dc" data-cat="Nature &amp; Hiking" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/cherry-blossoms.jpg" alt="Cherry Blossoms at the Tidal Basin" loading="lazy" decoding="async"><figcaption>Photo: Jay Wald · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Jefferson_Memorial_Cherry_Blossoms_Tidal_Basin_Washington_DC.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="cherry-blossoms" aria-pressed="false" aria-label="Save Cherry Blossoms at the Tidal Basin to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -130,8 +137,9 @@
   <p class="tip"><strong>Good to know:</strong> Peak bloom shifts every year. Go on a weekday morning, and take the Metro.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/cherry-blossoms/">Full guide →</a><a class="btn btn-sm" href="https://www.nationalcherryblossomfestival.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cherry%20Blossoms%20at%20the%20Tidal%20Basin%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="spy-museum" data-name="international spy museum" data-text="international spy museum washington, dc gadgets, gizmos and interactive missions that let kids go undercover, a hit with tweens. washington, dc" data-cat="Museums &amp; Science" data-area="beyond" data-state="DC" data-mins="120" data-cost="$$$" data-age="8" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="spy-museum" data-name="international spy museum" data-text="international spy museum washington, dc gadgets, gizmos and interactive missions that let kids go undercover, a hit with tweens. washington, dc" data-cat="Museums &amp; Science" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="$$$" data-age="8" data-seasons="sp su fa wi" data-setting="indoor">
   
+  <button class="fav-btn" type="button" data-fav="spy-museum" aria-pressed="false" aria-label="Save International Spy Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -154,8 +162,9 @@
   <p class="tip"><strong>Good to know:</strong> Book timed tickets online, and plan about three hours.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/spy-museum/">Full guide →</a><a class="btn btn-sm" href="https://www.spymuseum.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=International%20Spy%20Museum%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="monuments-night" data-name="monuments by night" data-text="monuments by night washington, dc see the lincoln memorial, jefferson memorial and washington monument lit up after dark, a magical end to a dc day. washington, dc" data-cat="History" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="monuments-night" data-name="monuments by night" data-text="monuments by night washington, dc see the lincoln memorial, jefferson memorial and washington monument lit up after dark, a magical end to a dc day. washington, dc" data-cat="History" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/monuments-night.jpg" alt="Monuments by Night" loading="lazy" decoding="async"><figcaption>Photo: Martin Falbisoner · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Lincoln_Memorial_east_side.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="monuments-night" aria-pressed="false" aria-label="Save Monuments by Night to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -178,8 +187,9 @@
   <p class="tip"><strong>Good to know:</strong> Park near the Tidal Basin or take the Metro, and stay for sunset. Bring jackets in cooler months.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/monuments-night/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/nama" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Monuments%20by%20Night%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="us-botanic" data-name="u.s. botanic garden" data-text="u.s. botanic garden washington, dc a free glass conservatory at the foot of the capitol with jungle, desert and orchid rooms, plus an outdoor children’s garden. washington, dc" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="us-botanic" data-name="u.s. botanic garden" data-text="u.s. botanic garden washington, dc a free glass conservatory at the foot of the capitol with jungle, desert and orchid rooms, plus an outdoor children’s garden. washington, dc" data-cat="Nature &amp; Hiking" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/us-botanic.jpg" alt="U.S. Botanic Garden" loading="lazy" decoding="async"><figcaption>Photo: Farragutful · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2017_United_States_Botanic_Garden.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="us-botanic" aria-pressed="false" aria-label="Save U.S. Botanic Garden to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -202,8 +212,9 @@
   <p class="tip"><strong>Good to know:</strong> A warm, quiet stop on a cold day. Combine with the Capitol or National Mall.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/us-botanic/">Full guide →</a><a class="btn btn-sm" href="https://www.usbg.gov" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=U.S.%20Botanic%20Garden%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="building-museum" data-name="national building museum" data-text="national building museum washington, dc a soaring great hall with a hands-on building play area for young kids, plus exhibits on architecture and engineering. washington, dc" data-cat="Museums &amp; Science" data-area="beyond" data-state="DC" data-mins="120" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="building-museum" data-name="national building museum" data-text="national building museum washington, dc a soaring great hall with a hands-on building play area for young kids, plus exhibits on architecture and engineering. washington, dc" data-cat="Museums &amp; Science" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/building-museum.jpg" alt="National Building Museum" loading="lazy" decoding="async"><figcaption>Photo: APK · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:National_Building_Museum_-_November_2023_-_2.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="building-museum" aria-pressed="false" aria-label="Save National Building Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -226,8 +237,9 @@
   <p class="tip"><strong>Good to know:</strong> Great for little builders. Check which exhibits are open for kids.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/building-museum/">Full guide →</a><a class="btn btn-sm" href="https://www.nbm.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Building%20Museum%20Washington%2C%20DC%20DC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="nmaahc" data-name="national museum of african american history and culture" data-text="national museum of african american history and culture washington, dc a powerful smithsonian museum that traces african american history and culture, from slavery and jim crow through civil rights and modern culture. washington, dc" data-cat="Museums &amp; Science" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="8" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="nmaahc" data-name="national museum of african american history and culture" data-text="national museum of african american history and culture washington, dc a powerful smithsonian museum that traces african american history and culture, from slavery and jim crow through civil rights and modern culture. washington, dc" data-cat="Museums &amp; Science" data-region="Washington, DC" data-town="Washington" data-area="beyond" data-state="DC" data-mins="120" data-cost="Free" data-age="8" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/nmaahc.png" alt="National Museum of African American History and Culture" loading="lazy" decoding="async"><figcaption>Photo: Unknown authorUnknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:National_Museum_of_African_American_History_and_Culture_logo.png" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="nmaahc" aria-pressed="false" aria-label="Save National Museum of African American History and Culture to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -253,8 +265,9 @@
 </section><section class="region" id="maryland-delmarva">
   <h2 class="region-title">Maryland &amp; Delmarva<span class="region-count">14</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="annapolis" data-name="annapolis &amp; the naval academy" data-text="annapolis &amp; the naval academy annapolis a sailing town with a harbor walk, ice cream, the naval academy grounds and boat tours. maryland &amp; delmarva" data-cat="Cities &amp; Towns" data-area="beyond" data-state="MD" data-mins="150" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="annapolis" data-name="annapolis &amp; the naval academy" data-text="annapolis &amp; the naval academy annapolis a sailing town with a harbor walk, ice cream, the naval academy grounds and boat tours. maryland &amp; delmarva" data-cat="Cities &amp; Towns" data-region="Maryland &amp; Delmarva" data-town="Annapolis" data-area="beyond" data-state="MD" data-mins="150" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/annapolis.jpg" alt="Annapolis &amp; the Naval Academy" loading="lazy" decoding="async"><figcaption>Photo: Flickr user: high limitzz · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Some_Annapolis_commercial_strip.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="annapolis" aria-pressed="false" aria-label="Save Annapolis &amp; the Naval Academy to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -277,8 +290,9 @@
   <p class="tip"><strong>Good to know:</strong> Take ID for the Naval Academy visitor entrance. Park on the edge of town and walk.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/annapolis/">Full guide →</a><a class="btn btn-sm" href="https://www.visitannapolis.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Annapolis%20%26%20the%20Naval%20Academy%20Annapolis%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="sandy-point" data-name="sandy point state park" data-text="sandy point state park annapolis a chesapeake bay beach at the foot of the bay bridge, with shallow swimming, fishing and picnic areas. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-area="beyond" data-state="MD" data-mins="155" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="sandy-point" data-name="sandy point state park" data-text="sandy point state park annapolis a chesapeake bay beach at the foot of the bay bridge, with shallow swimming, fishing and picnic areas. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-region="Maryland &amp; Delmarva" data-town="Annapolis" data-area="beyond" data-state="MD" data-mins="155" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/sandy-point.jpg" alt="Sandy Point State Park" loading="lazy" decoding="async"><figcaption>Photo: Acroterion · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sandy_Point_from_Bay_Bridge.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="sandy-point" aria-pressed="false" aria-label="Save Sandy Point State Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -301,8 +315,9 @@
   <p class="tip"><strong>Good to know:</strong> Day-use fees apply, and summer weekends are busy.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/sandy-point/">Full guide →</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Sandy%20Point%20State%20Park%20Annapolis%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="baltimore-inner-harbor" data-name="baltimore inner harbor &amp; national aquarium" data-text="baltimore inner harbor &amp; national aquarium baltimore a giant aquarium with sharks and dolphins, a science museum, a historic ship and harbor paddle boats, all within walking distance. maryland &amp; delmarva" data-cat="Animals" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="baltimore-inner-harbor" data-name="baltimore inner harbor &amp; national aquarium" data-text="baltimore inner harbor &amp; national aquarium baltimore a giant aquarium with sharks and dolphins, a science museum, a historic ship and harbor paddle boats, all within walking distance. maryland &amp; delmarva" data-cat="Animals" data-region="Maryland &amp; Delmarva" data-town="Baltimore" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   
+  <button class="fav-btn" type="button" data-fav="baltimore-inner-harbor" aria-pressed="false" aria-label="Save Baltimore Inner Harbor &amp; National Aquarium to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -325,8 +340,9 @@
   <p class="tip"><strong>Good to know:</strong> Buy aquarium tickets online. Add Fort McHenry or the Maryland Science Center for a second day.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/baltimore-inner-harbor/">Full guide →</a><a class="btn btn-sm" href="https://www.aqua.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Baltimore%20Inner%20Harbor%20%26%20National%20Aquarium%20Baltimore%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="maryland-science-center" data-name="maryland science center" data-text="maryland science center baltimore dinosaurs, a planetarium and an excellent kids’ room, right on the inner harbor. maryland &amp; delmarva" data-cat="Museums &amp; Science" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="maryland-science-center" data-name="maryland science center" data-text="maryland science center baltimore dinosaurs, a planetarium and an excellent kids’ room, right on the inner harbor. maryland &amp; delmarva" data-cat="Museums &amp; Science" data-region="Maryland &amp; Delmarva" data-town="Baltimore" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   
+  <button class="fav-btn" type="button" data-fav="maryland-science-center" aria-pressed="false" aria-label="Save Maryland Science Center to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -349,8 +365,9 @@
   <p class="tip"><strong>Good to know:</strong> Combine with the aquarium or a harbor walk.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/maryland-science-center/">Full guide →</a><a class="btn btn-sm" href="https://www.mdsci.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Maryland%20Science%20Center%20Baltimore%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="fort-mchenry" data-name="fort mchenry national monument" data-text="fort mchenry national monument baltimore the star-shaped fort that inspired “the star-spangled banner,” with a free junior ranger program and a view of the harbor. maryland &amp; delmarva" data-cat="History" data-area="beyond" data-state="MD" data-mins="165" data-cost="$" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="fort-mchenry" data-name="fort mchenry national monument" data-text="fort mchenry national monument baltimore the star-shaped fort that inspired “the star-spangled banner,” with a free junior ranger program and a view of the harbor. maryland &amp; delmarva" data-cat="History" data-region="Maryland &amp; Delmarva" data-town="Baltimore" data-area="beyond" data-state="MD" data-mins="165" data-cost="$" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/fort-mchenry.jpg" alt="Fort McHenry National Monument" loading="lazy" decoding="async"><figcaption>Photo: Fort McHenry Social Media Team · Public domain · <a href="https://commons.wikimedia.org/wiki/File:FortMcHenryAerialView.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="fort-mchenry" aria-pressed="false" aria-label="Save Fort McHenry National Monument to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -373,8 +390,9 @@
   <p class="tip"><strong>Good to know:</strong> Catch a flag-changing ceremony if you can.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/fort-mchenry/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/fomc" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Fort%20McHenry%20National%20Monument%20Baltimore%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="calvert-cliffs" data-name="calvert cliffs &amp; calvert marine museum" data-text="calvert cliffs &amp; calvert marine museum calvert county hunt for fossil shark teeth on a chesapeake beach, then visit the marine museum and lighthouse in solomons. maryland &amp; delmarva" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="MD" data-mins="165" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="calvert-cliffs" data-name="calvert cliffs &amp; calvert marine museum" data-text="calvert cliffs &amp; calvert marine museum calvert county hunt for fossil shark teeth on a chesapeake beach, then visit the marine museum and lighthouse in solomons. maryland &amp; delmarva" data-cat="Nature &amp; Hiking" data-region="Maryland &amp; Delmarva" data-town="Calvert County" data-area="beyond" data-state="MD" data-mins="165" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/calvert-cliffs.jpg" alt="Calvert Cliffs &amp; Calvert Marine Museum" loading="lazy" decoding="async"><figcaption>Photo: Alex Zorach · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Calvert_Cliffs,_Calvert_Cliffs_State_Park.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="calvert-cliffs" aria-pressed="false" aria-label="Save Calvert Cliffs &amp; Calvert Marine Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -397,8 +415,9 @@
   <p class="tip"><strong>Good to know:</strong> Bring a sifter and scoop. Stay clear of the cliff base because they collapse.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/calvert-cliffs/">Full guide →</a><a class="btn btn-sm" href="https://www.calvertmarinemuseum.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Calvert%20Cliffs%20%26%20Calvert%20Marine%20Museum%20Calvert%20County%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="port-discovery" data-name="port discovery children’s museum" data-text="port discovery children’s museum baltimore a three-story hands-on children’s museum in downtown baltimore with climbing, art and pretend-play areas. maryland &amp; delmarva" data-cat="Museums &amp; Science" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="port-discovery" data-name="port discovery children’s museum" data-text="port discovery children’s museum baltimore a three-story hands-on children’s museum in downtown baltimore with climbing, art and pretend-play areas. maryland &amp; delmarva" data-cat="Museums &amp; Science" data-region="Maryland &amp; Delmarva" data-town="Baltimore" data-area="beyond" data-state="MD" data-mins="165" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/port-discovery.jpg" alt="Port Discovery Children’s Museum" loading="lazy" decoding="async"><figcaption>Photo: Port Discovery · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Port-Discovery_0083.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="port-discovery" aria-pressed="false" aria-label="Save Port Discovery Children’s Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -421,8 +440,9 @@
   <p class="tip"><strong>Good to know:</strong> Best for ages 1–10. Combine with the Inner Harbor.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/port-discovery/">Full guide →</a><a class="btn btn-sm" href="https://www.portdiscovery.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Port%20Discovery%20Children%E2%80%99s%20Museum%20Baltimore%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="frederick" data-name="historic downtown frederick" data-text="historic downtown frederick frederick a pretty, creekside downtown with shops, murals and plenty of family-friendly restaurants. maryland &amp; delmarva" data-cat="Cities &amp; Towns" data-area="beyond" data-state="MD" data-mins="170" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="frederick" data-name="historic downtown frederick" data-text="historic downtown frederick frederick a pretty, creekside downtown with shops, murals and plenty of family-friendly restaurants. maryland &amp; delmarva" data-cat="Cities &amp; Towns" data-region="Maryland &amp; Delmarva" data-town="Frederick" data-area="beyond" data-state="MD" data-mins="170" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/frederick.jpg" alt="Historic Downtown Frederick" loading="lazy" decoding="async"><figcaption>Photo: Matthew Binebrink · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Frederick_City_Hall_Aerial.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="frederick" aria-pressed="false" aria-label="Save Historic Downtown Frederick to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -445,8 +465,9 @@
   <p class="tip"><strong>Good to know:</strong> Combine with Antietam or Harpers Ferry for a weekend.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/frederick/">Full guide →</a><a class="btn btn-sm" href="https://www.visitfrederick.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Historic%20Downtown%20Frederick%20Frederick%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="maryland-zoo" data-name="the maryland zoo" data-text="the maryland zoo baltimore a zoo in druid hill park known for its african penguin colony, with giraffes, a children’s zoo and a train. maryland &amp; delmarva" data-cat="Animals" data-area="beyond" data-state="MD" data-mins="170" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="maryland-zoo" data-name="the maryland zoo" data-text="the maryland zoo baltimore a zoo in druid hill park known for its african penguin colony, with giraffes, a children’s zoo and a train. maryland &amp; delmarva" data-cat="Animals" data-region="Maryland &amp; Delmarva" data-town="Baltimore" data-area="beyond" data-state="MD" data-mins="170" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/maryland-zoo.jpg" alt="The Maryland Zoo" loading="lazy" decoding="async"><figcaption>Photo: Noil Nivek · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:PXL_20221023_141059445.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="maryland-zoo" aria-pressed="false" aria-label="Save The Maryland Zoo to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -469,8 +490,9 @@
   <p class="tip"><strong>Good to know:</strong> Hilly in places, so bring a stroller or wagon.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/maryland-zoo/">Full guide →</a><a class="btn btn-sm" href="https://www.marylandzoo.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Maryland%20Zoo%20Baltimore%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="antietam" data-name="antietam national battlefield" data-text="antietam national battlefield sharpsburg a beautifully preserved civil war battlefield with a driving tour, burnside bridge and a junior ranger program. maryland &amp; delmarva" data-cat="History" data-area="beyond" data-state="MD" data-mins="190" data-cost="$" data-age="8" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="antietam" data-name="antietam national battlefield" data-text="antietam national battlefield sharpsburg a beautifully preserved civil war battlefield with a driving tour, burnside bridge and a junior ranger program. maryland &amp; delmarva" data-cat="History" data-region="Maryland &amp; Delmarva" data-town="Sharpsburg" data-area="beyond" data-state="MD" data-mins="190" data-cost="$" data-age="8" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/antietam.jpg" alt="Antietam National Battlefield" loading="lazy" decoding="async"><figcaption>Photo: Sswonk · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Antietam_Bloody_Lane.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="antietam" aria-pressed="false" aria-label="Save Antietam National Battlefield to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -493,8 +515,9 @@
   <p class="tip"><strong>Good to know:</strong> Combine with Harpers Ferry, which is 30 minutes away.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/antietam/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/anti" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Antietam%20National%20Battlefield%20Sharpsburg%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="st-michaels" data-name="st. michaels &amp; the chesapeake bay maritime museum" data-text="st. michaels &amp; the chesapeake bay maritime museum st. michaels a tiny eastern shore harbor town with a lighthouse, boat-building demonstrations and crab dinners. maryland &amp; delmarva" data-cat="History" data-area="beyond" data-state="MD" data-mins="200" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="both">
+<article class="card place" id="st-michaels" data-name="st. michaels &amp; the chesapeake bay maritime museum" data-text="st. michaels &amp; the chesapeake bay maritime museum st. michaels a tiny eastern shore harbor town with a lighthouse, boat-building demonstrations and crab dinners. maryland &amp; delmarva" data-cat="History" data-region="Maryland &amp; Delmarva" data-town="St. Michaels" data-area="beyond" data-state="MD" data-mins="200" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="both">
   
+  <button class="fav-btn" type="button" data-fav="st-michaels" aria-pressed="false" aria-label="Save St. Michaels &amp; the Chesapeake Bay Maritime Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -517,8 +540,9 @@
   <p class="tip"><strong>Good to know:</strong> Book lodging early for summer weekends.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/st-michaels/">Full guide →</a><a class="btn btn-sm" href="https://cbmm.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Michaels%20%26%20the%20Chesapeake%20Bay%20Maritime%20Museum%20St.%20Michaels%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="assateague-md" data-name="assateague island national seashore (maryland side)" data-text="assateague island national seashore (maryland side) berlin wild horses wander the beach and campground. it is a favorite spot to camp, surf-fish and walk. maryland &amp; delmarva" data-cat="Animals" data-area="beyond" data-state="MD" data-mins="265" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="assateague-md" data-name="assateague island national seashore (maryland side)" data-text="assateague island national seashore (maryland side) berlin wild horses wander the beach and campground. it is a favorite spot to camp, surf-fish and walk. maryland &amp; delmarva" data-cat="Animals" data-region="Maryland &amp; Delmarva" data-town="Berlin" data-area="beyond" data-state="MD" data-mins="265" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/assateague-md.jpg" alt="Assateague Island National Seashore (Maryland side)" loading="lazy" decoding="async"><figcaption>Photo: Erik Anestad from USA · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Assateague_Island,_MD-04_(7001453353).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="assateague-md" aria-pressed="false" aria-label="Save Assateague Island National Seashore (Maryland side) to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -541,8 +565,9 @@
   <p class="tip"><strong>Good to know:</strong> Do not approach the horses. Bring bug spray and a canopy.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/assateague-md/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/asis" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Assateague%20Island%20National%20Seashore%20(Maryland%20side)%20Berlin%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="ocean-city" data-name="ocean city, maryland" data-text="ocean city, maryland ocean city a classic mid-atlantic beach vacation with a long boardwalk, rides, mini golf, arcades and a big beach. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-area="beyond" data-state="MD" data-mins="270" data-cost="$$" data-age="0" data-seasons="su" data-setting="outdoor">
+<article class="card place" id="ocean-city" data-name="ocean city, maryland" data-text="ocean city, maryland ocean city a classic mid-atlantic beach vacation with a long boardwalk, rides, mini golf, arcades and a big beach. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-region="Maryland &amp; Delmarva" data-town="Ocean City" data-area="beyond" data-state="MD" data-mins="270" data-cost="$$" data-age="0" data-seasons="su" data-setting="outdoor">
   
+  <button class="fav-btn" type="button" data-fav="ocean-city" aria-pressed="false" aria-label="Save Ocean City, Maryland to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -565,8 +590,9 @@
   <p class="tip"><strong>Good to know:</strong> Travel midweek to avoid the worst traffic across the Bay Bridge, or take the Delmarva route.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/ocean-city/">Full guide →</a><a class="btn btn-sm" href="https://ococean.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ocean%20City%2C%20Maryland%20Ocean%20City%20MD" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="deep-creek" data-name="deep creek lake" data-text="deep creek lake mchenry maryland’s largest freshwater lake, with boating, swimming, hiking, a state park and nearby wisp mountain resort for skiing and summer tubing. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-area="beyond" data-state="MD" data-mins="300" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="deep-creek" data-name="deep creek lake" data-text="deep creek lake mchenry maryland’s largest freshwater lake, with boating, swimming, hiking, a state park and nearby wisp mountain resort for skiing and summer tubing. maryland &amp; delmarva" data-cat="Beaches &amp; Water" data-region="Maryland &amp; Delmarva" data-town="McHenry" data-area="beyond" data-state="MD" data-mins="300" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/deep-creek.jpg" alt="Deep Creek Lake" loading="lazy" decoding="async"><figcaption>Photo: Gohens84 · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:DCL-May2008.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="deep-creek" aria-pressed="false" aria-label="Save Deep Creek Lake to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -592,8 +618,9 @@
 </section><section class="region" id="pennsylvania-delaware">
   <h2 class="region-title">Pennsylvania &amp; Delaware<span class="region-count">11</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="gettysburg" data-name="gettysburg national military park" data-text="gettysburg national military park gettysburg the epic civil war battlefield, with a driving tour, the museum and visitor center and ghost tours for older kids. pennsylvania &amp; delaware" data-cat="History" data-area="beyond" data-state="PA" data-mins="215" data-cost="Free" data-age="8" data-seasons="sp su fa wi" data-setting="outdoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="gettysburg" data-name="gettysburg national military park" data-text="gettysburg national military park gettysburg the epic civil war battlefield, with a driving tour, the museum and visitor center and ghost tours for older kids. pennsylvania &amp; delaware" data-cat="History" data-region="Pennsylvania &amp; Delaware" data-town="Gettysburg" data-area="beyond" data-state="PA" data-mins="215" data-cost="Free" data-age="8" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/gettysburg.jpg" alt="Gettysburg National Military Park" loading="lazy" decoding="async"><figcaption>Photo: David Dugan · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="gettysburg" aria-pressed="false" aria-label="Save Gettysburg National Military Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -616,8 +643,9 @@
   <p class="tip"><strong>Good to know:</strong> Hire a licensed guide for the car, or use the audio tour. Cyclists love the quiet roads.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/gettysburg/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/gett" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gettysburg%20National%20Military%20Park%20Gettysburg%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="rehoboth" data-name="rehoboth beach" data-text="rehoboth beach rehoboth beach, de a classic delaware beach with a mile-long boardwalk, funland amusement park (free entry, pay per ride) and cape henlopen close by. pennsylvania &amp; delaware" data-cat="Beaches &amp; Water" data-area="beyond" data-state="DE" data-mins="255" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="rehoboth" data-name="rehoboth beach" data-text="rehoboth beach rehoboth beach, de a classic delaware beach with a mile-long boardwalk, funland amusement park (free entry, pay per ride) and cape henlopen close by. pennsylvania &amp; delaware" data-cat="Beaches &amp; Water" data-region="Pennsylvania &amp; Delaware" data-town="Rehoboth Beach" data-area="beyond" data-state="DE" data-mins="255" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/rehoboth.jpg" alt="Rehoboth Beach" loading="lazy" decoding="async"><figcaption>Photo: Dough4872 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Rehoboth_Beach_boardwalk_looking_north_toward_Rehoboth_Avenue.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="rehoboth" aria-pressed="false" aria-label="Save Rehoboth Beach to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -640,8 +668,9 @@
   <p class="tip"><strong>Good to know:</strong> Parking is metered and fills quickly in summer. Go midweek if you can.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/rehoboth/">Full guide →</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rehoboth%20Beach%20Rehoboth%20Beach%2C%20DE%20DE" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="hersheypark" data-name="hersheypark &amp; chocolate world" data-text="hersheypark &amp; chocolate world hershey roller coasters, a water park and a free chocolate world ride, with seasonal christmas candylane. pennsylvania &amp; delaware" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="PA" data-mins="260" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="hersheypark" data-name="hersheypark &amp; chocolate world" data-text="hersheypark &amp; chocolate world hershey roller coasters, a water park and a free chocolate world ride, with seasonal christmas candylane. pennsylvania &amp; delaware" data-cat="Theme &amp; Water Parks" data-region="Pennsylvania &amp; Delaware" data-town="Hershey" data-area="beyond" data-state="PA" data-mins="260" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/hersheypark.jpg" alt="Hersheypark &amp; Chocolate World" loading="lazy" decoding="async"><figcaption>Photo: Hmich176 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hersheypark_Entrance_10-2-2022.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="hersheypark" aria-pressed="false" aria-label="Save Hersheypark &amp; Chocolate World to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -664,8 +693,9 @@
   <p class="tip"><strong>Good to know:</strong> Hotel packages include early entry. Aim for a weekday.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/hersheypark/">Full guide →</a><a class="btn btn-sm" href="https://www.hersheypark.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Hersheypark%20%26%20Chocolate%20World%20Hershey%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="cape-henlopen" data-name="cape henlopen state park &amp; lewes" data-text="cape henlopen state park &amp; lewes lewes, de a quiet beach, a wwii lookout tower, biking and a charming small town, less crowded than other delaware beaches. pennsylvania &amp; delaware" data-cat="Beaches &amp; Water" data-area="beyond" data-state="DE" data-mins="265" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="cape-henlopen" data-name="cape henlopen state park &amp; lewes" data-text="cape henlopen state park &amp; lewes lewes, de a quiet beach, a wwii lookout tower, biking and a charming small town, less crowded than other delaware beaches. pennsylvania &amp; delaware" data-cat="Beaches &amp; Water" data-region="Pennsylvania &amp; Delaware" data-town="Lewes" data-area="beyond" data-state="DE" data-mins="265" data-cost="$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/cape-henlopen.jpg" alt="Cape Henlopen State Park &amp; Lewes" loading="lazy" decoding="async"><figcaption>Photo: Dough4872 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="cape-henlopen" aria-pressed="false" aria-label="Save Cape Henlopen State Park &amp; Lewes to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -688,8 +718,9 @@
   <p class="tip"><strong>Good to know:</strong> Climb the tower for a view. Day-use fees apply.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/cape-henlopen/">Full guide →</a><a class="btn btn-sm" href="https://www.destateparks.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Henlopen%20State%20Park%20%26%20Lewes%20Lewes%2C%20DE%20DE" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="dutch-wonderland" data-name="dutch wonderland" data-text="dutch wonderland lancaster a kingdom-themed park built for kids under 12, with a small water park, a castle and gentle rides. pennsylvania &amp; delaware" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="PA" data-mins="270" data-cost="$$$" data-age="0" data-seasons="su fa" data-setting="outdoor">
+<article class="card place" id="dutch-wonderland" data-name="dutch wonderland" data-text="dutch wonderland lancaster a kingdom-themed park built for kids under 12, with a small water park, a castle and gentle rides. pennsylvania &amp; delaware" data-cat="Theme &amp; Water Parks" data-region="Pennsylvania &amp; Delaware" data-town="Lancaster" data-area="beyond" data-state="PA" data-mins="270" data-cost="$$$" data-age="0" data-seasons="su fa" data-setting="outdoor">
   
+  <button class="fav-btn" type="button" data-fav="dutch-wonderland" aria-pressed="false" aria-label="Save Dutch Wonderland to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -712,8 +743,9 @@
   <p class="tip"><strong>Good to know:</strong> Ideal for preschoolers. Make it a Lancaster weekend with Amish country drives.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/dutch-wonderland/">Full guide →</a><a class="btn btn-sm" href="https://www.dutchwonderland.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Dutch%20Wonderland%20Lancaster%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="strasburg" data-name="strasburg rail road" data-text="strasburg rail road strasburg, pa a real steam train ride through amish farm country, with the railroad museum of pennsylvania across the road. pennsylvania &amp; delaware" data-cat="Arts &amp; Fun" data-area="beyond" data-state="PA" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="strasburg" data-name="strasburg rail road" data-text="strasburg rail road strasburg, pa a real steam train ride through amish farm country, with the railroad museum of pennsylvania across the road. pennsylvania &amp; delaware" data-cat="Arts &amp; Fun" data-region="Pennsylvania &amp; Delaware" data-town="Strasburg" data-area="beyond" data-state="PA" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   
+  <button class="fav-btn" type="button" data-fav="strasburg" aria-pressed="false" aria-label="Save Strasburg Rail Road to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎭</span>
     <div>
@@ -736,8 +768,9 @@
   <p class="tip"><strong>Good to know:</strong> Combine with Dutch Wonderland or a Lancaster County weekend.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/strasburg/">Full guide →</a><a class="btn btn-sm" href="https://www.strasburgrailroad.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Strasburg%20Rail%20Road%20Strasburg%2C%20PA%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="valley-forge" data-name="valley forge national historical park" data-text="valley forge national historical park king of prussia, pa rolling parkland where the continental army camped in the winter of 1777–78, with log cabins, trails, a visitor center and a famous kite-flying hill. pennsylvania &amp; delaware" data-cat="History" data-area="beyond" data-state="PA" data-mins="280" data-cost="Free" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="valley-forge" data-name="valley forge national historical park" data-text="valley forge national historical park king of prussia, pa rolling parkland where the continental army camped in the winter of 1777–78, with log cabins, trails, a visitor center and a famous kite-flying hill. pennsylvania &amp; delaware" data-cat="History" data-region="Pennsylvania &amp; Delaware" data-town="King of Prussia" data-area="beyond" data-state="PA" data-mins="280" data-cost="Free" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/valley-forge.jpg" alt="Valley Forge National Historical Park" loading="lazy" decoding="async"><figcaption>Photo: Avsnarayan · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:War_Memorial_At_Valley_Forge_PA.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="valley-forge" aria-pressed="false" aria-label="Save Valley Forge National Historical Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -760,8 +793,9 @@
   <p class="tip"><strong>Good to know:</strong> Bring bikes or kites. It is a great pause on the way to or from Philadelphia.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/valley-forge/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/vafo" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Valley%20Forge%20National%20Historical%20Park%20King%20of%20Prussia%2C%20PA%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="longwood" data-name="longwood gardens" data-text="longwood gardens kennett square spectacular gardens, huge fountains, a treehouse and one of the country’s best christmas displays. pennsylvania &amp; delaware" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="PA" data-mins="285" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="longwood" data-name="longwood gardens" data-text="longwood gardens kennett square spectacular gardens, huge fountains, a treehouse and one of the country’s best christmas displays. pennsylvania &amp; delaware" data-cat="Nature &amp; Hiking" data-region="Pennsylvania &amp; Delaware" data-town="Kennett Square" data-area="beyond" data-state="PA" data-mins="285" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/longwood.jpg" alt="Longwood Gardens" loading="lazy" decoding="async"><figcaption>Photo: Apollo900 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Longwood_fountains.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="longwood" aria-pressed="false" aria-label="Save Longwood Gardens to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -784,8 +818,9 @@
   <p class="tip"><strong>Good to know:</strong> Buy timed tickets online, and check fountain show times.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/longwood/">Full guide →</a><a class="btn btn-sm" href="https://longwoodgardens.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Longwood%20Gardens%20Kennett%20Square%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="philadelphia" data-name="philadelphia: independence park &amp; franklin institute" data-text="philadelphia: independence park &amp; franklin institute philadelphia the liberty bell and independence hall, plus the franklin institute’s giant walk-through heart and more kid-friendly museums. pennsylvania &amp; delaware" data-cat="History" data-area="beyond" data-state="PA" data-mins="290" data-cost="$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="philadelphia" data-name="philadelphia: independence park &amp; franklin institute" data-text="philadelphia: independence park &amp; franklin institute philadelphia the liberty bell and independence hall, plus the franklin institute’s giant walk-through heart and more kid-friendly museums. pennsylvania &amp; delaware" data-cat="History" data-region="Pennsylvania &amp; Delaware" data-town="Philadelphia" data-area="beyond" data-state="PA" data-mins="290" data-cost="$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/philadelphia.jpg" alt="Philadelphia: Independence Park &amp; Franklin Institute" loading="lazy" decoding="async"><figcaption>Photo: Phil Roeder · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Liberty_Bell,_2016.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="philadelphia" aria-pressed="false" aria-label="Save Philadelphia: Independence Park &amp; Franklin Institute to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -808,8 +843,9 @@
   <p class="tip"><strong>Good to know:</strong> Reserve timed tickets for Independence Hall. Take the train from a suburban station.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/philadelphia/">Full guide →</a><a class="btn btn-sm" href="https://www.visitphilly.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Philadelphia%3A%20Independence%20Park%20%26%20Franklin%20Institute%20Philadelphia%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="please-touch" data-name="please touch museum" data-text="please touch museum philadelphia, pa a hands-on children’s museum in memorial hall with a historic carousel and play areas for kids up to about 7. pennsylvania &amp; delaware" data-cat="Museums &amp; Science" data-area="beyond" data-state="PA" data-mins="290" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="please-touch" data-name="please touch museum" data-text="please touch museum philadelphia, pa a hands-on children’s museum in memorial hall with a historic carousel and play areas for kids up to about 7. pennsylvania &amp; delaware" data-cat="Museums &amp; Science" data-region="Pennsylvania &amp; Delaware" data-town="Philadelphia" data-area="beyond" data-state="PA" data-mins="290" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   
+  <button class="fav-btn" type="button" data-fav="please-touch" aria-pressed="false" aria-label="Save Please Touch Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -832,8 +868,9 @@
   <p class="tip"><strong>Good to know:</strong> Pair with the Franklin Institute or Independence Park on a Philadelphia trip.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/please-touch/">Full guide →</a><a class="btn btn-sm" href="https://www.pleasetouchmuseum.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Please%20Touch%20Museum%20Philadelphia%2C%20PA%20PA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="pittsburgh" data-name="pittsburgh" data-text="pittsburgh pittsburgh, pa a city of bridges and rivers with the carnegie science center, a zoo and aquarium, the duquesne and monongahela inclines and the strip district market. pennsylvania &amp; delaware" data-cat="Cities &amp; Towns" data-area="beyond" data-state="PA" data-mins="360" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="pittsburgh" data-name="pittsburgh" data-text="pittsburgh pittsburgh, pa a city of bridges and rivers with the carnegie science center, a zoo and aquarium, the duquesne and monongahela inclines and the strip district market. pennsylvania &amp; delaware" data-cat="Cities &amp; Towns" data-region="Pennsylvania &amp; Delaware" data-town="Pittsburgh" data-area="beyond" data-state="PA" data-mins="360" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/pittsburgh.jpg" alt="Pittsburgh" loading="lazy" decoding="async"><figcaption>Photo: Dllu · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="pittsburgh" aria-pressed="false" aria-label="Save Pittsburgh to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -859,8 +896,9 @@
 </section><section class="region" id="north-carolina">
   <h2 class="region-title">North Carolina<span class="region-count">17</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="raleigh-natural-sciences" data-name="nc museum of natural sciences" data-text="nc museum of natural sciences raleigh a huge museum with a whale skeleton, dinosaurs and a living “nature research center,” with free general admission. north carolina" data-cat="Museums &amp; Science" data-area="beyond" data-state="NC" data-mins="150" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="raleigh-natural-sciences" data-name="nc museum of natural sciences" data-text="nc museum of natural sciences raleigh a huge museum with a whale skeleton, dinosaurs and a living “nature research center,” with free general admission. north carolina" data-cat="Museums &amp; Science" data-region="North Carolina" data-town="Raleigh" data-area="beyond" data-state="NC" data-mins="150" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/raleigh-natural-sciences.jpg" alt="NC Museum of Natural Sciences" loading="lazy" decoding="async"><figcaption>Photo: Chanilim714 · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:North_Carolina_Museum_of_Natural_Since_-_panoramio_-_Chanilim714.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="raleigh-natural-sciences" aria-pressed="false" aria-label="Save NC Museum of Natural Sciences to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -883,8 +921,9 @@
   <p class="tip"><strong>Good to know:</strong> Some special exhibits are ticketed. Great combined with downtown Raleigh.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/raleigh-natural-sciences/">Full guide →</a><a class="btn btn-sm" href="https://naturalsciences.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=NC%20Museum%20of%20Natural%20Sciences%20Raleigh%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="marbles" data-name="marbles kids museum" data-text="marbles kids museum raleigh a huge, colorful hands-on kids’ museum for toddlers through elementary, with a small imax theater. north carolina" data-cat="Museums &amp; Science" data-area="beyond" data-state="NC" data-mins="150" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="marbles" data-name="marbles kids museum" data-text="marbles kids museum raleigh a huge, colorful hands-on kids’ museum for toddlers through elementary, with a small imax theater. north carolina" data-cat="Museums &amp; Science" data-region="North Carolina" data-town="Raleigh" data-area="beyond" data-state="NC" data-mins="150" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/marbles.jpg" alt="Marbles Kids Museum" loading="lazy" decoding="async"><figcaption>Photo: Mx. Granger · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener" target="_blank">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Marbles_Kids_Museum.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="marbles" aria-pressed="false" aria-label="Save Marbles Kids Museum to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -907,8 +946,9 @@
   <p class="tip"><strong>Good to know:</strong> Perfect for ages 1–8. Go on a weekday morning.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/marbles/">Full guide →</a><a class="btn btn-sm" href="https://www.marbleskidsmuseum.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Marbles%20Kids%20Museum%20Raleigh%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="museum-life-science" data-name="museum of life + science" data-text="museum of life + science durham a butterfly house, an outdoor zoo-like area with lemurs, a train and excellent hands-on exhibits. north carolina" data-cat="Museums &amp; Science" data-area="beyond" data-state="NC" data-mins="160" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="museum-life-science" data-name="museum of life + science" data-text="museum of life + science durham a butterfly house, an outdoor zoo-like area with lemurs, a train and excellent hands-on exhibits. north carolina" data-cat="Museums &amp; Science" data-region="North Carolina" data-town="Durham" data-area="beyond" data-state="NC" data-mins="160" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   
+  <button class="fav-btn" type="button" data-fav="museum-life-science" aria-pressed="false" aria-label="Save Museum of Life + Science to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -931,8 +971,9 @@
   <p class="tip"><strong>Good to know:</strong> Big outdoor area, so check the weather.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/museum-life-science/">Full guide →</a><a class="btn btn-sm" href="https://www.lifeandscience.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Museum%20of%20Life%20%2B%20Science%20Durham%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="nc-zoo" data-name="north carolina zoo" data-text="north carolina zoo asheboro the world’s largest walk-through natural habitat zoo, with 500 acres of roomy african and north american habitats. north carolina" data-cat="Animals" data-area="beyond" data-state="NC" data-mins="195" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="nc-zoo" data-name="north carolina zoo" data-text="north carolina zoo asheboro the world’s largest walk-through natural habitat zoo, with 500 acres of roomy african and north american habitats. north carolina" data-cat="Animals" data-region="North Carolina" data-town="Asheboro" data-area="beyond" data-state="NC" data-mins="195" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/nc-zoo.jpg" alt="North Carolina Zoo" loading="lazy" decoding="async"><figcaption>Photo: Diane Villa · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:NC_Zoo_Entrance_Sign_2019.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="nc-zoo" aria-pressed="false" aria-label="Save North Carolina Zoo to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -955,8 +996,9 @@
   <p class="tip"><strong>Good to know:</strong> Wear comfortable shoes and use the tram.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/nc-zoo/">Full guide →</a><a class="btn btn-sm" href="https://www.nczoo.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=North%20Carolina%20Zoo%20Asheboro%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="carowinds" data-name="carowinds" data-text="carowinds charlotte a large coaster park on the nc–sc state line, with a kids’ area and a water park, with halloween events in the fall. north carolina" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="NC" data-mins="245" data-cost="$$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="carowinds" data-name="carowinds" data-text="carowinds charlotte a large coaster park on the nc–sc state line, with a kids’ area and a water park, with halloween events in the fall. north carolina" data-cat="Theme &amp; Water Parks" data-region="North Carolina" data-town="Charlotte" data-area="beyond" data-state="NC" data-mins="245" data-cost="$$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/carowinds.jpg" alt="Carowinds" loading="lazy" decoding="async"><figcaption>Photo: Mahesh Gudladona · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener" target="_blank">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Carowinds_In_The_Evening_(87182131).jpeg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="carowinds" aria-pressed="false" aria-label="Save Carowinds to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -979,8 +1021,9 @@
   <p class="tip"><strong>Good to know:</strong> Weekday visits have much shorter lines, and Snoopy’s area is great for little ones.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/carowinds/">Full guide →</a><a class="btn btn-sm" href="https://www.carowinds.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Carowinds%20Charlotte%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="whitewater-center" data-name="u.s. national whitewater center" data-text="u.s. national whitewater center charlotte whitewater rafting, ziplines, climbing walls and miles of trails at a riverside outdoor center, where general entry is free and activities are paid. north carolina" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="NC" data-mins="245" data-cost="$$$" data-age="5" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="whitewater-center" data-name="u.s. national whitewater center" data-text="u.s. national whitewater center charlotte whitewater rafting, ziplines, climbing walls and miles of trails at a riverside outdoor center, where general entry is free and activities are paid. north carolina" data-cat="Nature &amp; Hiking" data-region="North Carolina" data-town="Charlotte" data-area="beyond" data-state="NC" data-mins="245" data-cost="$$$" data-age="5" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/whitewater-center.jpg" alt="U.S. National Whitewater Center" loading="lazy" decoding="async"><figcaption>Photo: Dunnce · Public domain · <a href="https://commons.wikimedia.org/wiki/File:US_National_Whitewater_Center_(10_March_2007).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="whitewater-center" aria-pressed="false" aria-label="Save U.S. National Whitewater Center to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1003,8 +1046,9 @@
   <p class="tip"><strong>Good to know:</strong> Check age and weight limits for each activity and buy activity passes online.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/whitewater-center/">Full guide →</a><a class="btn btn-sm" href="https://whitewater.org" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=U.S.%20National%20Whitewater%20Center%20Charlotte%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="outer-banks" data-name="the outer banks" data-text="the outer banks kitty hawk to hatteras wide beaches, the wright brothers memorial, jockey’s ridge dunes, the cape hatteras lighthouse and wild horses in corolla. north carolina" data-cat="Beaches &amp; Water" data-area="beyond" data-state="NC" data-mins="250" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="outer-banks" data-name="the outer banks" data-text="the outer banks kitty hawk to hatteras wide beaches, the wright brothers memorial, jockey’s ridge dunes, the cape hatteras lighthouse and wild horses in corolla. north carolina" data-cat="Beaches &amp; Water" data-region="North Carolina" data-town="Kitty Hawk to Hatteras" data-area="beyond" data-state="NC" data-mins="250" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/outer-banks.jpg" alt="The Outer Banks" loading="lazy" decoding="async"><figcaption>Photo: Pierre cb · Public domain · <a href="https://commons.wikimedia.org/wiki/File:NCOuterBanks-EO.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="outer-banks" aria-pressed="false" aria-label="Save The Outer Banks to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -1027,8 +1071,9 @@
   <p class="tip"><strong>Good to know:</strong> Choose your base in Kill Devil Hills or Nags Head. Rent a house for a week and plan 4WD for wild horse tours.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/outer-banks/">Full guide →</a><a class="btn btn-sm" href="https://www.outerbanks.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Outer%20Banks%20Kitty%20Hawk%20to%20Hatteras%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="wright-brothers" data-name="wright brothers national memorial" data-text="wright brothers national memorial kill devil hills the site of the first powered airplane flight, with a replica camp and a short visitor center. north carolina" data-cat="History" data-area="beyond" data-state="NC" data-mins="250" data-cost="$" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="wright-brothers" data-name="wright brothers national memorial" data-text="wright brothers national memorial kill devil hills the site of the first powered airplane flight, with a replica camp and a short visitor center. north carolina" data-cat="History" data-region="North Carolina" data-town="Kill Devil Hills" data-area="beyond" data-state="NC" data-mins="250" data-cost="$" data-age="5" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/wright-brothers.jpg" alt="Wright Brothers National Memorial" loading="lazy" decoding="async"><figcaption>Photo: Kevin A Pierce · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:On_this_hill.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="wright-brothers" aria-pressed="false" aria-label="Save Wright Brothers National Memorial to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1051,8 +1096,9 @@
   <p class="tip"><strong>Good to know:</strong> Kids love running to the markers where each flight landed.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/wright-brothers/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/wrbr" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Wright%20Brothers%20National%20Memorial%20Kill%20Devil%20Hills%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="jockeys-ridge" data-name="jockey’s ridge state park" data-text="jockey’s ridge state park nags head the tallest natural sand dune system in the east, a great kite-flying and sandboarding spot. north carolina" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="NC" data-mins="255" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="jockeys-ridge" data-name="jockey’s ridge state park" data-text="jockey’s ridge state park nags head the tallest natural sand dune system in the east, a great kite-flying and sandboarding spot. north carolina" data-cat="Nature &amp; Hiking" data-region="North Carolina" data-town="Nags Head" data-area="beyond" data-state="NC" data-mins="255" data-cost="Free" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/jockeys-ridge.jpg" alt="Jockey’s Ridge State Park" loading="lazy" decoding="async"><figcaption>Photo: Pytheas at English Wikipedia · <a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:JockeysRidge.wmg.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="jockeys-ridge" aria-pressed="false" aria-label="Save Jockey’s Ridge State Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1075,8 +1121,9 @@
   <p class="tip"><strong>Good to know:</strong> Bring shoes you can take off. Go at sunset.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/jockeys-ridge/">Full guide →</a><a class="btn btn-sm" href="https://www.ncparks.gov/state-parks/jockeys-ridge-state-park" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Jockey%E2%80%99s%20Ridge%20State%20Park%20Nags%20Head%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="nc-aquarium-ri" data-name="north carolina aquarium on roanoke island" data-text="north carolina aquarium on roanoke island manteo sharks, sea turtles and touch tanks on roanoke island, a good rainy-day stop on an outer banks vacation. north carolina" data-cat="Animals" data-area="beyond" data-state="NC" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="nc-aquarium-ri" data-name="north carolina aquarium on roanoke island" data-text="north carolina aquarium on roanoke island manteo sharks, sea turtles and touch tanks on roanoke island, a good rainy-day stop on an outer banks vacation. north carolina" data-cat="Animals" data-region="North Carolina" data-town="Manteo" data-area="beyond" data-state="NC" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   
+  <button class="fav-btn" type="button" data-fav="nc-aquarium-ri" aria-pressed="false" aria-label="Save North Carolina Aquarium on Roanoke Island to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -1099,8 +1146,9 @@
   <p class="tip"><strong>Good to know:</strong> Check for special programs such as feedings.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/nc-aquarium-ri/">Full guide →</a><a class="btn btn-sm" href="https://www.ncaquariums.com/roanoke-island" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=North%20Carolina%20Aquarium%20on%20Roanoke%20Island%20Manteo%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="corolla" data-name="corolla wild horses &amp; currituck lighthouse" data-text="corolla wild horses &amp; currituck lighthouse corolla wild spanish mustangs roam the northern outer banks beaches, with guided 4x4 tours, a red-brick lighthouse and a historic house. north carolina" data-cat="Animals" data-area="beyond" data-state="NC" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="corolla" data-name="corolla wild horses &amp; currituck lighthouse" data-text="corolla wild horses &amp; currituck lighthouse corolla wild spanish mustangs roam the northern outer banks beaches, with guided 4x4 tours, a red-brick lighthouse and a historic house. north carolina" data-cat="Animals" data-region="North Carolina" data-town="Corolla" data-area="beyond" data-state="NC" data-mins="270" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/corolla.jpg" alt="Corolla Wild Horses &amp; Currituck Lighthouse" loading="lazy" decoding="async"><figcaption>Photo: Lago Mar · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Currituck_Beach_Lighthouse_Corolla.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="corolla" aria-pressed="false" aria-label="Save Corolla Wild Horses &amp; Currituck Lighthouse to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -1123,8 +1171,9 @@
   <p class="tip"><strong>Good to know:</strong> Stay well back from the horses (at least 50 feet is the rule) and take a guided tour for the best chance of seeing them.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/corolla/">Full guide →</a><a class="btn btn-sm" href="https://www.corollawildhorses.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Corolla%20Wild%20Horses%20%26%20Currituck%20Lighthouse%20Corolla%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="carolina-beach" data-name="carolina beach &amp; fort fisher aquarium" data-text="carolina beach &amp; fort fisher aquarium carolina beach a retro boardwalk with rides and games, plus a nearby aquarium and a historic fort. north carolina" data-cat="Beaches &amp; Water" data-area="beyond" data-state="NC" data-mins="285" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="carolina-beach" data-name="carolina beach &amp; fort fisher aquarium" data-text="carolina beach &amp; fort fisher aquarium carolina beach a retro boardwalk with rides and games, plus a nearby aquarium and a historic fort. north carolina" data-cat="Beaches &amp; Water" data-region="North Carolina" data-town="Carolina Beach" data-area="beyond" data-state="NC" data-mins="285" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/carolina-beach.jpg" alt="Carolina Beach &amp; Fort Fisher Aquarium" loading="lazy" decoding="async"><figcaption>Photo: Annebethmi · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Carolina_Beach_Pier.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="carolina-beach" aria-pressed="false" aria-label="Save Carolina Beach &amp; Fort Fisher Aquarium to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -1147,8 +1196,9 @@
   <p class="tip"><strong>Good to know:</strong> Weekdays are far less crowded than weekends.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/carolina-beach/">Full guide →</a><a class="btn btn-sm" href="https://www.ncaquariums.com/fort-fisher" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Carolina%20Beach%20%26%20Fort%20Fisher%20Aquarium%20Carolina%20Beach%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="battleship-nc" data-name="battleship north carolina" data-text="battleship north carolina wilmington a wwii battleship that you can explore from top to bottom on the cape fear river, with self-guided decks and gun turrets. north carolina" data-cat="History" data-area="beyond" data-state="NC" data-mins="285" data-cost="$$" data-age="6" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="battleship-nc" data-name="battleship north carolina" data-text="battleship north carolina wilmington a wwii battleship that you can explore from top to bottom on the cape fear river, with self-guided decks and gun turrets. north carolina" data-cat="History" data-region="North Carolina" data-town="Wilmington" data-area="beyond" data-state="NC" data-mins="285" data-cost="$$" data-age="6" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/battleship-nc.jpg" alt="Battleship North Carolina" loading="lazy" decoding="async"><figcaption>Photo: &quot;USN [United States Navy] photo courtesy of David… · Public domain · <a href="https://commons.wikimedia.org/wiki/File:USS_North_Carolina_NYNY_11306-6-46.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="battleship-nc" aria-pressed="false" aria-label="Save Battleship North Carolina to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1171,8 +1221,9 @@
   <p class="tip"><strong>Good to know:</strong> Lots of steep ladders and tight spaces, so strollers do not work.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/battleship-nc/">Full guide →</a><a class="btn btn-sm" href="https://www.battleshipnc.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Battleship%20North%20Carolina%20Wilmington%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="cape-hatteras" data-name="cape hatteras lighthouse" data-text="cape hatteras lighthouse buxton america’s tallest brick lighthouse, with a seasonal climb to the top, plus hatteras island beaches and the graveyard of the atlantic museum. north carolina" data-cat="History" data-area="beyond" data-state="NC" data-mins="300" data-cost="$" data-age="8" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="cape-hatteras" data-name="cape hatteras lighthouse" data-text="cape hatteras lighthouse buxton america’s tallest brick lighthouse, with a seasonal climb to the top, plus hatteras island beaches and the graveyard of the atlantic museum. north carolina" data-cat="History" data-region="North Carolina" data-town="Buxton" data-area="beyond" data-state="NC" data-mins="300" data-cost="$" data-age="8" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/cape-hatteras.jpg" alt="Cape Hatteras Lighthouse" loading="lazy" decoding="async"><figcaption>Photo: Henryhartley · <a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cape_hatteras_lighthouse_img_0529.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="cape-hatteras" aria-pressed="false" aria-label="Save Cape Hatteras Lighthouse to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1195,8 +1246,9 @@
   <p class="tip"><strong>Good to know:</strong> Climbs are seasonal and have age and height rules, so check the National Park Service site.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/cape-hatteras/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/caha" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Hatteras%20Lighthouse%20Buxton%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="grandfather-mountain" data-name="grandfather mountain" data-text="grandfather mountain linville the mile high swinging bridge, easy overlooks and wildlife habitats for bears and otters. north carolina" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="NC" data-mins="330" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="grandfather-mountain" data-name="grandfather mountain" data-text="grandfather mountain linville the mile high swinging bridge, easy overlooks and wildlife habitats for bears and otters. north carolina" data-cat="Nature &amp; Hiking" data-region="North Carolina" data-town="Linville" data-area="beyond" data-state="NC" data-mins="330" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/grandfather-mountain.jpg" alt="Grandfather Mountain" loading="lazy" decoding="async"><figcaption>Photo: Ken Thomas · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="grandfather-mountain" aria-pressed="false" aria-label="Save Grandfather Mountain to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1219,8 +1271,9 @@
   <p class="tip"><strong>Good to know:</strong> It is windy and chilly at the top. Bring a jacket, even in summer.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/grandfather-mountain/">Full guide →</a><a class="btn btn-sm" href="https://grandfather.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Grandfather%20Mountain%20Linville%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="ocracoke" data-name="ocracoke island" data-text="ocracoke island ocracoke a ferry-only island with wide, empty beaches, a tiny harbor village, a white lighthouse and a pen of wild ponies. north carolina" data-cat="Beaches &amp; Water" data-area="beyond" data-state="NC" data-mins="330" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="ocracoke" data-name="ocracoke island" data-text="ocracoke island ocracoke a ferry-only island with wide, empty beaches, a tiny harbor village, a white lighthouse and a pen of wild ponies. north carolina" data-cat="Beaches &amp; Water" data-region="North Carolina" data-town="Ocracoke" data-area="beyond" data-state="NC" data-mins="330" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/ocracoke.jpg" alt="Ocracoke Island" loading="lazy" decoding="async"><figcaption>Photo: Sedna10387 (talk) · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cape_Hatteras_086.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="ocracoke" aria-pressed="false" aria-label="Save Ocracoke Island to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -1243,8 +1296,9 @@
   <p class="tip"><strong>Good to know:</strong> The Hatteras ferry is free but can have long summer waits. Bring bikes and plan on a slow, sandy-footed visit.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/ocracoke/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/caha" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ocracoke%20Island%20Ocracoke%20NC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="biltmore" data-name="biltmore estate" data-text="biltmore estate asheville america’s largest home, in the blue ridge, with gardens, a farm and a winery. at christmas it is a spectacle. north carolina" data-cat="History" data-area="beyond" data-state="NC" data-mins="390" data-cost="$$$" data-age="6" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="biltmore" data-name="biltmore estate" data-text="biltmore estate asheville america’s largest home, in the blue ridge, with gardens, a farm and a winery. at christmas it is a spectacle. north carolina" data-cat="History" data-region="North Carolina" data-town="Asheville" data-area="beyond" data-state="NC" data-mins="390" data-cost="$$$" data-age="6" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/biltmore.jpg" alt="Biltmore Estate" loading="lazy" decoding="async"><figcaption>Photo: Blake Lewis · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener" target="_blank">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Biltmore_Estate,_2012.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="biltmore" aria-pressed="false" aria-label="Save Biltmore Estate to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1270,8 +1324,9 @@
 </section><section class="region" id="west-virginia-tennessee">
   <h2 class="region-title">West Virginia &amp; Tennessee<span class="region-count">8</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="harpers-ferry" data-name="harpers ferry national historical park" data-text="harpers ferry national historical park harpers ferry, wv a hillside civil war and john brown town at the meeting of two rivers, with museums, trails and the appalachian trail. west virginia &amp; tennessee" data-cat="History" data-area="beyond" data-state="WV" data-mins="165" data-cost="$" data-age="5" data-seasons="sp su fa" data-setting="outdoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="harpers-ferry" data-name="harpers ferry national historical park" data-text="harpers ferry national historical park harpers ferry, wv a hillside civil war and john brown town at the meeting of two rivers, with museums, trails and the appalachian trail. west virginia &amp; tennessee" data-cat="History" data-region="West Virginia &amp; Tennessee" data-town="Harpers Ferry" data-area="beyond" data-state="WV" data-mins="165" data-cost="$" data-age="5" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/harpers-ferry.jpg" alt="Harpers Ferry National Historical Park" loading="lazy" decoding="async"><figcaption>Photo: Mark Fickett · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener" target="_blank">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="harpers-ferry" aria-pressed="false" aria-label="Save Harpers Ferry National Historical Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1294,8 +1349,9 @@
   <p class="tip"><strong>Good to know:</strong> Park at the visitor center and take the shuttle bus into the town.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/harpers-ferry/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/hafe" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Harpers%20Ferry%20National%20Historical%20Park%20Harpers%20Ferry%2C%20WV%20WV" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="berkeley-springs" data-name="berkeley springs" data-text="berkeley springs berkeley springs, wv america’s first spa town, with a historic bathhouse, a walkable main street and cacapon resort state park nearby. west virginia &amp; tennessee" data-cat="Cities &amp; Towns" data-area="beyond" data-state="WV" data-mins="210" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="berkeley-springs" data-name="berkeley springs" data-text="berkeley springs berkeley springs, wv america’s first spa town, with a historic bathhouse, a walkable main street and cacapon resort state park nearby. west virginia &amp; tennessee" data-cat="Cities &amp; Towns" data-region="West Virginia &amp; Tennessee" data-town="Berkeley Springs" data-area="beyond" data-state="WV" data-mins="210" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/berkeley-springs.jpg" alt="Berkeley Springs" loading="lazy" decoding="async"><figcaption>Photo: G. Edward Johnson · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Fairfax_St_and_N_Washington_St_Berkeley_Springs_WV_2022-08-05_13-14-17.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="berkeley-springs" aria-pressed="false" aria-label="Save Berkeley Springs to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -1318,8 +1374,9 @@
   <p class="tip"><strong>Good to know:</strong> A relaxed weekend stop, and it pairs well with Harpers Ferry or Antietam.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/berkeley-springs/">Full guide →</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Berkeley%20Springs%20Berkeley%20Springs%2C%20WV%20WV" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="cass-railroad" data-name="cass scenic railroad state park" data-text="cass scenic railroad state park cass, wv a steam-engine train that climbs up bald knob mountain, in a restored logging village. west virginia &amp; tennessee" data-cat="Arts &amp; Fun" data-area="beyond" data-state="WV" data-mins="255" data-cost="$$" data-age="3" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="cass-railroad" data-name="cass scenic railroad state park" data-text="cass scenic railroad state park cass, wv a steam-engine train that climbs up bald knob mountain, in a restored logging village. west virginia &amp; tennessee" data-cat="Arts &amp; Fun" data-region="West Virginia &amp; Tennessee" data-town="Cass" data-area="beyond" data-state="WV" data-mins="255" data-cost="$$" data-age="3" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/cass-railroad.jpg" alt="Cass Scenic Railroad State Park" loading="lazy" decoding="async"><figcaption>Photo: Shayfan at English Wikipedia · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cass_Scenic_Railroad_State_Park_-_Heisler_6_and_Shay_11.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="cass-railroad" aria-pressed="false" aria-label="Save Cass Scenic Railroad State Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎭</span>
     <div>
@@ -1342,8 +1399,9 @@
   <p class="tip"><strong>Good to know:</strong> Book ahead for fall foliage rides.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/cass-railroad/">Full guide →</a><a class="btn btn-sm" href="https://www.mountainrailwv.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cass%20Scenic%20Railroad%20State%20Park%20Cass%2C%20WV%20WV" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="new-river-gorge" data-name="new river gorge national park" data-text="new river gorge national park fayetteville, wv a huge canyon, a famous arch bridge, whitewater rafting and short, scenic overlooks and rim trails. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="WV" data-mins="270" data-cost="$$" data-age="6" data-seasons="sp su fa" data-setting="outdoor">
+<article class="card place" id="new-river-gorge" data-name="new river gorge national park" data-text="new river gorge national park fayetteville, wv a huge canyon, a famous arch bridge, whitewater rafting and short, scenic overlooks and rim trails. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-region="West Virginia &amp; Tennessee" data-town="Fayetteville" data-area="beyond" data-state="WV" data-mins="270" data-cost="$$" data-age="6" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/new-river-gorge.jpg" alt="New River Gorge National Park" loading="lazy" decoding="async"><figcaption>Photo: Aparkswv · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Grandview_Overlook,_New_River.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="new-river-gorge" aria-pressed="false" aria-label="Save New River Gorge National Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1366,8 +1424,9 @@
   <p class="tip"><strong>Good to know:</strong> Rafting has age and water-level limits, so book with a guide that runs family trips. Bridge Day is in October.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/new-river-gorge/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/neri" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=New%20River%20Gorge%20National%20Park%20Fayetteville%2C%20WV%20WV" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="blackwater-falls" data-name="blackwater falls state park" data-text="blackwater falls state park davis, wv a 57-foot amber waterfall with a boardwalk and overlooks, plus lakeside trails and winter sledding and snowshoeing. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="WV" data-mins="300" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="blackwater-falls" data-name="blackwater falls state park" data-text="blackwater falls state park davis, wv a 57-foot amber waterfall with a boardwalk and overlooks, plus lakeside trails and winter sledding and snowshoeing. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-region="West Virginia &amp; Tennessee" data-town="Davis" data-area="beyond" data-state="WV" data-mins="300" data-cost="$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/blackwater-falls.jpg" alt="Blackwater Falls State Park" loading="lazy" decoding="async"><figcaption>Photo: Tim Kiser (w:User:Malepheasant) · <a href="https://creativecommons.org/licenses/by-sa/2.5" rel="noopener" target="_blank">CC BY-SA 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Blackwater_Falls.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="blackwater-falls" aria-pressed="false" aria-label="Save Blackwater Falls State Park to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1390,8 +1449,9 @@
   <p class="tip"><strong>Good to know:</strong> The long staircase to the lower platform is steep. The upper overlook is easy for little kids.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/blackwater-falls/">Full guide →</a><a class="btn btn-sm" href="https://wvstateparks.com/park/blackwater-falls-state-park" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Blackwater%20Falls%20State%20Park%20Davis%2C%20WV%20WV" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="smokies" data-name="great smoky mountains &amp; gatlinburg" data-text="great smoky mountains &amp; gatlinburg gatlinburg, tn the country’s most-visited national park, with easy waterfalls, wildlife and cades cove loop drives, plus a lively mountain town full of family attractions. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="TN" data-mins="420" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="smokies" data-name="great smoky mountains &amp; gatlinburg" data-text="great smoky mountains &amp; gatlinburg gatlinburg, tn the country’s most-visited national park, with easy waterfalls, wildlife and cades cove loop drives, plus a lively mountain town full of family attractions. west virginia &amp; tennessee" data-cat="Nature &amp; Hiking" data-region="West Virginia &amp; Tennessee" data-town="Gatlinburg" data-area="beyond" data-state="TN" data-mins="420" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/smokies.jpg" alt="Great Smoky Mountains &amp; Gatlinburg" loading="lazy" decoding="async"><figcaption>Photo: AppalachianCentrist · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="smokies" aria-pressed="false" aria-label="Save Great Smoky Mountains &amp; Gatlinburg to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1414,8 +1474,9 @@
   <p class="tip"><strong>Good to know:</strong> Allow a full day for the drive, and visit the park on weekdays to beat the crowds.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/smokies/">Full guide →</a><a class="btn btn-sm" href="https://www.nps.gov/grsm" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Smoky%20Mountains%20%26%20Gatlinburg%20Gatlinburg%2C%20TN%20TN" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="dollywood" data-name="dollywood" data-text="dollywood pigeon forge, tn a mountain-themed park with coasters, a kids’ area, crafts and smoky mountain christmas lights. west virginia &amp; tennessee" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="TN" data-mins="420" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="dollywood" data-name="dollywood" data-text="dollywood pigeon forge, tn a mountain-themed park with coasters, a kids’ area, crafts and smoky mountain christmas lights. west virginia &amp; tennessee" data-cat="Theme &amp; Water Parks" data-region="West Virginia &amp; Tennessee" data-town="Pigeon Forge" data-area="beyond" data-state="TN" data-mins="420" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   
+  <button class="fav-btn" type="button" data-fav="dollywood" aria-pressed="false" aria-label="Save Dollywood to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -1438,8 +1499,9 @@
   <p class="tip"><strong>Good to know:</strong> Staying overnight in Pigeon Forge makes it easier to have two park days.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/dollywood/">Full guide →</a><a class="btn btn-sm" href="https://www.dollywood.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Dollywood%20Pigeon%20Forge%2C%20TN%20TN" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="chattanooga" data-name="chattanooga" data-text="chattanooga chattanooga, tn the tennessee aquarium, rock city and ruby falls on lookout mountain, the incline railway and a walkable riverfront in a great long-weekend city. west virginia &amp; tennessee" data-cat="Cities &amp; Towns" data-area="beyond" data-state="TN" data-mins="480" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="chattanooga" data-name="chattanooga" data-text="chattanooga chattanooga, tn the tennessee aquarium, rock city and ruby falls on lookout mountain, the incline railway and a walkable riverfront in a great long-weekend city. west virginia &amp; tennessee" data-cat="Cities &amp; Towns" data-region="West Virginia &amp; Tennessee" data-town="Chattanooga" data-area="beyond" data-state="TN" data-mins="480" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/chattanooga.jpg" alt="Chattanooga" loading="lazy" decoding="async"><figcaption>Photo: WeaponizingArchitecture · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Chattanooga,_Tennessee_(2023).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="chattanooga" aria-pressed="false" aria-label="Save Chattanooga to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -1465,8 +1527,9 @@
 </section><section class="region" id="upstate-new-york">
   <h2 class="region-title">Upstate New York<span class="region-count">1</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="niagara" data-name="niagara falls" data-text="niagara falls niagara falls, ny the thundering falls, the maid of the mist boat ride, cave of the winds and niagara falls state park, the oldest state park in the us. upstate new york" data-cat="Nature &amp; Hiking" data-area="beyond" data-state="NY" data-mins="510" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="niagara" data-name="niagara falls" data-text="niagara falls niagara falls, ny the thundering falls, the maid of the mist boat ride, cave of the winds and niagara falls state park, the oldest state park in the us. upstate new york" data-cat="Nature &amp; Hiking" data-region="Upstate New York" data-town="Niagara Falls" data-area="beyond" data-state="NY" data-mins="510" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/niagara.jpg" alt="Niagara Falls" loading="lazy" decoding="async"><figcaption>Photo: Saffron Blaze · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="niagara" aria-pressed="false" aria-label="Save Niagara Falls to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🥾</span>
     <div>
@@ -1492,8 +1555,9 @@
 </section><section class="region" id="south-carolina-georgia">
   <h2 class="region-title">South Carolina &amp; Georgia<span class="region-count">4</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="myrtle-beach" data-name="myrtle beach" data-text="myrtle beach myrtle beach, sc a long beach with a boardwalk, skywheel, mini golf and loads of family attractions, a longtime favorite for virginia families. south carolina &amp; georgia" data-cat="Beaches &amp; Water" data-area="beyond" data-state="SC" data-mins="345" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
+  <div class="grid cols-2 place-grid"><article class="card place" id="myrtle-beach" data-name="myrtle beach" data-text="myrtle beach myrtle beach, sc a long beach with a boardwalk, skywheel, mini golf and loads of family attractions, a longtime favorite for virginia families. south carolina &amp; georgia" data-cat="Beaches &amp; Water" data-region="South Carolina &amp; Georgia" data-town="Myrtle Beach" data-area="beyond" data-state="SC" data-mins="345" data-cost="$$" data-age="0" data-seasons="sp su fa" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/myrtle-beach.jpg" alt="Myrtle Beach" loading="lazy" decoding="async"><figcaption>Photo: w:User:Isipeoria · <a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:BroadwayAtTheBeach1.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="myrtle-beach" aria-pressed="false" aria-label="Save Myrtle Beach to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏖️</span>
     <div>
@@ -1516,8 +1580,9 @@
   <p class="tip"><strong>Good to know:</strong> Weekly beach rentals are common. Book early for summer.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/myrtle-beach/">Full guide →</a><a class="btn btn-sm" href="https://www.visitmyrtlebeach.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Myrtle%20Beach%20Myrtle%20Beach%2C%20SC%20SC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="charleston" data-name="charleston" data-text="charleston charleston, sc cobblestone streets, a pineapple fountain in the waterfront park, the fort sumter boat trip and beaches nearby. south carolina &amp; georgia" data-cat="Cities &amp; Towns" data-area="beyond" data-state="SC" data-mins="360" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="charleston" data-name="charleston" data-text="charleston charleston, sc cobblestone streets, a pineapple fountain in the waterfront park, the fort sumter boat trip and beaches nearby. south carolina &amp; georgia" data-cat="Cities &amp; Towns" data-region="South Carolina &amp; Georgia" data-town="Charleston" data-area="beyond" data-state="SC" data-mins="360" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/charleston.jpg" alt="Charleston" loading="lazy" decoding="async"><figcaption>Photo: Chris Pruitt · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:East_Battery_Street_Charleston_Aug2010.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="charleston" aria-pressed="false" aria-label="Save Charleston to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -1540,8 +1605,9 @@
   <p class="tip"><strong>Good to know:</strong> Spring and fall are the best months. Summers are hot and humid.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/charleston/">Full guide →</a><a class="btn btn-sm" href="https://www.explorecharleston.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Charleston%20Charleston%2C%20SC%20SC" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="savannah" data-name="savannah" data-text="savannah savannah, ga historic squares, forsyth park’s fountain, riverfront ships and candy shops, plus tybee island’s beach a short drive away. south carolina &amp; georgia" data-cat="Cities &amp; Towns" data-area="beyond" data-state="GA" data-mins="420" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="savannah" data-name="savannah" data-text="savannah savannah, ga historic squares, forsyth park’s fountain, riverfront ships and candy shops, plus tybee island’s beach a short drive away. south carolina &amp; georgia" data-cat="Cities &amp; Towns" data-region="South Carolina &amp; Georgia" data-town="Savannah" data-area="beyond" data-state="GA" data-mins="420" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/savannah.jpg" alt="Savannah" loading="lazy" decoding="async"><figcaption>Photo: Bigdaverhuberg · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Savannah.tif" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="savannah" aria-pressed="false" aria-label="Save Savannah to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -1564,8 +1630,9 @@
   <p class="tip"><strong>Good to know:</strong> Walk the squares and take a trolley tour. Bring comfortable shoes.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/savannah/">Full guide →</a><a class="btn btn-sm" href="https://www.visitsavannah.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Savannah%20Savannah%2C%20GA%20GA" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="atlanta-aquarium" data-name="georgia aquarium" data-text="georgia aquarium atlanta, ga one of the biggest aquariums in the world, with whale sharks, beluga whales, a huge ocean tank and a touch-pool area. south carolina &amp; georgia" data-cat="Animals" data-area="beyond" data-state="GA" data-mins="450" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
+<article class="card place" id="atlanta-aquarium" data-name="georgia aquarium" data-text="georgia aquarium atlanta, ga one of the biggest aquariums in the world, with whale sharks, beluga whales, a huge ocean tank and a touch-pool area. south carolina &amp; georgia" data-cat="Animals" data-region="South Carolina &amp; Georgia" data-town="Atlanta" data-area="beyond" data-state="GA" data-mins="450" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="indoor">
   <figure class="place-photo"><img src="../images/places/atlanta-aquarium.jpg" alt="Georgia Aquarium" loading="lazy" decoding="async"><figcaption>Photo: Diliff · <a href="https://creativecommons.org/licenses/by/2.5" rel="noopener" target="_blank">CC BY 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Georgia_Aquarium_Jan_2006.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="atlanta-aquarium" aria-pressed="false" aria-label="Save Georgia Aquarium to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🦒</span>
     <div>
@@ -1591,8 +1658,9 @@
 </section><section class="region" id="new-york-city">
   <h2 class="region-title">New York City<span class="region-count">5</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="nyc" data-name="new york city" data-text="new york city new york, ny central park, the statue of liberty, the natural history museum, times square, the brooklyn bridge and the broadway shows, on a walkable, subway-ready trip kids remember. new york city" data-cat="Cities &amp; Towns" data-area="beyond" data-state="NY" data-mins="330" data-cost="$$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
+  <div class="grid cols-2 place-grid"><article class="card place" id="nyc" data-name="new york city" data-text="new york city new york, ny central park, the statue of liberty, the natural history museum, times square, the brooklyn bridge and the broadway shows, on a walkable, subway-ready trip kids remember. new york city" data-cat="Cities &amp; Towns" data-region="New York City" data-town="New York" data-area="beyond" data-state="NY" data-mins="330" data-cost="$$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/nyc.jpg" alt="New York City" loading="lazy" decoding="async"><figcaption>Photo: Dllu · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="nyc" aria-pressed="false" aria-label="Save New York City to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏙️</span>
     <div>
@@ -1615,8 +1683,9 @@
   <p class="tip"><strong>Good to know:</strong> Take Amtrak from Richmond instead of driving. Parking in Manhattan is expensive, so pick a hotel near the subway and pre-book Statue of Liberty ferry tickets.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/nyc/">Full guide →</a><a class="btn btn-sm" href="https://www.nyctourism.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=New%20York%20City%20New%20York%2C%20NY%20NY" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="st-augustine" data-name="st. augustine" data-text="st. augustine st. augustine, fl the nation’s oldest continuously occupied european-founded city, with castillo de san marcos, a pirate museum, the alligator farm and beaches. florida" data-cat="History" data-area="beyond" data-state="FL" data-mins="620" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="st-augustine" data-name="st. augustine" data-text="st. augustine st. augustine, fl the nation’s oldest continuously occupied european-founded city, with castillo de san marcos, a pirate museum, the alligator farm and beaches. florida" data-cat="History" data-region="Florida" data-town="St. Augustine" data-area="beyond" data-state="FL" data-mins="620" data-cost="$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/st-augustine.jpg" alt="St. Augustine" loading="lazy" decoding="async"><figcaption>Photo: Schwerdf · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="st-augustine" aria-pressed="false" aria-label="Save St. Augustine to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1639,8 +1708,9 @@
   <p class="tip"><strong>Good to know:</strong> A good stop on the way to or from Orlando.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/st-augustine/">Full guide →</a><a class="btn btn-sm" href="https://www.floridashistoriccoast.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Augustine%20St.%20Augustine%2C%20FL%20FL" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="disney-world" data-name="walt disney world" data-text="walt disney world orlando, fl four theme parks, two water parks, resorts and disney springs near orlando. it is the ultimate big family vacation, for every age. florida" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="FL" data-mins="750" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="disney-world" data-name="walt disney world" data-text="walt disney world orlando, fl four theme parks, two water parks, resorts and disney springs near orlando. it is the ultimate big family vacation, for every age. florida" data-cat="Theme &amp; Water Parks" data-region="Florida" data-town="Orlando" data-area="beyond" data-state="FL" data-mins="750" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   <figure class="place-photo"><img src="../images/places/disney-world.jpg" alt="Walt Disney World" loading="lazy" decoding="async"><figcaption>Photo: TheWanderingTraders · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_(2026)_(square_crop).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="disney-world" aria-pressed="false" aria-label="Save Walt Disney World to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -1663,8 +1733,9 @@
   <p class="tip"><strong>Good to know:</strong> Plan 4 to 6 days. It is a long drive, so many families fly into Orlando or split the trip over two days with an overnight in South Carolina or Georgia. Book park reservations and Lightning Lane early.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/disney-world/">Full guide →</a><a class="btn btn-sm" href="https://disneyworld.disney.go.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Walt%20Disney%20World%20Orlando%2C%20FL%20FL" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="universal-orlando" data-name="universal orlando resort" data-text="universal orlando resort orlando, fl multiple theme parks, including the wizarding world of harry potter, plus a water park and citywalk. florida" data-cat="Theme &amp; Water Parks" data-area="beyond" data-state="FL" data-mins="755" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
+<article class="card place" id="universal-orlando" data-name="universal orlando resort" data-text="universal orlando resort orlando, fl multiple theme parks, including the wizarding world of harry potter, plus a water park and citywalk. florida" data-cat="Theme &amp; Water Parks" data-region="Florida" data-town="Orlando" data-area="beyond" data-state="FL" data-mins="755" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="outdoor">
   
+  <button class="fav-btn" type="button" data-fav="universal-orlando" aria-pressed="false" aria-label="Save Universal Orlando Resort to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🎢</span>
     <div>
@@ -1687,8 +1758,9 @@
   <p class="tip"><strong>Good to know:</strong> A multi-day ticket is usually cheaper per day. Pair with Disney for a big Orlando week.</p>
   <div class="btn-row place-links"><a class="btn btn-sm" href="../places/universal-orlando/">Full guide →</a><a class="btn btn-sm" href="https://www.universalorlando.com" rel="noopener" target="_blank">Website ↗</a><a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Universal%20Orlando%20Resort%20Orlando%2C%20FL%20FL" rel="noopener" target="_blank">Map ↗</a></div>
 </article>
-<article class="card place" id="kennedy-space-center" data-name="kennedy space center visitor complex" data-text="kennedy space center visitor complex merritt island, fl rocket gardens, the space shuttle atlantis, bus tours of launch areas and, if you are lucky, a live launch. florida" data-cat="Museums &amp; Science" data-area="beyond" data-state="FL" data-mins="780" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
+<article class="card place" id="kennedy-space-center" data-name="kennedy space center visitor complex" data-text="kennedy space center visitor complex merritt island, fl rocket gardens, the space shuttle atlantis, bus tours of launch areas and, if you are lucky, a live launch. florida" data-cat="Museums &amp; Science" data-region="Florida" data-town="Merritt Island" data-area="beyond" data-state="FL" data-mins="780" data-cost="$$$" data-age="0" data-seasons="sp su fa wi" data-setting="both">
   
+  <button class="fav-btn" type="button" data-fav="kennedy-space-center" aria-pressed="false" aria-label="Save Kennedy Space Center Visitor Complex to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🔬</span>
     <div>
@@ -1714,8 +1786,9 @@
 </section><section class="region" id="new-england">
   <h2 class="region-title">New England<span class="region-count">1</span></h2>
   
-  <div class="grid cols-2 place-grid"><article class="card place" id="boston" data-name="boston" data-text="boston boston, ma the freedom trail, boston common’s swan boats and playground, the museum of science, the new england aquarium and a very walkable historic core. new england" data-cat="History" data-area="beyond" data-state="MA" data-mins="510" data-cost="$$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
+  <div class="grid cols-2 place-grid"><article class="card place" id="boston" data-name="boston" data-text="boston boston, ma the freedom trail, boston common’s swan boats and playground, the museum of science, the new england aquarium and a very walkable historic core. new england" data-cat="History" data-region="New England" data-town="Boston" data-area="beyond" data-state="MA" data-mins="510" data-cost="$$$" data-age="5" data-seasons="sp su fa wi" data-setting="both">
   <figure class="place-photo"><img src="../images/places/boston.jpg" alt="Boston" loading="lazy" decoding="async"><figcaption>Photo: Ajay Suresh from New York, NY, USA · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Boston_-Massachusetts_State_House_(48718911666).jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+  <button class="fav-btn" type="button" data-fav="boston" aria-pressed="false" aria-label="Save Boston to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">🏛️</span>
     <div>
@@ -1769,6 +1842,7 @@
   </div>
 </footer>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/favorites.js"></script>
 <script src="../assets/js/explore.js"></script>
 </body>
 </html>

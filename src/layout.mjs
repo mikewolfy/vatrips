@@ -36,6 +36,7 @@ export const NAV = [
       { label: 'Tips for Trips with Kids', path: 'planning', desc: 'Packing, passes, planning' },
     ],
   },
+  { label: '♥ Favorites', path: 'favorites' },
   { label: 'About', path: 'about' },
 ];
 
@@ -151,6 +152,7 @@ ${body}
 </main>
 ${footer(root)}
 <script src="${root}assets/js/site.js"></script>
+<script src="${root}assets/js/favorites.js"></script>
 ${scripts.map((s) => `<script src="${root}assets/js/${s}"></script>`).join('\n')}
 </body>
 </html>
