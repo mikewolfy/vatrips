@@ -49,7 +49,7 @@ for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category
 const AREA = (p) => (p.state !== 'VA' ? 'beyond' : p.region === 'Richmond Area' ? 'richmond' : 'virginia');
 const AREA_PAGE = { richmond: 'richmond', virginia: 'virginia', beyond: 'beyond-virginia' };
 const SECTION = (p) => AREA_PAGE[AREA(p)];
-const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia', MA: 'Massachusetts' };
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia', MA: 'Massachusetts', CT: 'Connecticut' };
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------

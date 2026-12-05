@@ -90,7 +90,7 @@
  "holocaust-museum": {
   "file": "holocaust-museum.jpg",
   "title": "Virginia Holocaust Museum",
-  "author": "Jörg Reitmaier",
+  "author": "J\u00f6rg Reitmaier",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Virginia_Holocaust_Museum.JPG"
@@ -98,7 +98,7 @@
  "hollywood": {
   "file": "hollywood.jpg",
   "title": "Hollywood Cemetery 01",
-  "author": "Ɱ",
+  "author": "\u2c6e",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hollywood_Cemetery_01.jpg"
@@ -337,7 +337,7 @@
  },
  "old-town-alexandria": {
   "file": "old-town-alexandria.jpg",
-  "title": "Alexandria City Hall - south façade",
+  "title": "Alexandria City Hall - south fa\u00e7ade",
   "author": "APK",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1126,5 +1126,285 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:The_Village_at_Snowshoe.jpg"
+ },
+ "cape-henry": {
+  "file": "cape-henry.jpg",
+  "title": "Fort Story lighthouses",
+  "author": "United States Navy, Photographer's Mate 1st Class Ken Riley",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Story_lighthouses.jpg"
+ },
+ "macarthur-memorial": {
+  "file": "macarthur-memorial.jpg",
+  "title": "MacArthur Memorial",
+  "author": "SirFin",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:MacArthur_Memorial.jpg"
+ },
+ "cbbt": {
+  "file": "cbbt.jpg",
+  "title": "2017-07-12 11 23 10 View south along U.S. Route 13 (Chesapeake Bay Bridge-Tunnel) crossing the North Channel of the Chesapeake Bay in Northampton County, Virginia",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2017-07-12_11_23_10_View_south_along_U.S._Route_13_(Chesapeake_Bay_Bridge-Tunnel)_crossing_the_North_Channel_of_the_Chesapeake_Bay_in_Northampton_County,_Virginia.jpg"
+ },
+ "dismal-swamp": {
+  "file": "dismal-swamp.jpg",
+  "title": "Flooding (11800017005)",
+  "author": "U.S. Fish and Wildlife Service Northeast Region",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flooding_(11800017005).jpg"
+ },
+ "frying-pan-farm": {
+  "file": "frying-pan-farm.jpg",
+  "title": "Threshing machine at Frying Pan Farm Park",
+  "author": "Jessica Curtin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Threshing_machine_at_Frying_Pan_Farm_Park.jpg"
+ },
+ "sky-meadows": {
+  "file": "sky-meadows.jpg",
+  "title": "Sky Meadows State Park Virginia",
+  "author": "Aneta Kaluzna",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Sky_Meadows_State_Park_Virginia.jpg"
+ },
+ "meadowlark": {
+  "file": "meadowlark.jpg",
+  "title": "Meadowlark Gardens Visitors Center",
+  "author": "Cohee",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Meadowlark_Gardens_Visitors_Center.jpg"
+ },
+ "montpelier": {
+  "file": "montpelier.jpg",
+  "title": "James Madison's Montpelier June 2018 front exterior",
+  "author": "Ron Cogswell on Flickr",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Madison%27s_Montpelier_June_2018_front_exterior.jpg"
+ },
+ "poplar-forest": {
+  "file": "poplar-forest.jpg",
+  "title": "PoplarForest",
+  "author": "Warfieldian",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PoplarForest.jpg"
+ },
+ "new-market": {
+  "file": "new-market.jpg",
+  "title": "Virginia Museum of the Civil War - Stierch",
+  "author": "Sarah Stierch",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Virginia_Museum_of_the_Civil_War_-_Stierch.jpg"
+ },
+ "endless-caverns": {
+  "file": "endless-caverns.jpg",
+  "title": "Rimstone - Endless Caverns, VA",
+  "author": "Acroterion",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rimstone_-_Endless_Caverns,_VA.jpg"
+ },
+ "grand-caverns": {
+  "file": "grand-caverns.jpg",
+  "title": "Grand Caverns",
+  "author": "P199",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand_Caverns.JPG"
+ },
+ "winchester": {
+  "file": "winchester.jpg",
+  "title": "Loudoun Street Mall",
+  "author": "APK",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Loudoun_Street_Mall.jpg"
+ },
+ "old-rag": {
+  "file": "old-rag.jpg",
+  "title": "Old Rag from Skyline Drive VA1",
+  "author": "Acroterion",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Rag_from_Skyline_Drive_VA1.jpg"
+ },
+ "breaks": {
+  "file": "breaks.jpg",
+  "title": "Breaks",
+  "author": "00squirrel (talk) (Uploads)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaks.jpg"
+ },
+ "natural-tunnel": {
+  "file": "natural-tunnel.jpg",
+  "title": "2013.VA.NaturalTunnelSP.RyanBerkheimer (8339448556)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2013.VA.NaturalTunnelSP.RyanBerkheimer_(8339448556).jpg"
+ },
+ "nasm": {
+  "file": "nasm.jpg",
+  "title": "National Air and Space Museum (55256212753)",
+  "author": "ajay_suresh",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_(55256212753).jpg"
+ },
+ "nmnh": {
+  "file": "nmnh.jpg",
+  "title": "National Museum of Natural History - 2026 (55255088887)",
+  "author": "ajay_suresh",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_-_2026_(55255088887).jpg"
+ },
+ "georgetown": {
+  "file": "georgetown.jpg",
+  "title": "Riggs Bank, Georgetown",
+  "author": "Ben Schumin",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Riggs_Bank,_Georgetown.jpg"
+ },
+ "cunningham-falls": {
+  "file": "cunningham-falls.jpg",
+  "title": "Cunningham Falls State Park - lower falls - 4",
+  "author": "Jarek Tuszy\u0144ski",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cunningham_Falls_State_Park_-_lower_falls_-_4.JPG"
+ },
+ "fallingwater": {
+  "file": "fallingwater.jpg",
+  "title": "Fallingwater3",
+  "author": "lachrimae72",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg"
+ },
+ "pilot-mountain": {
+  "file": "pilot-mountain.jpg",
+  "title": "Big Pinnacle of Pilot Mountain",
+  "author": "Unknown author",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_Pinnacle_of_Pilot_Mountain.jpg"
+ },
+ "hanging-rock": {
+  "file": "hanging-rock.jpg",
+  "title": "Hanging Rock State Park",
+  "author": "Jacalyn Engler from Greensboro, United States",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hanging_Rock_State_Park.jpg"
+ },
+ "chimney-rock": {
+  "file": "chimney-rock.jpg",
+  "title": "Chimney Rock State Park-20080811",
+  "author": "Jmturner",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg"
+ },
+ "fort-macon": {
+  "file": "fort-macon.jpg",
+  "title": "Fort Macon Shoreward Side",
+  "author": "Kevinbercaw",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Macon_Shoreward_Side.jpg"
+ },
+ "tryon-palace": {
+  "file": "tryon-palace.jpg",
+  "title": "Tryon Palace, North Carolina's First Colonial Capital, New Bern LCCN2011631094",
+  "author": "Carol M. Highsmith",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Tryon_Palace,_North_Carolina%27s_First_Colonial_Capital,_New_Bern_LCCN2011631094.jpg"
+ },
+ "nascar-hall": {
+  "file": "nascar-hall.jpg",
+  "title": "NASCAR HoF from CCC",
+  "author": "Groupuscule",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NASCAR_HoF_from_CCC.JPG"
+ },
+ "cape-lookout": {
+  "file": "cape-lookout.jpg",
+  "title": "Cape Lookout Lighthouse - 2013-06 - 07",
+  "author": "Jarek Tuszy\u0144ski",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Lookout_Lighthouse_-_2013-06_-_07.JPG"
+ },
+ "seneca-rocks": {
+  "file": "seneca-rocks.jpg",
+  "title": "Seneca Rocks - front 1",
+  "author": "Jarek Tuszy\u0144ski",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seneca_Rocks_-_front_1.jpg"
+ },
+ "green-bank": {
+  "file": "green-bank.jpg",
+  "title": "Green Banks - GBT 4",
+  "author": "Jarek Tuszy\u0144ski",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_Banks_-_GBT_4.jpg"
+ },
+ "brookgreen": {
+  "file": "brookgreen.jpg",
+  "title": "Fighting Stallions",
+  "author": "Hisland7",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fighting_Stallions.JPG"
+ },
+ "fort-sumter": {
+  "file": "fort-sumter.jpg",
+  "title": "FortsumterNM-welcome",
+  "author": "Staib",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FortsumterNM-welcome.jpg"
+ },
+ "hilton-head": {
+  "file": "hilton-head.png",
+  "title": "Hilton Head Island Lighthouse June 2026",
+  "author": "Locust member",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hilton_Head_Island_Lighthouse_June_2026.png"
+ },
+ "tybee": {
+  "file": "tybee.jpg",
+  "title": "TYBEE B",
+  "author": "BakedintheHole",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TYBEE_B.jpg"
+ },
+ "legoland-florida": {
+  "file": "legoland-florida.jpg",
+  "title": "Legoland Florida 1 (6827572795)",
+  "author": "Nathan Forget",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Legoland_Florida_1_(6827572795).jpg"
  }
 }

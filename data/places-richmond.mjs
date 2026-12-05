@@ -2,6 +2,14 @@ import { place as P, group } from './helpers.mjs';
 
 // In and around Richmond (everything within roughly 45 minutes).
 export const richmond = group('VA', 'Richmond Area', [
+  P("richmond-raceway", "Richmond Raceway", "Richmond", "Sports & Events", 10, "$$", 5, "sp,fa", "outdoor",
+    "A three-quarter-mile NASCAR short track with race weekends in the spring and fall and other events through the year.",
+    "Race days are loud, so bring ear protection for kids. Check the schedule, because weekends and other events vary.",
+    "https://www.richmondraceway.com"),
+  P("wilton-house", "Wilton House Museum", "Richmond", "History", 10, "$", 8, "sp,su,fa", "both",
+    "A restored 18th-century Georgian mansion that was moved to the banks of the James River, now a museum of colonial life and architecture.",
+    "Tours are limited and often by schedule, so check hours before you go.",
+    "https://wiltonhousemuseum.org"),
   P('maymont', 'Maymont', 'Richmond', 'Nature & Hiking', 10, 'Free', 0, 'all', 'both',
     'A 100-acre Gilded Age estate on the James River with Japanese and Italian gardens, the Dooley Mansion, a children’s farm and a Nature Center full of native Virginia wildlife such as river otters, bears and bald eagles.',
     'The grounds are free (donations welcome); the Nature Center and mansion tours are ticketed. Weekday mornings are calmest, and picnics are encouraged.',
