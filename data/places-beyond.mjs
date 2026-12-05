@@ -159,3 +159,15 @@ export const westVirginiaTennessee = group('WV', 'West Virginia & Tennessee', [
     'Staying overnight in Pigeon Forge makes it easier to have two park days.',
     'https://www.dollywood.com'),
 ]);
+
+export const bigTrips = group('NY', 'New York City', [
+  P('nyc', 'New York City', 'New York, NY', 'Cities & Towns', 330, '$$$', 5, 'all', 'both',
+    'Central Park, the Statue of Liberty, the Natural History Museum, Times Square, the Brooklyn Bridge and the Broadway shows, on a walkable, subway-ready trip kids remember.',
+    'Take Amtrak from Richmond instead of driving. Parking in Manhattan is expensive, so pick a hotel near the subway and pre-book Statue of Liberty ferry tickets.',
+    'https://www.nyctourism.com'),
+]).concat(group('FL', 'Florida', [
+  P('disney-world', 'Walt Disney World', 'Orlando, FL', 'Theme & Water Parks', 750, '$$$', 0, 'all', 'outdoor',
+    'Four theme parks, two water parks, resorts and Disney Springs near Orlando. It is the ultimate big family vacation, for every age.',
+    'Plan 4 to 6 days. It is a long drive, so many families fly into Orlando or split the trip over two days with an overnight in South Carolina or Georgia. Book park reservations and Lightning Lane early.',
+    'https://disneyworld.disney.go.com'),
+]));

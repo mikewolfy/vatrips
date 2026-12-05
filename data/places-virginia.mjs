@@ -151,9 +151,9 @@ export const piedmont = group('VA', 'Charlottesville & the Piedmont', [
     'The preserved village where Lee surrendered to Grant, with restored buildings and ranger programs.',
     'Pair with a lunch in Farmville or Lynchburg.',
     'https://www.nps.gov/apco'),
-  P('wintergreen', 'Wintergreen Resort', 'Nellysford', 'Nature & Hiking', 105, '$$$', 0, 'all', 'outdoor',
-    'A Blue Ridge mountain resort with skiing, a summer adventure center, pools and hiking.',
-    'Mix of day trip or weekend, with some off-season deals midweek.',
+  P('wintergreen', 'Wintergreen Resort', 'Nellysford', 'Skiing & Snow', 105, '$$$', 4, 'wi,su', 'outdoor',
+    'The closest big ski area to Richmond, with a family-friendly slope mix, ski school, tubing and, in summer, hiking, pools and an adventure center.',
+    'Book lessons and rentals ahead on weekends and holidays. Weekdays are quieter and often cheaper.',
     'https://www.wintergreenresort.com'),
 ]);
 
@@ -194,6 +194,21 @@ export const shenandoah = group('VA', 'Shenandoah Valley & Blue Ridge', [
     'America’s favorite scenic drive, with easy overlooks and short hikes at Humpback Rocks and a pioneer farm museum.',
     'Short hike at Humpback Rocks for tweens. Check road closures after winter weather.',
     'https://www.nps.gov/blri'),
+]);
+
+export const skiing = group('VA', 'Skiing & Snow in Virginia', [
+  P('massanutten-ski', 'Massanutten Ski & Snow Tubing', 'McGaheysville', 'Skiing & Snow', 150, '$$$', 4, 'wi', 'outdoor',
+    'Virginia’s Shenandoah Valley ski resort, with beginner-friendly slopes, a ski and snowboard school and a big snow-tubing park.',
+    'Tubing sessions sell out on weekends, so book online. Pair it with the indoor water park for a rainy or cold evening.',
+    'https://www.massresort.com'),
+  P('bryce-resort', 'Bryce Resort', 'Basye', 'Skiing & Snow', 180, '$$$', 4, 'wi,su', 'outdoor',
+    'A smaller, gentler mountain by Lake Laura with beginner slopes, tubing and a ski school, which is ideal for a first ski day. It is a lake and golf resort in the summer.',
+    'A good choice for nervous first-timers because the slopes are short and uncrowded on weekdays.',
+    'https://www.bryceresort.com'),
+  P('homestead-ski', 'The Omni Homestead Resort Skiing', 'Hot Springs', 'Skiing & Snow', 225, '$$$', 5, 'wi', 'outdoor',
+    'A historic mountain resort with a small ski area, an outdoor ice rink and tubing, making it a cozy winter weekend.',
+    'Check snow conditions before driving, and consider staying overnight since it is a long drive.',
+    'https://www.omnihotels.com/hotels/bath-county-homestead'),
 ]);
 
 export const farAway = group('VA', 'Far Corners of Virginia', [

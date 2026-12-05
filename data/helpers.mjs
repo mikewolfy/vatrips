@@ -14,6 +14,7 @@ export const CATEGORIES = [
   { name: 'Farms & Food', icon: '🍎', blurb: 'Pick-your-own, markets and orchard days.' },
   { name: 'Arts & Fun', icon: '🎭', blurb: 'Art, theatre, movies and family entertainment.' },
   { name: 'Sports & Events', icon: '⚾', blurb: 'Ball games, races and big annual events.' },
+  { name: 'Skiing & Snow', icon: '⛷️', blurb: 'Ski slopes, snow tubing and winter fun.' },
   { name: 'Cities & Towns', icon: '🏙️', blurb: 'Walkable downtowns worth a whole day.' },
 ];
 
