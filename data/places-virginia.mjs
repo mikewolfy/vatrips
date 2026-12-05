@@ -192,10 +192,6 @@ export const piedmont = group('VA', 'Charlottesville & the Piedmont', [
     'The preserved village where Lee surrendered to Grant, with restored buildings and ranger programs.',
     'Pair with a lunch in Farmville or Lynchburg.',
     'https://www.nps.gov/apco'),
-  P('wintergreen', 'Wintergreen Resort', 'Nellysford', 'Skiing & Snow', 105, '$$$', 4, 'wi,su', 'outdoor',
-    'The closest big ski area to Richmond, with a family-friendly slope mix, ski school, tubing and, in summer, hiking, pools and an adventure center.',
-    'Book lessons and rentals ahead on weekends and holidays. Weekdays are quieter and often cheaper.',
-    'https://www.wintergreenresort.com'),
   P('chiles-peach', 'Chiles Peach Orchard', 'Crozet', 'Farms & Food', 85, '$$', 0, 'su,fa', 'outdoor',
     'Pick-your-own peaches and apples with a farm market and mountain views near Charlottesville.',
     'Check the farm’s page for what is ripe before you drive.',
@@ -279,6 +275,10 @@ export const shenandoah = group('VA', 'Shenandoah Valley & Blue Ridge', [
 ]);
 
 export const skiing = group('VA', 'Skiing & Snow in Virginia', [
+  P('wintergreen', 'Wintergreen Resort', 'Nellysford', 'Skiing & Snow', 105, '$$$', 4, 'wi,su', 'outdoor',
+    'The closest big ski area to Richmond, with beginner and intermediate slopes, a ski school, tubing and a children’s program. In summer it becomes a hiking, pool and adventure resort.',
+    'Book lessons and rentals ahead on weekends and holidays. Weekdays are quieter and often cheaper.',
+    'https://www.wintergreenresort.com'),
   P('massanutten-ski', 'Massanutten Ski & Snow Tubing', 'McGaheysville', 'Skiing & Snow', 150, '$$$', 4, 'wi', 'outdoor',
     'Virginia’s Shenandoah Valley ski resort, with beginner-friendly slopes, a ski and snowboard school and a big snow-tubing park.',
     'Tubing sessions sell out on weekends, so book online. Pair it with the indoor water park for a rainy or cold evening.',

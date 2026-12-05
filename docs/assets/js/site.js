@@ -84,3 +84,12 @@
     }
   }, true);
 })();
+
+// Press "/" anywhere to jump to search.
+document.addEventListener('keydown', function (e) {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+  var link = document.querySelector('a[href$="search/"]');
+  if (link) { e.preventDefault(); location.href = link.href; }
+});

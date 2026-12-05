@@ -465,6 +465,33 @@ export function buildPages() {
     });
   }
 
+  // Search -------------------------------------------------------------------
+  const flat = (x) => String(x || '').toLowerCase();
+  const searchIndex = [
+    ...ALL.map((p) => { const dt = DETAILS[p.id]; return {
+      k: 'p', id: p.id, n: p.name, c: p.city.replace(/, [A-Z]{2}$/, '') + (p.state === 'VA' ? ', VA' : `, ${p.state}`), i: catIcon[p.category], d: driveLabel(p.mins), b: p.blurb,
+      f: flat(`${p.category} ${p.region} ${STATE_NAMES[p.state]} ${AREA(p) === 'richmond' ? 'around richmond' : ''} ${p.setting === 'indoor' ? 'indoor rainy day' : ''} ${p.cost === 'Free' ? 'free' : ''}`),
+      t: flat(dt ? `${dt.highlights.join(' ')} ${dt.overview.join(' ')} ${dt.kids} ${dt.eat}` : p.tip),
+    }; }),
+    ...GUIDES.map((g) => ({
+      k: 'g', id: g.id, n: `${g.title} itinerary`, c: g.length, i: g.icon, d: g.from, b: g.blurb, f: 'itinerary guide day trip weekend plan',
+      t: flat(g.stops.map((id) => byId.get(id).name).join(' ')),
+    })),
+  ];
+  pages.push({
+    path: 'search', title: 'Search',
+    description: 'Search every place and itinerary by name, town, type or what you want to do.',
+    scripts: ['search.js'],
+    inlineHead: `<script type="application/json" id="search-data">${JSON.stringify(searchIndex).replace(/</g, '\\u003c')}</script>`,
+    body: `${pageHead({ title: 'Search', eyebrow: 'Find it fast', lede: `Search all ${ALL.length} places and ${GUIDES.length} itineraries by name, town, type or what you want to do (try “caves”, “free”, “ski” or “Luray”).` })}
+<div class="wrap section tight" id="search-root" data-root="../">
+  <form class="search-form" role="search" onsubmit="return false"><label class="sr-only" for="q">Search</label><input id="q" type="search" placeholder="Search places and itineraries…" autocomplete="off" autofocus><button class="btn btn-ghost btn-sm" type="button" id="q-clear">Clear</button></form>
+  <p class="result-count"><span id="q-count"></span></p>
+  <div id="q-results" class="stack"></div>
+  <noscript><p>Search needs JavaScript enabled. Try <a href="../explore/">Explore</a> instead.</p></noscript>
+</div>`,
+  });
+
   // Seasonal -----------------------------------------------------------------
   pages.push({
     path: 'seasonal', title: 'Seasonal Calendar',

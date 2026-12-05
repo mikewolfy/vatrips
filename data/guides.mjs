@@ -286,4 +286,25 @@ export const GUIDES = [
     ],
     stops: ['smokies', 'dollywood', 'chattanooga'],
   },
+  {
+    id: 'ski-weekends', title: 'Skiing from Richmond', icon: '⛷️', from: 'About 1 hour 45 min to 4 hours', length: 'A weekend',
+    blurb: 'From the closest slopes at Wintergreen to the snowiest mountain in the region at Snowshoe, plan a first ski day or a full ski weekend.',
+    base: 'Wintergreen, Massanutten and Bryce are day-trip distance; Snowshoe and Homestead are best as overnight trips.',
+    stay: 'Slopeside lodging at Wintergreen and Snowshoe saves time, and condos with kitchens keep costs down.',
+    tips: ['Book lessons and rentals early for weekends and holidays.', 'Dress in layers and wear waterproof gloves.', 'Check snow conditions before you drive.', 'Weekdays are quieter and cheaper.'],
+    days: [
+      { label: 'Closest: a day at Wintergreen', steps: [
+        T('Morning', 'Drive to [[wintergreen]], rent gear and start with a lesson.'),
+        T('Afternoon', 'Ski the easier slopes, then try tubing before heading home.'),
+      ]},
+      { label: 'Shenandoah Valley option', steps: [
+        T('Day', 'Go to [[massanutten-ski]] for slopes and tubing, or [[bryce-resort]] for a gentler first day.'),
+      ]},
+      { label: 'Big ski weekend', steps: [
+        T('Day 1', 'Drive to [[snowshoe]] in West Virginia and ski the afternoon.'),
+        T('Day 2', 'Ski all day, then tube or relax in the village. For a cozy resort weekend, [[homestead-ski]] is another option.'),
+      ]},
+    ],
+    stops: ['wintergreen', 'massanutten-ski', 'bryce-resort', 'homestead-ski', 'snowshoe'],
+  },
 ];

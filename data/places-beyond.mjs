@@ -211,6 +211,10 @@ export const northCarolina = group('NC', 'North Carolina', [
 ]);
 
 export const westVirginiaTennessee = group('WV', 'West Virginia & Tennessee', [
+  P('snowshoe', 'Snowshoe Mountain Resort', 'Snowshoe, WV', 'Skiing & Snow', 240, '$$$', 5, 'wi,su', 'outdoor',
+    'West Virginia’s biggest ski resort, high in the Allegheny Mountains with a reliable snow record, a ski and snowboard school, tubing and a ski-in village. In summer it is known for mountain biking and chairlift rides.',
+    'Book lodging and lessons early, and consider a midweek stay. The drive is long and the mountain roads can be snowy, so check conditions and carry chains or use all-wheel drive.',
+    'https://www.snowshoemtn.com'),
   P('harpers-ferry', 'Harpers Ferry National Historical Park', 'Harpers Ferry, WV', 'History', 165, '$', 5, 'sp,su,fa', 'outdoor',
     'A hillside Civil War and John Brown town at the meeting of two rivers, with museums, trails and the Appalachian Trail.',
     'Park at the visitor center and take the shuttle bus into the town.',

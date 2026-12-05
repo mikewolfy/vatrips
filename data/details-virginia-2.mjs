@@ -66,11 +66,11 @@ export const DETAILS = {
     ['Check hours and programs.', 'Combine with Lynchburg or Farmville.', 'Allow two hours.']),
 
   wintergreen: d('Full day or weekend',
-    'Wintergreen Resort, in the Blue Ridge Mountains of Nelson County, is the closest large ski area to Richmond, with a good mix of beginner and intermediate slopes, a ski school, tubing and a children’s program. In summer the same mountain turns into a hiking, pool and adventure resort.\n\nIt is a favorite for first-time skiers because the slopes are manageable and the lessons are well organized.',
-    ['Ski and snowboard slopes for beginners and up', 'A ski school and children’s programs', 'Tubing', 'Summer hiking, pools and an adventure center', 'Mountaintop views'],
+    'Wintergreen Resort, in the Blue Ridge Mountains of Nelson County, is the closest large ski area to Richmond. It has a good mix of beginner and intermediate slopes, a ski and snowboard school, tubing and a children’s program, and it makes snow to extend the season.\n\nIt is a favorite for first-time skiers because the lessons are well organized and the slopes are manageable. In summer the same mountain turns into a hiking, pool and adventure resort.',
+    ['Skiing and snowboarding for beginners and up', 'A ski school and children’s programs', 'Snow tubing', 'Summer hiking, pools and an adventure center', 'Mountaintop views'],
     'Good for ages 4 and up on skis, with tubing for even younger kids.',
-    'The resort has restaurants and snack bars.',
-    ['Book lessons and rentals early.', 'Check snow conditions.', 'Weekdays are quieter and cheaper.']),
+    'The resort has restaurants and snack bars; lodging on the mountain makes a weekend easy.',
+    ['Book lessons and rentals early, especially on weekends and holidays.', 'Check snow conditions and lift status before you drive.', 'Weekdays are quieter and cheaper.', 'Mountain roads can be icy, so allow extra time.']),
 
   'chiles-peach': d('1–2 hours',
     'Chiles Peach Orchard in Crozet, west of Charlottesville, offers pick-your-own peaches and apples with views of the Blue Ridge Mountains. A farm market sells fresh produce, ice cream and baked goods.\n\nIt is a pleasant, low-key outing, especially in July and August when peaches are ripe.',
