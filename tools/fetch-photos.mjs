@@ -56,6 +56,7 @@ const TITLES = {
   'jockeys-ridge': "Jockey's Ridge State Park", 'wright-brothers': 'Wright Brothers National Memorial',
   'carolina-beach': 'Carolina Beach, North Carolina', carowinds: 'Carowinds', biltmore: 'Biltmore Estate', 'grandfather-mountain': 'Grandfather Mountain',
   'harpers-ferry': 'Harpers Ferry National Historical Park', 'new-river-gorge': 'New River Gorge National Park and Preserve',
+  nyc: 'New York City', 'disney-world': 'Walt Disney World', 'bryce-resort': 'Bryce Resort', 'homestead-ski': 'The Omni Homestead Resort',
   'cass-railroad': 'Cass Scenic Railroad State Park', smokies: 'Great Smoky Mountains National Park', dollywood: 'Dollywood',
 };
 

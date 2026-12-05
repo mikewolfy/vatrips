@@ -2,8 +2,8 @@
 import { esc, pageHead, SITE } from './layout.mjs';
 import { CATEGORIES } from '../data/helpers.mjs';
 import { richmond } from '../data/places-richmond.mjs';
-import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway } from '../data/places-virginia.mjs';
-import { dc, maryland, paDe, northCarolina, westVirginiaTennessee } from '../data/places-beyond.mjs';
+import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway } from '../data/places-virginia.mjs';
+import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, bigTrips } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
 import { readFileSync, existsSync } from 'node:fs';
@@ -24,8 +24,8 @@ const photoFigure = (p, root = '../') => {
 };
 
 // ---- Data ------------------------------------------------------------------
-const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, farAway];
-const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee];
+const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway];
+const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee, bigTrips];
 const virginia = VIRGINIA_GROUPS.flat();
 const beyond = BEYOND_GROUPS.flat();
 export const ALL = [...richmond, ...virginia, ...beyond];
@@ -38,8 +38,11 @@ for (const p of ALL) {
 const catIcon = Object.fromEntries(CATEGORIES.map((c) => [c.name, c.icon]));
 for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category "${p.category}" on ${p.id}`);
 
-const SECTION = (p) => (p.state === 'VA' && p.region === 'Richmond Area' ? 'richmond' : p.state === 'VA' ? 'virginia' : 'beyond-virginia');
-const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee' };
+// Every place belongs to exactly one area: around Richmond, elsewhere in Virginia, or outside Virginia.
+const AREA = (p) => (p.state !== 'VA' ? 'beyond' : p.region === 'Richmond Area' ? 'richmond' : 'virginia');
+const AREA_PAGE = { richmond: 'richmond', virginia: 'virginia', beyond: 'beyond-virginia' };
+const SECTION = (p) => AREA_PAGE[AREA(p)];
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida' };
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------
@@ -65,7 +68,7 @@ function card(p) {
     p.url ? `<a class="btn btn-sm" href="${esc(p.url)}" rel="noopener" target="_blank">Website ↗</a>` : '',
     `<a class="btn btn-sm btn-ghost" href="${esc(mapUrl(p))}" rel="noopener" target="_blank">Map ↗</a>`,
   ].join('');
-  return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
+  return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-area="${AREA(p)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
   ${photoFigure(p)}
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
@@ -159,7 +162,7 @@ export function buildPages() {
     ['Under 2 hours', 120, '🛣️', 'Charlottesville, Virginia Beach, DC'],
     ['Under 3 hours', 180, '⛰️', 'Shenandoah, Baltimore, Raleigh'],
     ['Under 5 hours', 300, '🏖️', 'Outer Banks, Gettysburg, Chincoteague'],
-    ['Any distance', 999, '🧳', 'Smokies, Asheville and beyond'],
+    ['Any distance', 999, '🧳', 'Smokies, New York City, Disney World'],
   ];
   pages.push({
     path: '',
@@ -172,7 +175,7 @@ export function buildPages() {
     <div>
       <p class="eyebrow">Richmond, Virginia &amp; beyond</p>
       <h1>Family adventures, from five minutes to five hours away.</h1>
-      <p class="lede">A hand-built guide to ${ALL.length} family-friendly places around Richmond, across Virginia and in the states next door. Filter by drive time, kids’ ages, budget and season.</p>
+      <p class="lede">A hand-built guide to ${ALL.length} family-friendly places around Richmond, across Virginia and beyond, from New York City to Disney World. Filter by drive time, kids’ ages, budget and season.</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="explore/">Explore everything</a>
         <a class="btn btn-outline-light" href="richmond/">Around Richmond</a>
@@ -217,6 +220,15 @@ export function buildPages() {
 </div></section>
 
 <section class="section tight"><div class="wrap">
+  <div class="section-head"><h2>Browse by area</h2></div>
+  <div class="grid cols-3">
+    <a class="card card-link" href="explore/?area=richmond"><div class="card-icon" aria-hidden="true">📍</div><h3>Around Richmond</h3><p>${richmond.length} places in and near town, from museums to river days.</p><span class="more">See places →</span></a>
+    <a class="card card-link" href="explore/?area=virginia"><div class="card-icon" aria-hidden="true">🌄</div><h3>Virginia beyond Richmond</h3><p>${virginia.length} day trips and getaways, including Williamsburg, the beach, mountains and skiing.</p><span class="more">See places →</span></a>
+    <a class="card card-link" href="explore/?area=beyond"><div class="card-icon" aria-hidden="true">🧳</div><h3>Beyond Virginia</h3><p>${beyond.length} places from DC and the Outer Banks to New York City and Disney World.</p><span class="more">See places →</span></a>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
   <div class="section-head"><h2>Browse by type</h2></div>
   <div class="grid cols-4 cat-grid">
     ${CATEGORIES.map((c) => `<a class="card card-link" href="explore/?cat=${encodeURIComponent(c.name)}"><div class="card-icon" aria-hidden="true">${c.icon}</div><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></a>`).join('\n    ')}
@@ -251,7 +263,7 @@ export function buildPages() {
   const vaRegions = VIRGINIA_GROUPS.map((g) => region(g[0].region, g.slice().sort((a, b) => a.mins - b.mins))).join('');
   pages.push(listPage({
     path: 'virginia', title: 'Day Trips & Getaways in Virginia', eyebrow: 'Get away',
-    lede: `${virginia.length} places across the Commonwealth, grouped by direction from Richmond: colonial Williamsburg, the beach, Fredericksburg, Charlottesville, Shenandoah and the far corners.`,
+    lede: `${virginia.length} places across the Commonwealth, grouped by direction from Richmond: colonial Williamsburg, the beach, Fredericksburg, Charlottesville, Shenandoah, ski slopes and the far corners.`,
     list: virginia, regions: vaRegions,
   }));
 
@@ -259,7 +271,7 @@ export function buildPages() {
   const beyondRegions = BEYOND_GROUPS.map((g) => region(g[0].region, g.slice().sort((a, b) => a.mins - b.mins))).join('');
   pages.push(listPage({
     path: 'beyond-virginia', title: 'Beyond Virginia', eyebrow: 'Get away',
-    lede: `${beyond.length} places in Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee, close enough for a long weekend.`,
+    lede: `${beyond.length} places outside Virginia: Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee for long weekends, plus New York City and Walt Disney World for bigger trips.`,
     list: beyond, regions: beyondRegions,
   }));
 
@@ -274,10 +286,11 @@ export function buildPages() {
   <form class="card filters" id="filters" onsubmit="return false" aria-label="Filter places">
     <div class="toolbar">
       <div class="field"><label for="f-q">Search</label><input type="search" id="f-q" data-f="q" placeholder="Name, town or keyword"></div>
+      <div class="field"><label for="f-area">Area</label><select id="f-area" data-f="area">${opt('', 'Everywhere')}${opt('richmond', `Around Richmond (${richmond.length})`)}${opt('virginia', `Virginia beyond Richmond (${virginia.length})`)}${opt('beyond', `Beyond Virginia (${beyond.length})`)}</select></div>
       <div class="field"><label for="f-max">Drive time</label><select id="f-max" data-f="max">
         ${opt('999', 'Any distance')}${opt('30', 'Under 30 minutes')}${opt('60', 'Under 1 hour')}${opt('120', 'Under 2 hours')}${opt('180', 'Under 3 hours')}${opt('300', 'Under 5 hours')}</select></div>
       <div class="field"><label for="f-cat">Type</label><select id="f-cat" data-f="cat">${opt('', 'Any type')}${CATEGORIES.map((c) => opt(c.name, `${c.icon} ${c.name}`)).join('')}</select></div>
-      <div class="field"><label for="f-state">Where</label><select id="f-state" data-f="state">${opt('', 'Anywhere')}${[...states].map((s) => opt(s, STATE_NAMES[s])).join('')}</select></div>
+      <div class="field"><label for="f-state">State</label><select id="f-state" data-f="state">${opt('', 'Any state')}${[...states].map((s) => opt(s, STATE_NAMES[s])).join('')}</select></div>
       <div class="field"><label for="f-cost">Budget</label><select id="f-cost" data-f="cost">${opt('', 'Any price')}${opt('Free', 'Free only')}${opt('$', 'Free or $')}${opt('$$', '$$ or less')}</select></div>
       <div class="field"><label for="f-age">Youngest child</label><select id="f-age" data-f="age">${opt('', 'Any age')}${opt('2', 'Toddler (0–2)')}${opt('5', 'Preschool (3–5)')}${opt('8', 'Elementary (6–8)')}${opt('12', 'Tween (9–12)')}</select></div>
       <div class="field"><label for="f-season">Season</label><select id="f-season" data-f="season">${opt('', 'Any season')}${opt('sp', 'Spring')}${opt('su', 'Summer')}${opt('fa', 'Fall')}${opt('wi', 'Winter')}</select></div>

@@ -90,7 +90,7 @@
  "holocaust-museum": {
   "file": "holocaust-museum.jpg",
   "title": "Virginia Holocaust Museum",
-  "author": "J\u00f6rg Reitmaier",
+  "author": "Jörg Reitmaier",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Virginia_Holocaust_Museum.JPG"
@@ -98,7 +98,7 @@
  "hollywood": {
   "file": "hollywood.jpg",
   "title": "Hollywood Cemetery 01",
-  "author": "\u2c6e",
+  "author": "Ɱ",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hollywood_Cemetery_01.jpg"
@@ -337,7 +337,7 @@
  },
  "old-town-alexandria": {
   "file": "old-town-alexandria.jpg",
-  "title": "Alexandria City Hall - south fa\u00e7ade",
+  "title": "Alexandria City Hall - south façade",
   "author": "APK",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -694,5 +694,37 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg"
+ },
+ "nyc": {
+  "file": "nyc.jpg",
+  "title": "View of Empire State Building from Rockefeller Center New York City dllu (cropped)",
+  "author": "Dllu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg"
+ },
+ "disney-world": {
+  "file": "disney-world.jpg",
+  "title": "Cinderella Castle, Magic Kingdom (2026) (square crop)",
+  "author": "TheWanderingTraders",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_(2026)_(square_crop).jpg"
+ },
+ "bryce-resort": {
+  "file": "bryce-resort.jpg",
+  "title": "Bryce Resort in 2020",
+  "author": "Politanvm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bryce_Resort_in_2020.jpg"
+ },
+ "homestead-ski": {
+  "file": "homestead-ski.jpg",
+  "title": "The Homestead Resort in Winter",
+  "author": "The Ninjaneer",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Homestead_Resort_in_Winter.jpg"
  }
 }

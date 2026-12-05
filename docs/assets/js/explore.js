@@ -20,6 +20,7 @@
     if (q && d.text.indexOf(q) === -1) return false;
     var cat = chipCat || val('cat');
     if (cat && d.cat !== cat) return false;
+    var ar = val('area'); if (ar && d.area !== ar) return false;
     var st = val('state'); if (st && d.state !== st) return false;
     var max = val('max'); if (max && Number(d.mins) > Number(max)) return false;
     var cost = val('cost'); if (cost && costRank[d.cost] > costRank[cost]) return false;
