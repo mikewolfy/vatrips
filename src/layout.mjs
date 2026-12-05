@@ -17,6 +17,7 @@ export const esc = (s) =>
 export const NAV = [
   { label: 'Home', path: '' },
   { label: 'Richmond', path: 'richmond' },
+  { label: 'Map', path: 'map' },
   {
     group: 'Get Away',
     items: [
@@ -90,7 +91,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Get away</h4>
-        <ul>${a('virginia', 'Day Trips in Virginia')}${a('beyond-virginia', 'Beyond Virginia')}${a('itineraries', 'Itineraries')}${a('explore', 'Explore Everything')}</ul>
+        <ul>${a('virginia', 'Day Trips in Virginia')}${a('beyond-virginia', 'Beyond Virginia')}${a('itineraries', 'Itineraries')}${a('explore', 'Explore Everything')}${a('map', 'Interactive Map')}</ul>
       </div>
       <div>
         <h4>Good to know</h4>
