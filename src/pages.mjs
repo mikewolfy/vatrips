@@ -3,7 +3,7 @@ import { esc, pageHead, SITE } from './layout.mjs';
 import { CATEGORIES } from '../data/helpers.mjs';
 import { richmond } from '../data/places-richmond.mjs';
 import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway } from '../data/places-virginia.mjs';
-import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, bigTrips } from '../data/places-beyond.mjs';
+import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
 import { readFileSync, existsSync } from 'node:fs';
@@ -25,7 +25,7 @@ const photoFigure = (p, root = '../') => {
 
 // ---- Data ------------------------------------------------------------------
 const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway];
-const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee, bigTrips];
+const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips];
 const virginia = VIRGINIA_GROUPS.flat();
 const beyond = BEYOND_GROUPS.flat();
 export const ALL = [...richmond, ...virginia, ...beyond];
@@ -42,7 +42,7 @@ for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category
 const AREA = (p) => (p.state !== 'VA' ? 'beyond' : p.region === 'Richmond Area' ? 'richmond' : 'virginia');
 const AREA_PAGE = { richmond: 'richmond', virginia: 'virginia', beyond: 'beyond-virginia' };
 const SECTION = (p) => AREA_PAGE[AREA(p)];
-const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida' };
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia' };
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------
@@ -271,7 +271,7 @@ export function buildPages() {
   const beyondRegions = BEYOND_GROUPS.map((g) => region(g[0].region, g.slice().sort((a, b) => a.mins - b.mins))).join('');
   pages.push(listPage({
     path: 'beyond-virginia', title: 'Beyond Virginia', eyebrow: 'Get away',
-    lede: `${beyond.length} places outside Virginia: Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee for long weekends, plus New York City and Walt Disney World for bigger trips.`,
+    lede: `${beyond.length} places outside Virginia: Washington DC, Maryland, Pennsylvania, Delaware, North Carolina, West Virginia and Tennessee for long weekends, plus the Carolinas, Georgia, New York and Florida for bigger trips.`,
     list: beyond, regions: beyondRegions,
   }));
 

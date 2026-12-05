@@ -90,7 +90,7 @@
  "holocaust-museum": {
   "file": "holocaust-museum.jpg",
   "title": "Virginia Holocaust Museum",
-  "author": "Jörg Reitmaier",
+  "author": "J\u00f6rg Reitmaier",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Virginia_Holocaust_Museum.JPG"
@@ -98,7 +98,7 @@
  "hollywood": {
   "file": "hollywood.jpg",
   "title": "Hollywood Cemetery 01",
-  "author": "Ɱ",
+  "author": "\u2c6e",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hollywood_Cemetery_01.jpg"
@@ -337,7 +337,7 @@
  },
  "old-town-alexandria": {
   "file": "old-town-alexandria.jpg",
-  "title": "Alexandria City Hall - south façade",
+  "title": "Alexandria City Hall - south fa\u00e7ade",
   "author": "APK",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -726,5 +726,293 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:The_Homestead_Resort_in_Winter.jpg"
+ },
+ "canal-walk": {
+  "file": "canal-walk.jpg",
+  "title": "Richmond Canal Walk",
+  "author": "Ben Schumin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richmond_Canal_Walk.jpg"
+ },
+ "state-fair": {
+  "file": "state-fair.jpg",
+  "title": "State Fair of Virginia ferris wheel",
+  "author": "AgnosticPreachersKid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:State_Fair_of_Virginia_ferris_wheel.jpg"
+ },
+ "tuckahoe": {
+  "file": "tuckahoe.jpg",
+  "title": "Tuckahoe Plantation",
+  "author": "Harrisonkenneth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tuckahoe_Plantation.jpg"
+ },
+ "va-war-memorial": {
+  "file": "va-war-memorial.jpg",
+  "title": "VirginiaWarMemorialStatue",
+  "author": "Jim from Richmond, VA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:VirginiaWarMemorialStatue.jpg"
+ },
+ "chippokes": {
+  "file": "chippokes.jpg",
+  "title": "Beautiful grounds at Chippokes (5822942656) (2)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_grounds_at_Chippokes_(5822942656)_(2).jpg"
+ },
+ "bacons-castle": {
+  "file": "bacons-castle.jpg",
+  "title": "BaconCastle",
+  "author": "GenezWikMed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BaconCastle.jpg"
+ },
+ "shirley-plantation": {
+  "file": "shirley-plantation.jpg",
+  "title": "Shirley Plantation 2006",
+  "author": "Yellowute at en.wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Shirley_Plantation_2006.jpg"
+ },
+ "berkeley": {
+  "file": "berkeley.jpg",
+  "title": "Berkeley plantation harrison home",
+  "author": "Jet Lowe",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkeley_plantation_harrison_home.jpg"
+ },
+ "shenandoah-caverns": {
+  "file": "shenandoah-caverns.jpg",
+  "title": "Caverns",
+  "author": "Odbake",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caverns.JPG"
+ },
+ "shenandoah-river-sp": {
+  "file": "shenandoah-river-sp.jpg",
+  "title": "SH- Cullers Overlook (5683365999)",
+  "author": "Virginia State Parks staff",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SH-_Cullers_Overlook_(5683365999).jpg"
+ },
+ "lexington": {
+  "file": "lexington.jpg",
+  "title": "Lexington, Virginia",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lexington,_Virginia.jpg"
+ },
+ "peaks-of-otter": {
+  "file": "peaks-of-otter.jpg",
+  "title": "SharpTopWinter",
+  "author": "Keith Bryan (Braincandle)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:SharpTopWinter.jpg"
+ },
+ "dday-memorial": {
+  "file": "dday-memorial.jpg",
+  "title": "National D-Day Memorial aerial view",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_D-Day_Memorial_aerial_view.jpg"
+ },
+ "booker-t-washington": {
+  "file": "booker-t-washington.jpg",
+  "title": "Booker T Washington bust Booker T Washington National Monument",
+  "author": "MarmadukePercy",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Booker_T_Washington_bust_Booker_T_Washington_National_Monument.JPG"
+ },
+ "smith-mountain-lake": {
+  "file": "smith-mountain-lake.png",
+  "title": "SmithMountainLakeStatePark",
+  "author": "Wikipelli",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SmithMountainLakeStatePark.png"
+ },
+ "monuments-night": {
+  "file": "monuments-night.jpg",
+  "title": "Lincoln Memorial east side",
+  "author": "Martin Falbisoner",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lincoln_Memorial_east_side.JPG"
+ },
+ "us-botanic": {
+  "file": "us-botanic.jpg",
+  "title": "2017 United States Botanic Garden",
+  "author": "Farragutful",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2017_United_States_Botanic_Garden.jpg"
+ },
+ "building-museum": {
+  "file": "building-museum.jpg",
+  "title": "National Building Museum - November 2023 - 2",
+  "author": "APK",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Building_Museum_-_November_2023_-_2.jpg"
+ },
+ "sandy-point": {
+  "file": "sandy-point.jpg",
+  "title": "Sandy Point from Bay Bridge",
+  "author": "Acroterion",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sandy_Point_from_Bay_Bridge.jpg"
+ },
+ "deep-creek": {
+  "file": "deep-creek.jpg",
+  "title": "DCL-May2008",
+  "author": "Gohens84",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DCL-May2008.jpg"
+ },
+ "port-discovery": {
+  "file": "port-discovery.jpg",
+  "title": "Port-Discovery 0083",
+  "author": "Port Discovery",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Port-Discovery_0083.jpg"
+ },
+ "maryland-zoo": {
+  "file": "maryland-zoo.jpg",
+  "title": "PXL 20221023 141059445",
+  "author": "Noil Nivek",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PXL_20221023_141059445.jpg"
+ },
+ "valley-forge": {
+  "file": "valley-forge.jpg",
+  "title": "War Memorial At Valley Forge PA",
+  "author": "Avsnarayan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:War_Memorial_At_Valley_Forge_PA.JPG"
+ },
+ "rehoboth": {
+  "file": "rehoboth.jpg",
+  "title": "Rehoboth Beach boardwalk looking north toward Rehoboth Avenue",
+  "author": "Dough4872",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rehoboth_Beach_boardwalk_looking_north_toward_Rehoboth_Avenue.jpg"
+ },
+ "cape-hatteras": {
+  "file": "cape-hatteras.jpg",
+  "title": "Cape hatteras lighthouse img 0529",
+  "author": "Henryhartley",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_hatteras_lighthouse_img_0529.jpg"
+ },
+ "corolla": {
+  "file": "corolla.jpg",
+  "title": "Currituck Beach Lighthouse Corolla",
+  "author": "Lago Mar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Currituck_Beach_Lighthouse_Corolla.jpg"
+ },
+ "whitewater-center": {
+  "file": "whitewater-center.jpg",
+  "title": "US National Whitewater Center (10 March 2007)",
+  "author": "Dunnce",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:US_National_Whitewater_Center_(10_March_2007).jpg"
+ },
+ "battleship-nc": {
+  "file": "battleship-nc.jpg",
+  "title": "USS North Carolina NYNY 11306-6-46",
+  "author": "\"USN [United States Navy] photo courtesy of David Buell. Caption is NYNY # 11306-6-46.\"",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_NYNY_11306-6-46.jpg"
+ },
+ "blackwater-falls": {
+  "file": "blackwater-falls.jpg",
+  "title": "Blackwater Falls",
+  "author": "Tim Kiser (w:User:Malepheasant)",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Blackwater_Falls.jpg"
+ },
+ "berkeley-springs": {
+  "file": "berkeley-springs.jpg",
+  "title": "Fairfax St and N Washington St Berkeley Springs WV 2022-08-05 13-14-17",
+  "author": "G. Edward Johnson",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairfax_St_and_N_Washington_St_Berkeley_Springs_WV_2022-08-05_13-14-17.jpg"
+ },
+ "chattanooga": {
+  "file": "chattanooga.jpg",
+  "title": "Chattanooga, Tennessee (2023)",
+  "author": "WeaponizingArchitecture",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chattanooga,_Tennessee_(2023).jpg"
+ },
+ "niagara": {
+  "file": "niagara.jpg",
+  "title": "3Falls Niagara",
+  "author": "Saffron Blaze",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg"
+ },
+ "myrtle-beach": {
+  "file": "myrtle-beach.jpg",
+  "title": "BroadwayAtTheBeach1",
+  "author": "w:User:Isipeoria",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:BroadwayAtTheBeach1.jpg"
+ },
+ "charleston": {
+  "file": "charleston.jpg",
+  "title": "East Battery Street Charleston Aug2010",
+  "author": "Chris Pruitt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:East_Battery_Street_Charleston_Aug2010.jpg"
+ },
+ "savannah": {
+  "file": "savannah.jpg",
+  "title": "Savannah",
+  "author": "Bigdaverhuberg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Savannah.tif"
+ },
+ "st-augustine": {
+  "file": "st-augustine.jpg",
+  "title": "Aerial view of the Castillo de San Marcos, St. Augustine, FL 2025-05-20",
+  "author": "Schwerdf",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg"
  }
 }

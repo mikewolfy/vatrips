@@ -25,4 +25,7 @@ export const place = (id, name, city, category, mins, cost, minAge, seasons, set
 });
 
 /** Tag a list of rows with a state and region. */
-export const group = (state, region, rows) => rows.map((r) => ({ ...r, state, region }));
+export const group = (state, region, rows) => rows.map((r) => ({ ...r, state: r.state || state, region }));
+
+/** Override the state for one place inside a group (e.g. a Delaware beach in a Pennsylvania/Delaware group). */
+export const inState = (state, row) => ({ ...row, state });
