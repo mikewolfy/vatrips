@@ -22,6 +22,7 @@ if (existsSync(join(root, 'src', 'assets', 'vendor'))) cpSync(join(root, 'src', 
 if (existsSync(join(root, 'src', 'assets', 'images'))) cpSync(join(root, 'src', 'assets', 'images'), join(out, 'images'), { recursive: true });
 cpSync(join(root, 'src', 'static'), out, { recursive: true }); // favicon.svg, games/…
 writeFileSync(join(out, '.nojekyll'), '');
+writeFileSync(join(out, 'CNAME'), 'vatrips.michaelwolfgang.com\n'); // custom domain for GitHub Pages
 
 // 2. Pages
 const pages = buildPages();

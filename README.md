@@ -31,5 +31,7 @@ Itineraries are in `data/itineraries.mjs` (use `[[place-id]]` to link a place) a
 Same as the personal site: GitHub Pages via the included workflow (`.github/workflows/pages.yml`, Source: GitHub Actions),
 or serve the committed `docs/` folder from `main`.
 
+The site is published at **https://vatrips.michaelwolfgang.com/** (the build writes `docs/CNAME`). Because every link is relative, it also works at a project path such as `you.github.io/repo/`.
+
 ## Accuracy
 Drive times, price tiers and event dates are approximate. Verify hours and prices on each attraction's website.
