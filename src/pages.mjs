@@ -321,14 +321,15 @@ export function buildPages() {
     description: 'An interactive map of family-friendly places around Richmond, across Virginia and in the wider mid-Atlantic and Southeast region.',
     scripts: ['../vendor/leaflet/leaflet.js', '../vendor/leaflet/leaflet.markercluster.js', 'map.js'],
     inlineHead: `<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">\n<link rel="stylesheet" href="../assets/vendor/leaflet/MarkerCluster.css">\n<link rel="stylesheet" href="../assets/vendor/leaflet/MarkerCluster.Default.css">\n<script type="application/json" id="map-data">${JSON.stringify(mapData).replace(/</g, '\\u003c')}</script>`,
-    body: `${pageHead({ title: 'Interactive Map', eyebrow: 'Explore', lede: `Tap a pin for details. Switch between Richmond, Virginia, the wider region and every trip, and filter by type.` })}
+    body: `${pageHead({ title: 'Interactive Map', eyebrow: 'Explore', lede: `One map of every place, from downtown Richmond to Orlando. Zoom and drag to explore, tap a pin for details, and filter by type.` })}
 <div class="wrap section tight">
   <div class="map-controls">
-    <div class="tabs" role="tablist" aria-label="Map view">
-      <button class="tab" role="tab" type="button" data-view="richmond" aria-selected="true">Richmond</button>
-      <button class="tab" role="tab" type="button" data-view="virginia" aria-selected="false">Virginia</button>
-      <button class="tab" role="tab" type="button" data-view="region" aria-selected="false">Region</button>
-      <button class="tab" role="tab" type="button" data-view="all" aria-selected="false">All trips</button>
+    <div class="map-jump" role="group" aria-label="Zoom the map to">
+      <span class="small muted">Zoom to:</span>
+      <button class="chip" type="button" data-view="richmond">Richmond</button>
+      <button class="chip" type="button" data-view="virginia">Virginia</button>
+      <button class="chip" type="button" data-view="region">Mid-Atlantic &amp; Southeast</button>
+      <button class="chip" type="button" data-view="all">Everything</button>
     </div>
     <ul class="map-legend" aria-label="Legend">
       <li><span class="dot dot-richmond"></span>Around Richmond</li>

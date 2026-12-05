@@ -7,14 +7,11 @@
   var root = el.getAttribute('data-root') || './';
   var RICHMOND = [37.5407, -77.436];
 
-  var map = L.map(el, { scrollWheelZoom: false, worldCopyJump: false }).setView(RICHMOND, 10);
+  var map = L.map(el, { scrollWheelZoom: true, worldCopyJump: false, minZoom: 4 }).setView(RICHMOND, 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
-  // Let people scroll the page past the map; enable wheel zoom after a click/tap in the map.
-  map.on('focus', function () { map.scrollWheelZoom.enable(); });
-  map.on('blur', function () { map.scrollWheelZoom.disable(); });
 
   // Home marker
   L.marker(RICHMOND, {
@@ -23,18 +20,11 @@
   }).addTo(map).bindTooltip('Downtown Richmond');
 
   var layer = (L.markerClusterGroup ? L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 14 }) : L.layerGroup()).addTo(map);
-  var view = 'richmond';
   var cat = '';
   var count = document.getElementById('map-count');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var jumps = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('#map-chips [data-chip]'));
 
-  var inView = {
-    richmond: function (p) { return p.a === 'richmond'; },
-    virginia: function (p) { return p.a === 'richmond' || p.a === 'virginia'; },
-    region: function () { return true; },
-    all: function () { return true; },
-  };
   // Which places decide how far to zoom for each view.
   var fitSet = {
     richmond: function (p) { return p.a === 'richmond'; },
@@ -64,9 +54,11 @@
     return box;
   }
 
-  function render(fit) {
+  var all = places;
+
+  function render() {
     layer.clearLayers();
-    var shown = places.filter(function (p) { return inView[view](p) && (!cat || p.cat === cat); });
+    var shown = all.filter(function (p) { return !cat || p.cat === cat; });
     shown.forEach(function (p) {
       var m = L.marker([p.lat, p.lng], {
         icon: L.divIcon({ className: '', html: '<span class="pin pin-' + p.a + '">' + p.i + '</span>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }),
@@ -75,30 +67,31 @@
       m.bindPopup(function () { return popup(p); }, { maxWidth: 260 });
       m.addTo(layer);
     });
-    count.textContent = shown.length + (shown.length === 1 ? ' place' : ' places') + ' shown';
-    if (fit) {
-      var pts = places.filter(function (p) { return fitSet[view](p) && (!cat || p.cat === cat); }).map(function (p) { return [p.lat, p.lng]; });
-      if (!pts.length) pts = shown.map(function (p) { return [p.lat, p.lng]; });
-      pts.push(RICHMOND);
-      map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: view === 'richmond' ? 12 : 9 });
-    }
+    count.textContent = shown.length + (shown.length === 1 ? ' place' : ' places') + ' on the map';
+    return shown;
   }
 
-  function setView(v, fit) {
-    view = v;
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.view === v)); });
+  // Quick zoom shortcuts. They only move the map; every place stays on it.
+  function jump(v) {
+    var pts = all.filter(function (p) { return (!cat || p.cat === cat) && fitSet[v](p); }).map(function (p) { return [p.lat, p.lng]; });
+    if (!pts.length) pts = all.map(function (p) { return [p.lat, p.lng]; });
+    pts.push(RICHMOND);
+    map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: v === 'richmond' ? 12 : 9 });
     if (history.replaceState) history.replaceState(null, '', '#' + v);
-    render(fit !== false);
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.dataset.view); }); });
+  var current = 'virginia';
+  jumps.forEach(function (t) { t.addEventListener('click', function () { current = t.dataset.view; jump(current); }); });
   chips.forEach(function (b) {
     b.addEventListener('click', function () {
       cat = b.dataset.chip || '';
       chips.forEach(function (x) { x.setAttribute('aria-pressed', String((x.dataset.chip || '') === cat)); });
-      render(true);
+      render();
+      jump(current);
     });
   });
 
+  render();
   var start = location.hash.replace('#', '');
-  setView(inView[start] ? start : 'richmond');
+  current = fitSet[start] ? start : 'virginia';
+  jump(current);
 })();
