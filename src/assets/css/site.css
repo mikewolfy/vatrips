@@ -591,3 +591,12 @@ table.results th, table.ref-table th { text-align: left; background: var(--surfa
 .pin-trip { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; }
 .stop-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
 .guide-grid .card-link .chip-row { margin: 0.5rem 0; }
+
+/* ---- Search ---- */
+.search-form { display: flex; gap: 0.6rem; margin-bottom: 0.5rem; }
+.search-form input { flex: 1; font: inherit; font-size: 1.1rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.search-hit { display: flex; gap: 0.9rem; align-items: flex-start; text-decoration: none; color: inherit; padding: 1rem 1.2rem; }
+.search-hit:hover { border-color: var(--accent); }
+.search-hit h3 { margin: 0; }
+.search-hit p { margin: 0.2rem 0 0; }
+

@@ -36,6 +36,7 @@ export const NAV = [
       { label: 'Tips for Trips with Kids', path: 'planning', desc: 'Packing, passes, planning' },
     ],
   },
+  { label: '🔍 Search', path: 'search' },
   { label: '♥ Favorites', path: 'favorites' },
   { label: 'About', path: 'about' },
 ];

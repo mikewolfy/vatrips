@@ -121,6 +121,13 @@ export const DETAILS = {
     'Small restaurants and ice cream shops.',
     ['Check ferry schedules.', 'Bring bikes.', 'Book lodging early.']),
 
+  snowshoe: d('Weekend or longer',
+    'Snowshoe Mountain Resort sits high in the Allegheny Mountains of West Virginia and gets more natural snow than anywhere else in the region, so it is often the last place to still be skiing in spring. It has slopes for every level, a ski and snowboard school, tubing and a ski-in village with shops and restaurants.\n\nIt is a long drive from Richmond, so most families make it a weekend or longer. In summer the same slopes are used for mountain biking, chairlift rides and hiking.',
+    ['Skiing and snowboarding for every level', 'A ski and snowboard school', 'Snow tubing', 'A ski-in village with restaurants', 'Mountain biking and chairlift rides in summer'],
+    'Good for ages 5 and up on skis, with tubing for younger kids.',
+    'The village has several restaurants, and many condos have kitchens.',
+    ['Book lodging and lessons early.', 'Check snow conditions and the forecast before driving.', 'Use all-wheel drive or carry chains in winter.', 'Plan a midweek trip for shorter lift lines.']),
+
   'harpers-ferry': d('Half to full day',
     'Harpers Ferry National Historical Park is a hillside town in West Virginia at the meeting of the Potomac and Shenandoah rivers, tied to John Brown’s raid and the Civil War. Museums, trails and the Appalachian Trail make it a rewarding stop.\n\nPark at the visitor center and take the shuttle bus.',
     ['A historic hillside town', 'Museums and exhibits', 'The Appalachian Trail', 'River views', 'Hiking trails'],
