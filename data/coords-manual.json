@@ -118,5 +118,69 @@
  "blue-ridge-parkway": [
   37.9684,
   -78.8993
+ ],
+ "dutch-gap": [
+  37.383,
+  -77.37
+ ],
+ "meadow-farm": [
+  37.644,
+  -77.402
+ ],
+ "virginia-house": [
+  37.556,
+  -77.524
+ ],
+ "newport-news-park": [
+  37.175,
+  -76.553
+ ],
+ "back-bay": [
+  36.67,
+  -75.93
+ ],
+ "arlington-cemetery": [
+  38.8769,
+  -77.0707
+ ],
+ "marine-museum": [
+  38.534,
+  -77.343
+ ],
+ "prince-william-forest": [
+  38.587,
+  -77.368
+ ],
+ "wilson-library": [
+  38.15,
+  -79.072
+ ],
+ "mcafee-knob": [
+  37.392,
+  -80.036
+ ],
+ "natural-chimneys": [
+  38.385,
+  -79.069
+ ],
+ "nmaahc": [
+  38.8911,
+  -77.0326
+ ],
+ "pittsburgh": [
+  40.4406,
+  -79.9959
+ ],
+ "ocracoke": [
+  35.1146,
+  -75.981
+ ],
+ "atlanta-aquarium": [
+  33.7634,
+  -84.3951
+ ],
+ "boston": [
+  42.3601,
+  -71.0589
  ]
 }

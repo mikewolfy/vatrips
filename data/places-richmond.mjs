@@ -147,4 +147,13 @@ export const richmond = group('VA', 'Richmond Area', [
   P('slave-trail', 'Richmond Slave Trail & Reconciliation Statue', 'Richmond', 'History', 10, 'Free', 10, 'all', 'outdoor',
     'A self-guided walking trail that follows the path of enslaved Virginians from the river to Shockoe Bottom, with markers, memorials and the Reconciliation Statue.',
     'Serious, important history. Best with older kids and a parent ready to talk it through.'),
+  P('dutch-gap', 'Dutch Gap Conservation Area', 'Chester', 'Nature & Hiking', 25, 'Free', 0, 'all', 'outdoor',
+    'A James River conservation area with a paved loop trail, fishing pier, boat landing and good birdwatching, set along the bend that a Civil War canal cut off.',
+    'Flat and stroller-friendly. Bring binoculars and bug spray in summer.'),
+  P('meadow-farm', 'Meadow Farm Museum at Crump Park', 'Glen Allen', 'History', 20, '$', 3, 'sp,su,fa', 'outdoor',
+    'A living-history farm in Henrico County that shows rural Virginia life around 1860, with a farmhouse, a doctor’s office and farm animals.',
+    'Check the calendar for demonstration days and seasonal events. Crump Park also has trails and picnic areas.'),
+  P('virginia-house', 'Virginia House', 'Windsor Farms, Richmond', 'History', 15, '$$', 8, 'sp,su,fa', 'both',
+    'A Tudor-style mansion built from salvaged pieces of English priory and manor houses, set in terraced gardens in Windsor Farms.',
+    'Pair it with nearby Agecroft Hall for a double dose of Tudor Richmond. Check seasonal tour times.'),
 ]);

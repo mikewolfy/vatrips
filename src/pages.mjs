@@ -3,9 +3,10 @@ import { esc, pageHead, SITE } from './layout.mjs';
 import { CATEGORIES } from '../data/helpers.mjs';
 import { richmond } from '../data/places-richmond.mjs';
 import { williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway } from '../data/places-virginia.mjs';
-import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips } from '../data/places-beyond.mjs';
+import { dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips, newEngland } from '../data/places-beyond.mjs';
 import { MONTHS, PICK_YOUR_OWN } from '../data/events.mjs';
 import { ITINERARIES } from '../data/itineraries.mjs';
+import { DETAILS } from '../data/details.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 
 // Photos (data/photos.json) are fetched by tools/fetch-photos.mjs from Wikimedia Commons; every one is freely licensed.
@@ -28,7 +29,7 @@ const photoFigure = (p, root = '../') => {
 
 // ---- Data ------------------------------------------------------------------
 const VIRGINIA_GROUPS = [williamsburg, hamptonRoads, northVa, piedmont, shenandoah, skiing, farAway];
-const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips];
+const BEYOND_GROUPS = [dc, maryland, paDe, northCarolina, westVirginiaTennessee, upstateNy, southeast, bigTrips, newEngland];
 const virginia = VIRGINIA_GROUPS.flat();
 const beyond = BEYOND_GROUPS.flat();
 export const ALL = [...richmond, ...virginia, ...beyond];
@@ -45,7 +46,7 @@ for (const p of ALL) if (!catIcon[p.category]) throw new Error(`Unknown category
 const AREA = (p) => (p.state !== 'VA' ? 'beyond' : p.region === 'Richmond Area' ? 'richmond' : 'virginia');
 const AREA_PAGE = { richmond: 'richmond', virginia: 'virginia', beyond: 'beyond-virginia' };
 const SECTION = (p) => AREA_PAGE[AREA(p)];
-const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia' };
+const STATE_NAMES = { VA: 'Virginia', DC: 'Washington, DC', MD: 'Maryland', PA: 'Pennsylvania', DE: 'Delaware', NC: 'North Carolina', WV: 'West Virginia', TN: 'Tennessee', NY: 'New York', FL: 'Florida', SC: 'South Carolina', GA: 'Georgia', MA: 'Massachusetts' };
 const PRICE_NOTE = { Free: 'Free or free general admission', $: 'Under about $15 per person', $$: 'About $15–$40 per person', $$$: 'Over about $40 per person' };
 
 // ---- Helpers ---------------------------------------------------------------
@@ -66,6 +67,12 @@ const settingLabel = { indoor: 'Indoors', outdoor: 'Outdoors', both: 'Indoors & 
 const seasonNames = { sp: 'Spring', su: 'Summer', fa: 'Fall', wi: 'Winter' };
 const seasonLabel = (s) => (s.length === 4 ? 'Year-round' : s.map((x) => seasonNames[x]).join(', '));
 
+function cardExtras(p) {
+  const dt = DETAILS[p.id];
+  if (!dt) return '';
+  return `<p class="card-time"><strong>Plan on:</strong> ${esc(dt.time)}</p><ul class="card-hl">${dt.highlights.slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`;
+}
+
 function card(p) {
   const links = [
     p.url ? `<a class="btn btn-sm" href="${esc(p.url)}" rel="noopener" target="_blank">Website ↗</a>` : '',
@@ -76,7 +83,7 @@ function card(p) {
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
     <div>
-      <h3>${esc(p.name)}</h3>
+      <h3><a class="place-link" href="../places/${esc(p.id)}/">${esc(p.name)}</a></h3>
       <p class="loc">${esc(p.city)}${p.state !== 'VA' ? '' : ', VA'}</p>
     </div>
   </div>
@@ -91,8 +98,9 @@ function card(p) {
     <div><dt>Best season</dt><dd>${seasonLabel(p.seasons)}</dd></div>
     <div><dt>Setting</dt><dd>${settingLabel[p.setting]}</dd></div>
   </dl>
+  ${cardExtras(p)}
   <p class="tip"><strong>Good to know:</strong> ${esc(p.tip)}</p>
-  <div class="btn-row place-links">${links}</div>
+  <div class="btn-row place-links"><a class="btn btn-sm" href="../places/${esc(p.id)}/">Full guide →</a>${links}</div>
 </article>`;
 }
 
@@ -147,7 +155,7 @@ function linkify(text) {
   return esc(text).replace(/\[\[([a-z0-9-]+)\]\]/g, (_, id) => {
     const p = byId.get(id);
     if (!p) throw new Error(`Itinerary references unknown place: ${id}`);
-    return `<a href="../${SECTION(p)}/#${id}">${esc(p.name)}</a>`;
+    return `<a href="../places/${id}/">${esc(p.name)}</a>`;
   });
 }
 
@@ -314,7 +322,7 @@ export function buildPages() {
   if (unmapped.length) console.warn(`No coordinates for: ${unmapped.map((p) => p.id).join(', ')}`);
   const mapData = mapped.map((p) => ({
     id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : ''), lat: COORDS[p.id][0], lng: COORDS[p.id][1], cat: p.category, i: catIcon[p.category],
-    a: AREA(p), s: SECTION(p), m: p.mins, d: driveLabel(p.mins), $: p.cost, b: p.blurb.split('. ')[0].replace(/\.$/, '') + '.', ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '',
+    a: AREA(p), s: 'places', m: p.mins, d: driveLabel(p.mins), $: p.cost, b: p.blurb.split('. ')[0].replace(/\.$/, '') + '.', ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '',
   }));
   pages.push({
     path: 'map', title: 'Interactive Map',
@@ -477,6 +485,74 @@ export function buildPages() {
   <p>Every place lives in a simple list in the <code>data/</code> folder. Add a line, run <code>node build.mjs</code>, and the cards, filters and counts update automatically.</p>
 </div></div>`,
   });
+
+  // Place detail pages -------------------------------------------------------
+  const missing = ALL.filter((p) => !DETAILS[p.id]);
+  if (missing.length) console.warn(`No detail entry for: ${missing.map((p) => p.id).join(', ')}`);
+  const rad = (x) => (x * Math.PI) / 180;
+  const miles = (a, b) => {
+    const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
+    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+  };
+  const RVA = [37.5407, -77.436];
+  const miniCard = (q, extra = '') => `<a class="mini-place" href="../${esc(q.id)}/">${PHOTOS[q.id] ? `<img src="../../images/places/${esc(PHOTOS[q.id].file)}" alt="" loading="lazy">` : `<span class="mini-icon" aria-hidden="true">${catIcon[q.category]}</span>`}<span><strong>${esc(q.name)}</strong><small>${esc(q.city)} · ${driveLabel(q.mins)}${extra}</small></span></a>`;
+  const AREA_LABEL = { richmond: 'Around Richmond', virginia: 'Virginia beyond Richmond', beyond: 'Beyond Virginia' };
+  for (const p of ALL) {
+    const dt = DETAILS[p.id];
+    if (!dt) continue;
+    const c = COORDS[p.id];
+    const near = c ? ALL.filter((q) => q.id !== p.id && Array.isArray(COORDS[q.id])).map((q) => ({ q, mi: miles(c, COORDS[q.id]) })).filter((x) => x.mi <= 60).sort((a, b) => a.mi - b.mi).slice(0, 4) : [];
+    const nearIds = new Set(near.map((x) => x.q.id));
+    const similar = ALL.filter((q) => q.id !== p.id && !nearIds.has(q.id) && q.category === p.category).sort((a, b) => Math.abs(a.mins - p.mins) - Math.abs(b.mins - p.mins)).slice(0, 4);
+    const facts = [
+      ['From Richmond', `${driveLabel(p.mins)}${c ? ` · ${Math.round(miles(RVA, c))} mi straight-line` : ''}`],
+      ['Area', `${AREA_LABEL[AREA(p)]} · ${esc(STATE_NAMES[p.state])}`],
+      ['Type', `${catIcon[p.category]} ${esc(p.category)}`],
+      ['Cost', `${p.cost === 'Free' ? 'Free' : p.cost} — ${esc(PRICE_NOTE[p.cost])}`],
+      ['Ages', ageLabel(p.minAge)],
+      ['Best season', seasonLabel(p.seasons)],
+      ['Setting', settingLabel[p.setting]],
+      ['Time needed', esc(dt.time)],
+    ];
+    const links = [
+      p.url ? `<a class="btn" href="${esc(p.url)}" rel="noopener" target="_blank">Official website ↗</a>` : '',
+      `<a class="btn btn-ghost" href="${c ? `https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}` : esc(mapUrl(p))}" rel="noopener" target="_blank">Directions ↗</a>`,
+      `<a class="btn btn-ghost" href="../../${SECTION(p)}/#${esc(p.id)}">See in list</a>`,
+    ].join('');
+    const detailMap = c ? JSON.stringify({ lat: c[0], lng: c[1], n: p.name }).replace(/</g, '\\u003c') : '';
+    pages.push({
+      path: `places/${p.id}`,
+      title: p.name,
+      description: `${p.name} in ${p.city}: ${dt.overview[0]}`.slice(0, 200),
+      scripts: c ? ['../vendor/leaflet/leaflet.js', 'detail.js'] : [],
+      inlineHead: c ? `<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">\n<script type="application/json" id="place-map-data">${detailMap}</script>` : '',
+      body: `${pageHead({ title: p.name, eyebrow: `${p.city}${p.state === 'VA' ? ', VA' : `, ${p.state}`}`, lede: esc(p.blurb), crumbs: [{ label: 'Home', href: '../../' }, { label: AREA_LABEL[AREA(p)], href: `../../${SECTION(p)}/` }, { label: p.name }] })}
+<div class="wrap section tight detail">
+  <div class="detail-grid">
+    <div class="detail-main">
+      ${photoFigure(p, '../../').replace('place-photo', 'place-photo detail-photo')}
+      <h2>Overview</h2>
+      ${dt.overview.map((t) => `<p>${esc(t)}</p>`).join('')}
+      <h2>Highlights</h2>
+      <ul class="detail-list">${dt.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      <h2>With kids</h2>
+      <p>${esc(dt.kids)}</p>
+      <h2>Plan your visit</h2>
+      <ul class="detail-list">${[...dt.plan, p.tip].map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      <h2>Food</h2>
+      <p>${esc(dt.eat)}</p>
+      <div class="btn-row detail-links">${links}</div>
+    </div>
+    <aside class="detail-side">
+      <div class="card"><h2 class="side-title">Quick facts</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+      ${c ? '<div id="place-map" class="map place-map" role="region" aria-label="Map showing this place"></div>' : ''}
+    </aside>
+  </div>
+  ${near.length ? `<h2>Nearby places</h2><div class="mini-grid">${near.map((x) => miniCard(x.q, ` · ${Math.round(x.mi)} mi away`)).join('')}</div>` : ''}
+  ${similar.length ? `<h2>Similar places</h2><div class="mini-grid">${similar.map((q) => miniCard(q)).join('')}</div>` : ''}
+</div>`,
+    });
+  }
 
   return pages;
 }

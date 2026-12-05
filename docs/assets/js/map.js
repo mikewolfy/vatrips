@@ -48,7 +48,7 @@
     box.appendChild(text('p', '', p.b));
     var row = document.createElement('div');
     row.className = 'pop-links';
-    var a = document.createElement('a'); a.href = root + p.s + '/#' + p.id; a.textContent = 'Details';
+    var a = document.createElement('a'); a.href = root + 'places/' + p.id + '/'; a.textContent = 'Details';
     var d = document.createElement('a'); d.href = 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng; d.target = '_blank'; d.rel = 'noopener'; d.textContent = 'Directions ↗';
     row.appendChild(a); row.appendChild(d); box.appendChild(row);
     return box;
