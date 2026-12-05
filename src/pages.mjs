@@ -80,6 +80,7 @@ function card(p) {
   ].join('');
   return `<article class="card place" id="${esc(p.id)}" data-name="${esc(p.name.toLowerCase())}" data-text="${esc(`${p.name} ${p.city} ${p.blurb} ${p.region || ''}`.toLowerCase())}" data-cat="${esc(p.category)}" data-area="${AREA(p)}" data-state="${p.state}" data-mins="${p.mins}" data-cost="${p.cost}" data-age="${p.minAge}" data-seasons="${p.seasons.join(' ')}" data-setting="${p.setting}">
   ${photoFigure(p)}
+  <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="Save ${esc(p.name)} to favorites" title="Save to favorites"><span aria-hidden="true">♡</span></button>
   <div class="place-top">
     <span class="place-icon" aria-hidden="true">${catIcon[p.category]}</span>
     <div>
@@ -486,6 +487,26 @@ export function buildPages() {
 </div></div>`,
   });
 
+  // Favorites ----------------------------------------------------------------
+  const favData = ALL.map((p) => ({ id: p.id, n: p.name, c: p.city + (p.state === 'VA' ? ', VA' : `, ${p.state}`), i: catIcon[p.category], cat: p.category, d: driveLabel(p.mins), m: p.mins, $: p.cost, b: p.blurb, ph: PHOTOS[p.id] ? PHOTOS[p.id].file : '' }));
+  pages.push({
+    path: 'favorites', title: 'My Favorites',
+    description: 'Your saved places, stored in this browser, with a link you can share.',
+    inlineHead: `<script type="application/json" id="fav-data">${JSON.stringify(favData).replace(/</g, '\\u003c')}</script>`,
+    body: `${pageHead({ title: 'My Favorites', eyebrow: 'Plan', lede: 'Tap the ♡ on any place to save it. Favorites live in this browser, and you can share your list with a link.' })}
+<div class="wrap section tight" id="fav-root" data-root="../">
+  <div class="fav-banner" id="fav-banner" hidden></div>
+  <div class="btn-row fav-actions" id="fav-actions" hidden>
+    <button class="btn" type="button" id="fav-share">🔗 Copy share link</button>
+    <button class="btn btn-ghost" type="button" id="fav-clear">Clear all</button>
+    <span class="small muted" id="fav-status" role="status"></span>
+  </div>
+  <div class="grid cols-2 place-grid" id="fav-list"></div>
+  <div class="empty-state" id="fav-empty" hidden>No favorites yet. Browse <a href="../richmond/">Richmond</a>, <a href="../virginia/">Virginia</a> or <a href="../explore/">everything</a> and tap the ♡ to save places here.</div>
+  <noscript><p>Favorites need JavaScript enabled.</p></noscript>
+</div>`,
+  });
+
   // Place detail pages -------------------------------------------------------
   const missing = ALL.filter((p) => !DETAILS[p.id]);
   if (missing.length) console.warn(`No detail entry for: ${missing.map((p) => p.id).join(', ')}`);
@@ -541,7 +562,7 @@ export function buildPages() {
       <ul class="detail-list">${[...dt.plan, p.tip].map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       <h2>Food</h2>
       <p>${esc(dt.eat)}</p>
-      <div class="btn-row detail-links">${links}</div>
+      <div class="btn-row detail-links"><button class="btn fav-btn-lg fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="fav-label">Save to favorites</span></button>${links}</div>
     </div>
     <aside class="detail-side">
       <div class="card"><h2 class="side-title">Quick facts</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
